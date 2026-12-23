@@ -1,6 +1,6 @@
 {
   "schema": "crust-svm/source-pins/v1",
-  "status": "research_baseline_not_executed",
+  "status": "crust_pin_executed_milestone_1 (compile, artifact check, LiteSVM fixture replay — see results/milestone-1.md); lean_svm_upstream_build_attempted_failed_host_disk_exhaustion; lean_svm_fork_build_not_attempted",
   "sources": [
     {
       "role": "native_implementation",

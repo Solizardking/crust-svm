@@ -1,6 +1,6 @@
 {
   "schema": "crust-svm/synthetic-increment/v1",
-  "status": "expected_values_only_not_compiler_replayed",
+  "status": "replayed_against_compiled_crust_counter_elf_in_litesvm_12_of_12_matched (compiler result) and separately through the crust source evaluator 12_of_12 (evaluator result, not a compiler result) — see results/milestone-1.md",
   "semantics": "Mathematical increment on unsigned 64-bit input; reject result outside u64. This is an abstract fixture, not a claim about a backend's implementation.",
   "encoding": "decimal strings (not JSON floating-point numbers)",
   "cases": [
