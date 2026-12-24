@@ -65,6 +65,24 @@ def frontendTests : IO Unit := do
   match compileSource (prog "instruction go accounts { mut s: S } { s.a = 1; }") with
   | .ok o => expect "missing signer is linted" (o.warns.any fun w => (w.msg.splitOn "igner").length > 1)
   | .error d => expect "missing signer is linted" false d.msg
+  rejects "block let type mismatch"
+    (prog "fn bad(x: u64) -> u64 { let y: bool = x + 1; y } instruction go(x: u64) accounts { mut s: S, k: Signer } { s.a = bad(x); }")
+    "`y` is declared bool, found u64"
+  rejects "for loop shadows account"
+    (withBody "for s in 0..2 { s.a += s; }")
+    "`s` is already the name of an account"
+  rejects "block let shadows account"
+    (withBody "s.a = if true { let s = 1; s } else { 0 };")
+    "`s` is already the name of an account"
+  rejects "unused state invariant"
+    (prog "state Unused { x: u64, invariant broken: nope == 1, } instruction go accounts { mut s: S, k: Signer } { s.a = 1; }")
+    "nope"
+  match compileSource (withBody "let x = 1; s.a = x;") with
+  | .ok o => expect "shadowed argument is linted" (o.warns.any fun w => (w.msg.splitOn "argument `x` is never used").length > 1)
+  | .error d => expect "shadowed argument is linted" false d.msg
+  match compileSource (withBody "let x = x + 1; s.a = x;") with
+  | .ok o => expect "argument read before a shadowing let is not linted" (!(o.warns.any fun w => (w.msg.splitOn "argument `x` is never used").length > 1))
+  | .error d => expect "argument read before a shadowing let is not linted" false d.msg
 
 def semanticsTests : IO Unit := do
   evals "add" "s.a += x;" [(1, 2, some 3), (max64, 0, some max64), (max64, 1, none)]
