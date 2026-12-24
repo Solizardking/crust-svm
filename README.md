@@ -96,6 +96,13 @@ Every replayed vector gave the exit code and account bytes the source semantics 
 local LiteSVM 0.18.2 observations on synthetic inputs from one 4-core machine, not a benchmark
 against another compiler.
 
+[Inventory](examples/inventory.crust) tracks available, held and shipped units for one SKU per
+stock account. Receive 12, reserve 7, ship 3, then cancel. The order releases its remaining 4,
+leaving 9 available, 0 held and 3 shipped. The specifications cover operator authorization, the
+link between each reservation and its stock account, and the exact changes to both records.
+Proving that the sum of all outstanding reservations equals the held count would require a
+global invariant across accounts.
+
 When automation cannot prove a clause, `prove` prints the goal with source names. Prove it in
 `<file>.proof.lean` and the tool picks it up; [pool.proof.lean](examples/pool.proof.lean) does this
 for the claim that the product of the reserves never shrinks.
