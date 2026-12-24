@@ -1,0 +1,79 @@
+// Each stock account identifies one SKU. A reservation can be shipped in parts;
+// cancelling releases only the units that are still held for this order.
+program inventory {
+  error { WrongOperator, WrongStock, ZeroQuantity, OutOfStock, OverShipment, Depleted, InconsistentHold }
+
+  state Stock {
+    operator: pubkey,
+    available: u64,
+    held: u64,
+    shipped: u64,
+  }
+
+  state Reservation {
+    stock: pubkey,
+    remaining: u64,
+  }
+
+  instruction receive(quantity: u64)
+    accounts { init stock: Stock, operator: Signer }
+    ensures manager: stock.operator == operator.key
+    ensures opening: stock.available == quantity && stock.held == 0 && stock.shipped == 0
+  {
+    stock.operator = operator.key;
+    stock.available = quantity;
+  }
+
+  instruction reserve(quantity: u64)
+    accounts { mut stock: Stock, init order: Reservation, operator: Signer }
+    ensures authorized: old(stock.operator) == operator.key && stock.operator == operator.key
+    ensures allocated: order.stock == stock.key && order.remaining == quantity && quantity > 0
+    ensures moved: stock.available + quantity == old(stock.available)
+                && stock.held == old(stock.held) + quantity && stock.shipped == old(stock.shipped)
+  {
+    require stock.operator == operator.key else WrongOperator;
+    require quantity > 0 else ZeroQuantity;
+    require quantity <= stock.available else OutOfStock;
+    stock.available -= quantity;
+    stock.held += quantity;
+    order.stock = stock.key;
+    order.remaining = quantity;
+  }
+
+  instruction ship(quantity: u64)
+    accounts { mut stock: Stock, mut order: Reservation, operator: Signer }
+    ensures authorized: old(stock.operator) == operator.key && stock.operator == operator.key
+    ensures linked: old(order.stock) == stock.key && order.stock == stock.key
+    ensures fulfilled: quantity > 0 && order.remaining + quantity == old(order.remaining)
+    ensures dispatched: stock.shipped == old(stock.shipped) + quantity
+                     && stock.held + quantity == old(stock.held) && stock.available == old(stock.available)
+    ensures other_orders: stock.held - order.remaining == old(stock.held) - old(order.remaining)
+                       && stock.held >= order.remaining
+  {
+    require stock.operator == operator.key else WrongOperator;
+    require order.stock == stock.key else WrongStock;
+    require quantity > 0 else ZeroQuantity;
+    require quantity <= order.remaining else OverShipment;
+    require order.remaining <= stock.held else InconsistentHold;
+    order.remaining -= quantity;
+    stock.held -= quantity;
+    stock.shipped += quantity;
+  }
+
+  instruction cancel
+    accounts { mut stock: Stock, mut order: Reservation, operator: Signer }
+    ensures authorized: old(stock.operator) == operator.key && stock.operator == operator.key
+    ensures linked: old(order.stock) == stock.key && order.stock == stock.key
+    ensures exhausted: old(order.remaining) > 0 && order.remaining == 0
+    ensures released: stock.available == old(stock.available) + old(order.remaining)
+                   && stock.held + old(order.remaining) == old(stock.held) && stock.shipped == old(stock.shipped)
+  {
+    require stock.operator == operator.key else WrongOperator;
+    require order.stock == stock.key else WrongStock;
+    require order.remaining > 0 else Depleted;
+    require order.remaining <= stock.held else InconsistentHold;
+    stock.available += order.remaining;
+    stock.held -= order.remaining;
+    order.remaining = 0;
+  }
+}
