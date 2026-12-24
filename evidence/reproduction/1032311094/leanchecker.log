@@ -1,0 +1,15 @@
+=== which leanchecker ===
+$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker
+$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker-paranoid
+=== Pipeline --fresh: lake env leanchecker --fresh CrustSVM.Pipeline ===
+EXIT=0 WALL_S=150.754
+=== Pipeline --paranoid --fresh: lake env leanchecker --paranoid --fresh CrustSVM.Pipeline ===
+EXIT=0 WALL_S=148.771
+=== Spec --fresh: lake env leanchecker --fresh CrustSVM.Spec ===
+EXIT=0 WALL_S=147.911
+=== Spec --paranoid --fresh: lake env leanchecker --paranoid --fresh CrustSVM.Spec ===
+EXIT=0 WALL_S=148.449
+=== Audit --fresh: lake env leanchecker --fresh CrustSVM.Audit ===
+EXIT=0 WALL_S=148.360
+=== Audit --paranoid --fresh: lake env leanchecker --paranoid --fresh CrustSVM.Audit ===
+EXIT=0 WALL_S=149.178

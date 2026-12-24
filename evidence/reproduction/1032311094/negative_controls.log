@@ -1,0 +1,28 @@
+=== Negative Control 1: 1-bit flipped counter.so vs crust-svm verify ===
+verification failed
+  proved  initialize.starts_at_zero  (examples/counter.crust:12)
+  proved  initialize.authority_recorded  (examples/counter.crust:13)
+  proved  increment.only_authority  (examples/counter.crust:20)
+  proved  increment.exact  (examples/counter.crust:21)
+verified: 4/4 obligations, kernel-checked, no extra axioms
+  FAILED  /tmp/crust-svm-neg/counter_flipped.so is the image this compiler produces for examples/counter.crust
+sha256 ffa4063f0f86b14d9737bf6eb4ea5c53c246d9b3150d48e75537e2f975b04617
+EXIT=1
+=== Negative Control 2: 1-bit flipped counter.so vs harness replay ===
+these vectors were written for a different ELF
+  vectors: 12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47
+  file:    ffa4063f0f86b14d9737bf6eb4ea5c53c246d9b3150d48e75537e2f975b04617
+EXIT=1
+=== Negative Control 3: mutated ensures clause vs crust-svm prove ===
+/private/tmp/crust-svm-neg/counter_bad_spec.crust:21:13: could not prove `increment.exact`
+    s : NState
+    ¬s.flags 0 2 = 0
+    ¬s.flags 1 1 = 0
+    ⊢ False
+  proved  initialize.starts_at_zero  (/tmp/crust-svm-neg/counter_bad_spec.crust:12)
+  proved  initialize.authority_recorded  (/tmp/crust-svm-neg/counter_bad_spec.crust:13)
+  proved  increment.only_authority  (/tmp/crust-svm-neg/counter_bad_spec.crust:20)
+  FAILED  increment.exact  (/tmp/crust-svm-neg/counter_bad_spec.crust:21)
+NOT verified: 3/4 obligations proved
+next: `crust-svm test /tmp/crust-svm-neg/counter_bad_spec.crust` looks for a counterexample; if the claim is true, prove it in /tmp/crust-svm-neg/counter_bad_spec.proof.lean
+EXIT=1
