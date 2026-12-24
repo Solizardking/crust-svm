@@ -48,7 +48,7 @@ inductive SExpr where
   | call  (pos : Pos) (f : String) (args : List SExpr)
   | ite   (pos : Pos) (c a b : SExpr)
   /-- `{ let x = e; ...; body }` -/
-  | block (pos : Pos) (lets : List (Pos × String × SExpr)) (body : SExpr)
+  | block (pos : Pos) (lets : List (Pos × String × Option Ty × SExpr)) (body : SExpr)
   deriving Repr, Inhabited
 
 def SExpr.pos : SExpr → Pos
@@ -327,11 +327,11 @@ partial def block : P SExpr := do
   while ← isKw "let" do
     discard next
     let (q, n) ← ident "a variable name"
-    if ← eatSym ":" then discard ty
+    let t ← if ← eatSym ":" then some <$> ty else pure none
     expectSym "="
     let e ← expr
     expectSym ";"
-    lets := lets.push (q, n, e)
+    lets := lets.push (q, n, t, e)
   let e ← expr
   expectSym "}"
   return if lets.isEmpty then e else .block p lets.toList e

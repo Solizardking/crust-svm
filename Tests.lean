@@ -163,11 +163,274 @@ def proverTests : IO Unit := IO.FS.withTempDir fun dir => do
   IO.FS.writeFile (dir / "other.crust") good
   refused "proof about another program rejected" "swap" bad (some <| hdr "other" ++ "crust_verify t\n")
     "did not load"
+  let pidSpec := prog "permissionless instruction go accounts { mut s: S } ensures pid_ok: s.k == program_id && s.owner == program_id { s.k = program_id; }"
+  let (ok, log) ← run "pidspec" pidSpec
+  expect "program_id in ensures proved end-to-end" (ok && has log "verified: 1/1") log
+
+
+def warnsWith (name src want : String) : IO Unit :=
+  match compileSource src with
+  | .ok o => expect name (o.warns.any fun w => (w.msg.splitOn want).length > 1) s!"warns: {o.warns.map (·.msg)}"
+  | .error d => expect name false d.msg
+
+def noWarnWith (name src unwanted : String) : IO Unit :=
+  match compileSource src with
+  | .ok o => expect name (!(o.warns.any fun w => (w.msg.splitOn unwanted).length > 1)) s!"unexpected warnings: {o.warns.map (·.msg)}"
+  | .error d => expect name false d.msg
+
+def runErr (p : Core.Program) (c : Tester.Case) (pid : List UInt8) : Option UInt64 :=
+  match (Tester.runCase p c pid).1 with
+  | .error code => some code
+  | .ok _ => none
+
+def tcbAuditTests : IO Unit := do
+  -- 1. Confirmed elaborator bug regressions & paired positive controls
+  -- F1: `program_id` in `ensures` + built-in `U64_MAX` / `program_id` reservation across all scopes
+  rejects "program_id in state invariant rejected"
+    (prog "state BadInv { k: pubkey, invariant p: k == program_id, } instruction go accounts { mut s: S, k: Signer } { s.a = 1; }")
+    "only mention the fields of its own state"
+  rejects "const redefines U64_MAX"
+    (prog "const U64_MAX: u64 = 0; instruction go accounts { mut s: S, k: Signer } { s.a = U64_MAX; }")
+    "built-in"
+  rejects "const redefines program_id"
+    (prog "const program_id: pubkey = \"11111111111111111111111111111111\"; instruction go accounts { mut s: S, k: Signer } { s.k = program_id; }")
+    "built-in"
+  rejects "state field named U64_MAX"
+    "program t { state Bad { U64_MAX: u64, } instruction go accounts { mut s: Bad } { } }"
+    "built-in"
+  rejects "fn named U64_MAX"
+    (prog "fn U64_MAX(x: u64) -> u64 { x } instruction go accounts { mut s: S, k: Signer } { s.a = 1; }")
+    "built-in"
+  rejects "fn param named program_id"
+    (prog "fn f(program_id: pubkey) -> pubkey { program_id } instruction go accounts { mut s: S, k: Signer } { s.a = 1; }")
+    "built-in"
+  rejects "account named program_id"
+    (prog "instruction go accounts { mut s: S, program_id: Signer } { s.a = 1; }")
+    "built-in"
+  rejects "argument named U64_MAX"
+    (prog "instruction go(U64_MAX: u64) accounts { mut s: S, k: Signer } { s.a = U64_MAX; }")
+    "built-in"
+  rejects "stmt let shadows U64_MAX"
+    (withBody "let U64_MAX = 0; s.a = U64_MAX;")
+    "built-in"
+  rejects "block let shadows program_id"
+    (withBody "s.a = if true { let program_id = 1; program_id } else { 0 };")
+    "built-in"
+  rejects "for loop shadows U64_MAX"
+    (withBody "for U64_MAX in 0..2 { s.a += U64_MAX; }")
+    "built-in"
+
+  -- F2: expression-block `let` type annotation & account-name shadowing + `for` account shadowing
+  rejects "block let type annotation mismatch"
+    (prog "fn bad(x: u64) -> u64 { let y: bool = x + 1; 0 } instruction go(x: u64) accounts { mut s: S, k: Signer } { s.a = bad(x); }")
+    "declared bool, found u64"
+  evals "block let matching type annotation"
+    "s.a = if true { let y: u64 = x + 2; y * 3 } else { 0 };" [(0, 4, some 18)]
+  rejects "block let shadows account"
+    (withBody "s.a = if true { let s = 5; s } else { 0 };")
+    "already the name of an account"
+  rejects "for variable shadows account"
+    (withBody "for s in 0..3 { s.a += s; }")
+    "already the name of an account"
+
+  -- F3: dead state invariants validated even when no instruction uses that state
+  rejects "unused state invariant unknown identifier"
+    (prog "state Unused { x: u64, invariant bad: missing == 1, } instruction go accounts { mut s: S, k: Signer } { s.a = 1; }")
+    "unknown name"
+  rejects "unused state invariant non-formula"
+    (prog "state Unused { x: u64, invariant bad: x + 1, } instruction go accounts { mut s: S, k: Signer } { s.a = 1; }")
+    "expected a formula"
+  rejects "unused state duplicate invariant name"
+    (prog "state Unused { x: u64, invariant dup: x > 0, invariant dup: x < 10, } instruction go accounts { mut s: S, k: Signer } { s.a = 1; }")
+    "duplicate invariant name"
+
+  -- F4: scope-isolated unused-argument and unused-account lints
+  warnsWith "let-shadowed unused argument is linted"
+    (prog "permissionless instruction go(x: u64) accounts { mut s: S } ensures s.a == 1 { let x = 1; s.a = x; }")
+    "argument `x` is never used"
+  noWarnWith "argument read on RHS of shadowing let is not linted"
+    (prog "permissionless instruction go(x: u64) accounts { mut s: S } ensures s.a == x + 1 { let x = x + 1; s.a = x; }")
+    "argument `x` is never used"
+  warnsWith "for-shadowed unused argument is linted"
+    (prog "permissionless instruction go(x: u64) accounts { mut s: S } ensures s.a >= old(s.a) { for x in 0..2 { s.a += x; } }")
+    "argument `x` is never used"
+  warnsWith "inlined fn parameter does not mask unused caller argument"
+    (prog "fn inc(x: u64) -> u64 { x + 1 } permissionless instruction go(x: u64) accounts { mut s: S } ensures s.a == 2 { s.a = inc(1); }")
+    "argument `x` is never used"
+  warnsWith "constant in ensures does not mask unused account of same name"
+    (prog "const c: u64 = 7; permissionless instruction go accounts { mut s: S, c: Account } ensures s.a == c { s.a = 7; }")
+    "account `c` is never used"
+  noWarnWith "account field in ensures counts as account use"
+    (prog "permissionless instruction go accounts { mut s: S, c: Account } ensures c.lamports == old(c.lamports) && s.a == 7 { s.a = 7; }")
+    "account `c` is never used"
+
+  -- F5: accurate arity diagnostics on built-in `min`, `max` and `old`
+  rejects "min wrong arity reports argument count"
+    (withBody "s.a = min(1, 2, 3);")
+    "takes 2 arguments, found 3"
+  rejects "max wrong arity reports argument count"
+    (withBody "s.a = max(1);")
+    "takes 2 arguments, found 1"
+  rejects "old wrong arity reports argument count"
+    (withBody "s.a = 1;" "ensures old(s.a, s.a) == 1")
+    "takes 1 argument, found 2"
+
+  -- 2. Parser, lexer, duplicate & boundary adversarial checks
+  rejects "chained comparison rejected" (withBody "require 0 < x < 10 else E;") "chained"
+  rejects "unary minus rejected" (withBody "s.a = -1;") "unsigned"
+  rejects "hex u64 overflow rejected" (withBody "s.a = 0x1_0000_0000_0000_0000;") "does not fit"
+  evals "hex u64 max with underscores" "s.a = 0xffff_ffff_ffff_ffff - x;" [(0, 5, some (max64 - 5))]
+  rejects "invalid base58 address rejected" (withBody "s.k = \"0OIl1111111111111111111111111111\";") "base58"
+  rejects "non-constant initializer rejected" (prog "const C: u64 = if true { 1 } else { 2 }; instruction go accounts { mut s: S } { s.a = C; }") "not a constant expression"
+  rejects "constant arithmetic overflow rejected" (prog "const C: u64 = U64_MAX + 1; instruction go accounts { mut s: S } { s.a = C; }") "always fails"
+  rejects "duplicate error name" "program t { error { E, E } instruction go accounts { a: Account } { } }" "duplicate error"
+  rejects "duplicate const name" (prog "const C: u64 = 1; const C: u64 = 2; instruction go accounts { mut s: S } { s.a = C; }") "duplicate constant"
+  rejects "duplicate state name" "program t { state A { x: u64 } state A { y: u64 } instruction go accounts { s: A } { } }" "duplicate state"
+  rejects "duplicate account name" (prog "instruction go accounts { s: S, s: S } { }") "duplicate account"
+  rejects "duplicate argument name" (prog "instruction go(x: u64, x: u64) accounts { s: S } { }") "duplicate argument"
+  rejects "account and argument share name" (prog "instruction go(s: u64) accounts { s: S } { }") "both an account and an argument"
+  rejects "more than 16 accounts rejected"
+    (prog "instruction go accounts { a0: Account, a1: Account, a2: Account, a3: Account, a4: Account, a5: Account, a6: Account, a7: Account, a8: Account, a9: Account, a10: Account, a11: Account, a12: Account, a13: Account, a14: Account, a15: Account, a16: Account } { }")
+    "at most 16 accounts"
+  rejects "forward fn call rejected"
+    (prog "fn a(x: u64) -> u64 { b(x) } fn b(x: u64) -> u64 { x } instruction go(x: u64) accounts { mut s: S } { s.a = a(x); }")
+    "unknown function"
+  rejects "mutable Clock rejected"
+    (prog "instruction go accounts { mut c: Clock } { }")
+    "clock is read-only"
+  rejects "init non-state rejected"
+    (prog "instruction go accounts { init a: Account } { }")
+    "only state accounts"
+  rejects "move_lamports from non-state rejected"
+    (prog "instruction go accounts { mut a: Account, mut s: S } { move_lamports(a, s, 1); }")
+    "not a state account"
+
+  -- 3. Checked arithmetic traps, non-erasure of `expr * 0`, short-circuiting & pubkey self-aliasing
+  evals "trapping lhs in mul-by-zero still aborts" "s.a = (s.a + x) * 0;"
+    [(10, 20, some 0), (max64, 1, none)]
+  evals "short-circuit and guards div-by-zero" "s.a = if x != 0 && 100 / x > 5 { 1 } else { 2 };"
+    [(0, 0, some 2), (0, 10, some 1), (0, 50, some 2)]
+  evals "short-circuit or guards div-by-zero" "s.a = if x == 0 || 100 / x > 5 { 1 } else { 2 };"
+    [(0, 0, some 1), (0, 10, some 1), (0, 50, some 2)]
+  evals "hoisted if branch guards overflow" "s.a = if x == 0 { 9 } else { let y = U64_MAX / x; y - y + 4 };"
+    [(0, 0, some 9), (0, 2, some 4)]
+
+  -- 4. Account checks, ABI entry walk, Clock sysvar, bool normalization, close tombstoning & multi-handler slots
+  let abiSrc :=
+    "program abi {\n" ++
+    "  error { E1, E2 }\n" ++
+    "  state Box { v: u64, k1: pubkey, k2: pubkey, flag: bool, }\n" ++
+    "  permissionless instruction init_box(flag: bool)\n" ++
+    "    accounts { init b: Box }\n" ++
+    "    ensures b.v == 0 && b.k1 == program_id\n" ++
+    "  { b.k1 = program_id; b.flag = flag; }\n" ++
+    "  instruction use_box(delta: u64)\n" ++
+    "    accounts { mut b: Box, who: Signer, clk: Clock, mut sink: Account }\n" ++
+    "    ensures b.owner == program_id\n" ++
+    "  {\n" ++
+    "    require who.key == who.key && b.k1 == b.k1 else E1;\n" ++
+    "    b.k2 = b.k1;\n" ++
+    "    b.k1 = b.k2;\n" ++
+    "    b.v = (if b.flag { 10 } else { 0 }) + clk.slot + clk.epoch + clk.unix_timestamp + delta;\n" ++
+    "  }\n" ++
+    "  instruction shut\n" ++
+    "    accounts { mut b: Box, who: Signer, mut dst: Account }\n" ++
+    "    ensures b.lamports == 0\n" ++
+    "  { require who.key == who.key else E2; close(b, dst); }\n" ++
+    "}\n"
+  match compileSource abiSrc with
+  | .error d => expect "ABI test program compiles" false d.msg
+  | .ok out =>
+    expect "user error codes assign 6000, 6001" (out.errors == [("E1", 6000), ("E2", 6001)])
+    let pid := List.replicate 32 (9 : UInt8)
+    let key (b : UInt8) := List.replicate 32 b
+    let clkKey := (base58Decode clockId).getD []
+    let sd := out.decl.states.head!
+    let hInit := (out.instrs[0]!).handler
+    let hUse  := (out.instrs[1]!).handler
+    let hShut := (out.instrs[2]!).handler
+
+    -- 4a. Multi-handler slot cursor (`p.slots = 4`, `hInit.nAccs = 1`): `init_box` reads its bool arg & `program_id` accurately
+    let dirtyBox : Tester.Acct := ⟨key 1, pid, 500, Tester.bytesOf 0 ++ Tester.bytesOf 999 ++ key 7 ++ key 8 ++ Tester.bytesOf 1, false, true⟩
+    let cInitOk : Tester.Case := ⟨"init_box", "", [dirtyBox], none, Tester.bytesOf hInit.disc ++ Tester.bytesOf 1⟩
+    match (Tester.runCase out.program cInitOk pid).1 with
+    | .ok st =>
+      expect "init zeroes dirty state fields" (st.post.cells 0 12 == 0)
+      expect "multi-handler program_id matches pid" ((List.range 4).all fun k => st.post.cells 0 (13 + k) == (keyWords pid)[k]!)
+      expect "multi-handler bool arg written" (st.post.cells 0 21 == 1)
+    | .error e => expect "multi-handler init_box succeeds" false s!"err {e}"
+
+    let cBadBool : Tester.Case := ⟨"init_box", "", [dirtyBox], none, Tester.bytesOf hInit.disc ++ Tester.bytesOf 2⟩
+    expect "bool arg > 1 rejected with errIx" (runErr out.program cBadBool pid == some errIx)
+
+    let cEmptyIx : Tester.Case := ⟨"init_box", "", [dirtyBox], none, []⟩
+    expect "empty ix data rejected with errIx" (runErr out.program cEmptyIx pid == some errIx)
+
+    let initAlready : Tester.Acct := { dirtyBox with data := Tester.bytesOf (stateDisc sd) ++ List.replicate 80 0 }
+    expect "init rejects non-zero disc (3000)"
+      (runErr out.program { cInitOk with accts := [initAlready] } pid == some codeAlreadyInit)
+
+    -- 4b. `use_box`: test non-zero stored bool (`42` -> `true`), Clock fields (11, 13, 15), and every Anchor check code
+    let validBoxData := Tester.bytesOf (stateDisc sd) ++ Tester.bytesOf 0 ++ pid ++ key 4 ++ Tester.bytesOf 42
+    let accBox : Tester.Acct := ⟨key 1, pid, 500, validBoxData, false, true⟩
+    let accWho : Tester.Acct := ⟨key 2, key 0, 100, [], true, false⟩
+    let clkData := Tester.bytesOf 100 ++ Tester.bytesOf 0 ++ Tester.bytesOf 20 ++ Tester.bytesOf 0 ++ Tester.bytesOf 3000
+    let accClk : Tester.Acct := ⟨clkKey, key 0, 1, clkData, false, false⟩
+    let accSink : Tester.Acct := ⟨key 5, key 0, 50, [], false, true⟩
+    let useIx := Tester.bytesOf hUse.disc ++ Tester.bytesOf 7
+    let cUseOk : Tester.Case := ⟨"use_box", "", [accBox, accWho, accClk, accSink], none, useIx⟩
+    match (Tester.runCase out.program cUseOk pid).1 with
+    | .ok st =>
+      expect "stored non-zero bool & Clock words (11,13,15) read accurately"
+        (st.post.cells 0 12 == 10 + 100 + 20 + 3000 + 7)
+      expect "pubkey self-copy preserves all 4 words"
+        ((List.range 4).all fun k => st.post.cells 0 (13 + k) == (keyWords pid)[k]!)
+    | .error e => expect "use_box valid case succeeds" false s!"err {e}"
+
+    expect "missing account rejected (errKeys)"
+      (runErr out.program { cUseOk with accts := [accBox, accWho, accClk] } pid == some errKeys)
+    expect "too many accounts rejected (errKeys)"
+      (runErr out.program { cUseOk with accts := [accBox, accWho, accClk, accSink, accSink] } pid == some errKeys)
+    expect "duplicate account marker rejected (errDup)"
+      (runErr out.program { cUseOk with dup := some (3, 0) } pid == some errDup)
+    expect "wrong owner rejected (3007)"
+      (runErr out.program { cUseOk with accts := [{ accBox with owner := key 8 }, accWho, accClk, accSink] } pid == some codeBadOwner)
+    expect "wrong data length rejected (3003)"
+      (runErr out.program { cUseOk with accts := [{ accBox with data := validBoxData ++ List.replicate 8 0 }, accWho, accClk, accSink] } pid == some codeBadLen)
+    expect "wrong state discriminator rejected (3002)"
+      (runErr out.program { cUseOk with accts := [{ accBox with data := Tester.bytesOf 12345 ++ validBoxData.drop 8 }, accWho, accClk, accSink] } pid == some codeBadDisc)
+    expect "read-only mutable account rejected (3006)"
+      (runErr out.program { cUseOk with accts := [{ accBox with writable := false }, accWho, accClk, accSink] } pid == some codeNotMutable)
+    expect "unsigned Signer rejected (3010)"
+      (runErr out.program { cUseOk with accts := [accBox, { accWho with signer := false }, accClk, accSink] } pid == some codeNotSigner)
+    expect "fake Clock address rejected (3015)"
+      (runErr out.program { cUseOk with accts := [accBox, accWho, { accClk with key := key 6 }, accSink] } pid == some codeBadSysvar)
+
+    let baseMem := Tester.memOf (Tester.serialize cInitOk pid)
+    let overLenBytes := Tester.bytesOf (maxDataLen + 1)
+    let overMem : Mem := fun a =>
+      let off := (a - Tester.inputPtr).toNat
+      if 88 ≤ off && off < 96 then overLenBytes[off - 88]! else baseMem a
+    expect "account data > 10 MiB rejected (errData)"
+      (match out.program.run overMem Tester.inputPtr with | .error c => c == errData | .ok _ => false)
+
+    let cShut : Tester.Case := ⟨"shut", "", [accBox, accWho, accSink], none, Tester.bytesOf hShut.disc⟩
+    match Tester.runCase out.program cShut pid with
+    | (.ok st, .ok [(l0, d0), _, (l2, _)]) =>
+      expect "close drains source lamports and credits destination" (l0 == 0 && l2 == 550)
+      expect "close writes closedDisc tombstone" (st.post.cells 0 11 == closedDisc)
+      let closedAcct : Tester.Acct := { accBox with lamports := 0, data := d0 }
+      expect "closed account cannot be re-initialized in same tx (3000)"
+        (runErr out.program { cInitOk with accts := [closedAcct] } pid == some codeAlreadyInit)
+      expect "closed account cannot be used as live state (3002)"
+        (runErr out.program { cUseOk with accts := [closedAcct, accWho, accClk, accSink] } pid == some codeBadDisc)
+    | _ => expect "close execution succeeds" false
 
 def main : IO UInt32 := do
   frontendTests
   semanticsTests
   signerTests
+  tcbAuditTests
   checkerTests
   proverTests
   let n ← failures.get

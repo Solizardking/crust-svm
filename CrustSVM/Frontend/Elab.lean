@@ -61,6 +61,9 @@ def keyWords (bs : List UInt8) : List UInt64 :=
 
 def clockId : String := "SysvarC1ock11111111111111111111111111111111"
 
+/-- Predefined value names documented in `docs/LANGUAGE.md`; cannot be redefined or shadowed. -/
+def builtinValues : List String := ["U64_MAX", "program_id"]
+
 inductive Kind where
   | state (s : StateDecl)
   | signer
@@ -197,7 +200,7 @@ def stateBytes (s : StateDecl) : Nat := 8 + 8 * stateWords s
 
 private def findAcc (p : Pos) (n : String) : M AccInfo := do
   match (← read).accs.find? (·.decl.name == n) with
-  | some a => markUsed n; return a
+  | some a => markUsed s!"acc {n}"; return a
   | none => err p s!"unknown account `{n}`"
 
 /-- Word offset and type of `acc.f`, shared by code and specs. -/
@@ -267,12 +270,11 @@ partial def elabExpr (e : SExpr) : M Val := do
   | .name p s =>
     let ctx ← read
     if let some b := (← get).scope.lookup s then
-      markUsed s
       match b with
       | .loc slot t _ => return readSlot slot t
       | .const v => return v
     if let some (t, w) := ctx.args.lookup s then
-      markUsed s
+      markUsed s!"arg {s}"
       return match readCell ctx.nAccs w t with
         | .word (.rel ..) _ => .word (.cell ctx.nAccs w) true  -- checked to be 0 or 1 on entry
         | v => v
@@ -330,8 +332,13 @@ partial def elabExpr (e : SExpr) : M Val := do
     select p c va vb
   | .block _ lets body =>
     let saved := (← get).scope
-    for (_, n, e) in lets do
-      let v ← atomize (← elabExpr e)
+    for (q, n, t, e) in lets do
+      if builtinValues.contains n then err q s!"`{n}` is a built-in value and cannot be shadowed"
+      if (← read).accs.any (·.decl.name == n) then err q s!"`{n}` is already the name of an account"
+      let v ← elabExpr e
+      if let some t := t then
+        if t != v.ty then err e.pos s!"`{n}` is declared {t.name}, found {v.ty.name}"
+      let v ← atomize v
       modify fun s => { s with scope := (n, .const v) :: s.scope }
     let v ← elabExpr body
     modify fun s => { s with scope := saved }
@@ -342,6 +349,8 @@ partial def elabExpr (e : SExpr) : M Val := do
     let .word x _ ← atomize (.word (← word a.pos .u64 (← elabExpr a)) false) | err p "expected u64"
     let .word y _ ← atomize (.word (← word b.pos .u64 (← elabExpr b)) false) | err p "expected u64"
     return .word (.ite (.rel (if isMin then .le else .ge) x y) x y) false
+  | .call p "min" args => err p s!"`min` takes 2 arguments, found {args.length}"
+  | .call p "max" args => err p s!"`max` takes 2 arguments, found {args.length}"
   | .call p f args =>
     let ctx ← read
     let some fn := ctx.fns.find? (·.name == f) | err p s!"unknown function `{f}`"
@@ -404,6 +413,7 @@ partial def elabStmts (ss : List SStmt) : M Unit := inScope (ss.forM elabStmt)
 partial def elabStmt (s : SStmt) : M Unit := do
   match s with
   | .let p m n t e =>
+    if builtinValues.contains n then err p s!"`{n}` is a built-in value and cannot be shadowed"
     let v ← elabExpr e
     if let some t := t then
       if t != v.ty then err e.pos s!"`{n}` is declared {t.name}, found {v.ty.name}"
@@ -453,6 +463,8 @@ partial def elabStmt (s : SStmt) : M Unit := do
     let a ← lit lo
     let b ← lit hi
     if b - a > 64 then err p s!"this loop runs {b - a} times; at most 64 iterations are unrolled"
+    if builtinValues.contains v then err p s!"`{v}` is a built-in value and cannot be shadowed"
+    if (← read).accs.any (·.decl.name == v) then err p s!"`{v}` is already the name of an account"
     for i in [a:b] do
       let saved := (← get).scope
       modify fun s => { s with scope := (v, .const (.word (.lit (UInt64.ofNat i)) false)) :: s.scope }
@@ -528,6 +540,9 @@ partial def elabSpec (c : SpecCtx) (old : Bool) (e : SExpr) : Except Diag SVal :
     if let some (t, w) := c.ctx.args.lookup s then return specCell true c.ctx.nAccs w t
     if let some v := c.ctx.consts.lookup s then return constSpec v
     if s == "U64_MAX" then return .int (.lit 18446744073709551615)
+    if s == "program_id" then
+      if c.self.isSome then specErr p "an invariant can only mention the fields of its own state"
+      return specCell true c.ctx.nAccs (2 + c.ctx.nArgs) .pubkey
     specErr p s!"unknown name `{s}` in a specification"
   | .field p (.name _ a) f =>
     if c.self.isSome then specErr p "an invariant can only mention the fields of its own state"
@@ -540,6 +555,7 @@ partial def elabSpec (c : SpecCtx) (old : Bool) (e : SExpr) : Except Diag SVal :
   | .call p "old" [e] =>
     if c.self.isSome then specErr p "`old(...)` has no meaning in an invariant"
     elabSpec c true e
+  | .call p "old" args => specErr p s!"`old` takes 1 argument, found {args.length}"
   | .call p f _ => specErr p s!"`{f}` cannot be used in a specification; write the formula out"
   | .not _ a => return .fml (.not (← fml a))
   | .bin p op a b =>
@@ -631,13 +647,13 @@ private def noDup (what : String) (xs : List (Pos × String)) : Except Diag Unit
 private def invariantName (s : StateDecl) (i : Nat) (c : SClause) : String :=
   c.name.getD s!"{s.name.toLower}_invariant_{i + 1}"
 
-private partial def mentionsName (n : String) : SExpr → Bool
-  | .name _ m => n == m
-  | .field _ e _ | .not _ e => mentionsName n e
-  | .bin _ _ a b => mentionsName n a || mentionsName n b
-  | .call _ _ as => as.any (mentionsName n)
-  | .ite _ a b c => mentionsName n a || mentionsName n b || mentionsName n c
-  | .block _ ls b => ls.any (fun l => mentionsName n l.2.2) || mentionsName n b
+private partial def mentionsAcc (n : String) : SExpr → Bool
+  | .field _ (.name _ m) _ => n == m
+  | .field _ e _ | .not _ e => mentionsAcc n e
+  | .bin _ _ a b => mentionsAcc n a || mentionsAcc n b
+  | .call _ _ as => as.any (mentionsAcc n)
+  | .ite _ a b c => mentionsAcc n a || mentionsAcc n b || mentionsAcc n c
+  | .block _ ls b => ls.any (fun l => mentionsAcc n l.2.2.2) || mentionsAcc n b
   | _ => false
 
 private def elabInstr (base : Ctx) (d : InstrDecl) : Except Diag (Instr × List Diag × List String) := do
@@ -647,6 +663,8 @@ private def elabInstr (base : Ctx) (d : InstrDecl) : Except Diag (Instr × List 
     throw ⟨d.pos, s!"an instruction can take at most {Core.maxAccounts} accounts"⟩
   let mut accArr : Array AccInfo := #[]
   for (a, i) in d.accounts.zipIdx do
+    if builtinValues.contains a.name then
+      throw ⟨a.pos, s!"`{a.name}` is a built-in value and cannot be an account name"⟩
     if d.args.any (·.name == a.name) then
       throw ⟨a.pos, s!"`{a.name}` is both an account and an argument"⟩
     let kind ← match a.kind with
@@ -666,6 +684,8 @@ private def elabInstr (base : Ctx) (d : InstrDecl) : Except Diag (Instr × List 
   let mut args := []
   let mut w := 2
   for a in d.args do
+    if builtinValues.contains a.name then
+      throw ⟨a.pos, s!"`{a.name}` is a built-in value and cannot be an argument name"⟩
     args := args ++ [(a.name, a.ty, w)]
     w := w + a.ty.words
   let nArgs := w - 2
@@ -716,11 +736,11 @@ private def elabInstr (base : Ctx) (d : InstrDecl) : Except Diag (Instr × List 
       warns := warns.push ⟨d.pos, s!"`{d.name}` requires a signature but never compares the signer's key with stored state, so any signer is accepted"⟩
   for a in accs do
     if let .signer := a.kind then continue
-    let spec := d.ensures.any fun c => mentionsName a.decl.name c.expr
-    unless st.used.contains a.decl.name || spec || a.decl.isInit do
+    let spec := d.ensures.any fun c => mentionsAcc a.decl.name c.expr
+    unless st.used.contains s!"acc {a.decl.name}" || spec || a.decl.isInit do
       warns := warns.push ⟨a.decl.pos, s!"account `{a.decl.name}` is never used"⟩
   for a in d.args do
-    unless st.used.contains a.name do warns := warns.push ⟨a.pos, s!"argument `{a.name}` is never used"⟩
+    unless st.used.contains s!"arg {a.name}" do warns := warns.push ⟨a.pos, s!"argument `{a.name}` is never used"⟩
   if clauses.size == signers.length then
     warns := warns.push ⟨d.pos, s!"`{d.name}` has no `ensures` or invariant, so `prove` has nothing to say about it"⟩
   return (⟨d, accs, args, handler, ⟨assumes.toList, clauses.toList⟩, poss.toList⟩, warns.toList, st.used)
@@ -739,17 +759,26 @@ def elaborate (d : ProgramDecl) : Except Diag Output := do
     for f in s.fields do
       if ["key", "owner", "lamports", "is_signer", "is_writable"].contains f.name then
         throw ⟨f.pos, s!"`{f.name}` is a built-in account property and cannot be a field name"⟩
+      if builtinValues.contains f.name then
+        throw ⟨f.pos, s!"`{f.name}` is a built-in value and cannot be a field name"⟩
     if wFields + stateWords s > 1024 then throw ⟨s.pos, s!"`{s.name}` is too large (at most 1012 words)"⟩
   for f in d.fns do
     noDup "parameter" (f.params.map fun q => (q.pos, q.name))
     if ["min", "max", "move_lamports", "close"].contains f.name then
       throw ⟨f.pos, s!"`{f.name}` is a built-in function"⟩
+    if builtinValues.contains f.name then
+      throw ⟨f.pos, s!"`{f.name}` is a built-in value"⟩
+    for q in f.params do
+      if builtinValues.contains q.name then
+        throw ⟨q.pos, s!"`{q.name}` is a built-in value and cannot be a parameter name"⟩
   let errors := d.errors.zipIdx.map fun ((_, n), i) => (n, codeUser + UInt64.ofNat i)
   let mut ctx : Ctx := { errors, consts := [], states := d.states, fns := d.fns }
   for (p, n, t, e) in d.consts do
-    let (v, _) ← (elabExpr e).run { ctx with fns := [] } |>.run {}
+    if builtinValues.contains n then
+      throw ⟨p, s!"`{n}` is a built-in value and cannot be redefined"⟩
+    let (v, st) ← (elabExpr e).run { ctx with fns := [] } |>.run {}
     if v.ty != t then throw ⟨e.pos, s!"`{n}` is declared {t.name}, found {v.ty.name}"⟩
-    let isLit := match v with
+    let isLit := st.pre.isEmpty && match v with
       | .word (.lit _) _ => true
       | .key ws => ws.all fun | .lit _ => true | _ => false
       | _ => false
@@ -760,6 +789,13 @@ def elaborate (d : ProgramDecl) : Except Diag Output := do
     let binds := f.params.map fun q => (q.name, Binding.const (readSlot 0 q.ty))
     let (v, _) ← (elabExpr f.body).run { ctx with fns := d.fns.takeWhile (·.name != f.name) } |>.run { scope := binds }
     if v.ty != f.ret then throw ⟨f.pos, s!"`{f.name}` is declared to return {f.ret.name} but returns {v.ty.name}"⟩
+  -- check state invariants even if no instruction uses that state
+  for s in d.states do
+    let mut seen : List (Pos × String) := []
+    for (c, i) in s.invariants.zipIdx do
+      discard <| elabFml { ctx, self := some (s, 0) } c.expr
+      seen := seen ++ [(c.pos, invariantName s i c)]
+    noDup "invariant name" seen
   let mut instrArr := #[]
   let mut warns := #[]
   let mut used := []

@@ -3,9 +3,12 @@
 For researchers reviewing Crust-SVM. It says what is claimed, what the claim rests on, where a bug
 could hide, what we already know is missing, and how to reproduce every result.
 
-Review the current `main` branch, and quote the commit you reviewed. The project has had no
-independent review. The known gaps below come from the authors' own pass, so treat them as a
-starting point and not as the full list.
+Review the current `main` branch, and quote the commit you reviewed. One review is complete:
+[crust-svm-2](../evidence/audit/crust-svm-2-devtino2605.md) by `devtino2605` covered `Core.lean` and
+the frontend at `227bdf9`, and fixed five frontend bugs. Later frontend changes, including signature
+clauses, and the other areas below have not been independently reviewed. Read that report first so
+you don't repeat it. The known gaps combine it with the authors' own pass; they are a starting point,
+not the full list.
 
 ## The claim
 
@@ -130,6 +133,15 @@ cluster. The harness also turns signature verification off and sets the signer f
 **G9. The tester is not independent of the frontend.** Expected results come from the same elaborated
 program, so replay can expose a wrong compiler or runtime model, but not a mis-parsed source file.
 
+**G10. Open items from the crust-svm-2 review**, described in its section 5:
+- The `Clock` check compares the key but not the data length, and `unix_timestamp` is signed in
+  Solana but unsigned here.
+- With a hand-written proof file, a per-clause line can say `proved` for a theorem of the wrong type.
+  The final verdict is still `NOT verified`, and the exit code is non-zero.
+- No lint fires for a second `Signer` that is never used.
+- Lamports can be moved back into an account after `close` in the same instruction, which leaves it
+  alive but unusable.
+
 ## Reproduce the results
 
 You need elan, rustup and about 11 minutes for a clean build on 4 cores. No wallet, key or network
@@ -159,8 +171,8 @@ fcf89da564c7bc0d745b592f099afae93548f81b3cc0eabe17b1dea856c9e6b2  pool.so
 b1fc7b76521ebb4ba0e1557612ac82b96c751d3d7a8f0752f4d620bbbbd3a5be  vault.so
 ```
 
-GitHub Actions has not run on this repository yet, so these results have only been reproduced on the
-authors' machine. A report that they do or do not reproduce elsewhere is valuable by itself.
+The crust-svm-2 reviewer reports the same four hashes from their own build. GitHub Actions has not
+completed a run on this repository yet.
 
 ### Useful while reviewing
 
