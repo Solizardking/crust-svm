@@ -547,6 +547,8 @@ partial def elabSpec (c : SpecCtx) (old : Bool) (e : SExpr) : Except Diag SVal :
   | .field p (.name _ a) f =>
     if c.self.isSome then specErr p "an invariant can only mention the fields of its own state"
     let some acc := c.ctx.accs.find? (·.decl.name == a) | specErr p s!"unknown account `{a}`"
+    if f == "is_signer" then return .fml (.rel .ne (.flag acc.idx 1) (.lit 0))
+    if f == "is_writable" then return .fml (.rel .ne (.flag acc.idx 2) (.lit 0))
     match accField acc f with
     | .ok (w, t) => return specCell old acc.idx w t
     | .error m => specErr p m
@@ -713,6 +715,14 @@ private def elabInstr (base : Ctx) (d : InstrDecl) : Except Diag (Instr × List 
           name := s!"{a.decl.name}_{invariantName s i c}", isInvariant := true
           fml := .imp (.rel .eq (.cell a.idx wDisc) (.lit (stateDisc s).toNat)) f }
         poss := poss.push c.pos
+  -- Every declared signer signed. Stated separately from `accountChecks`, so a missing check is a
+  -- failed proof instead of a silent hole.
+  for a in accs do
+    if let .signer := a.kind then
+      clauses := clauses.push {
+        name := s!"{a.decl.name}_signed", isInvariant := false
+        fml := .rel .ne (.flag a.idx 1) (.lit 0) }
+      poss := poss.push a.decl.pos
   noDup "clause name" (clauses.toList.zip poss.toList |>.map fun (c, p) => (p, c.name))
   -- lints
   let mut warns := st.warns
@@ -731,7 +741,7 @@ private def elabInstr (base : Ctx) (d : InstrDecl) : Except Diag (Instr × List 
       warns := warns.push ⟨a.decl.pos, s!"account `{a.decl.name}` is never used"⟩
   for a in d.args do
     unless st.used.contains s!"arg {a.name}" do warns := warns.push ⟨a.pos, s!"argument `{a.name}` is never used"⟩
-  if clauses.isEmpty then
+  if clauses.size == signers.length then
     warns := warns.push ⟨d.pos, s!"`{d.name}` has no `ensures` or invariant, so `prove` has nothing to say about it"⟩
   return (⟨d, accs, args, handler, ⟨assumes.toList, clauses.toList⟩, poss.toList⟩, warns.toList, st.used)
 

@@ -20,6 +20,9 @@ inductive Term where
   | lit  (n : Int)
   | cell (acc word : Nat)
   | old  (acc word : Nat)
+  /-- Header byte `k` of an account: 1 = is_signer, 2 = is_writable. No Core statement writes
+      header bytes, so they are read from the state before the instruction. -/
+  | flag (acc k : Nat)
   | add  (a b : Term)
   | sub  (a b : Term)
   | mul  (a b : Term)
@@ -56,6 +59,7 @@ def Term.val (pre post : NState) : Term → Int
   | .lit n => n
   | .cell a w => post.cells a w
   | .old a w => pre.cells a w
+  | .flag a k => pre.flags a k
   | .add a b => a.val pre post + b.val pre post
   | .sub a b => a.val pre post - b.val pre post
   | .mul a b => a.val pre post * b.val pre post

@@ -111,12 +111,17 @@ def explainGoal (i : Instr) (t : String) : String := Id.run do
       let n := cellName i a w
       for (st, tag) in [("s", ""), ("pre", ""), ("post", "'")] do
         t := (t.replace s!"({st}.cells {a} {w})" (n ++ tag)).replace s!"{st}.cells {a} {w}" (n ++ tag)
+  for a in i.accs do
+    for (k, f) in [(1, "is_signer"), (2, "is_writable")] do
+      for st in ["s", "pre", "post"] do
+        t := (t.replace s!"({st}.flags {a.idx} {k})" s!"{a.decl.name}.{f}").replace
+          s!"{st}.flags {a.idx} {k}" s!"{a.decl.name}.{f}"
   let mut seen : List String := []
   for l in t.splitOn "\n" do
     let body := match l.splitOn " : " with | h :: r@(_ :: _) => if h.startsWith "h" then " : ".intercalate r else l | _ => l
     let noise := body.trimAscii.isEmpty || body.startsWith "case " || seen.contains body ||
       (l.startsWith "h" && ((body.splitOn "< 18446744073709551616").length > 1 ||
-        ["discriminator", "data_len", ".owner[", "is_writable", "is_signer", ".vars", ".key["].any
+        ["discriminator", "data_len", ".owner[", ".vars", ".key["].any
           fun k => (body.splitOn k).length > 1))
     unless noise do seen := seen ++ [body]
   return "\n".intercalate (seen.map ("    " ++ ·))

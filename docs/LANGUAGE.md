@@ -61,6 +61,9 @@ short-circuit. `min` and `max` are built in.
 after the instruction and `old(e)` the state before. Formulas use the same operators plus `==>`, over
 unbounded integers. Unnamed clauses are called `ensures_1`, `ensures_2`, and so on.
 
+Formulas can also use `account.is_signer` and `account.is_writable`. Each `Signer` account adds a clause
+of its own, `<account>_signed`, so `prove` reports whether every declared signer really has to sign.
+
 An `invariant` in a `state` type is assumed for initialised accounts and proved for every account the
 instruction may change.
 
