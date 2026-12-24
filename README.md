@@ -77,11 +77,14 @@ every build, and the build fails if validation does.
   `crust-svm core file.crust` prints it so you can read what was actually proved.
 - The checker runs as compiled Lean, so the Lean compiler is trusted along with its kernel. The
   machine model and runtime input layout, the ELF loader and the validator client are trusted too.
+- The machine model has flat memory without access faults, and specifications cannot mention
+  signatures. Check signer requirements in the `core` output.
 - Compute units and rent are not modelled. A program can be correct and still run out of budget.
 - A specification only says what you wrote. Crust-SVM cannot tell you that you forgot a clause.
 - Proof files are Lean code and run on your machine. Read one before running it.
 
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the full list of assumptions.
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the full list of assumptions, and
+[docs/AUDIT.md](docs/AUDIT.md) is the guide for reviewers, with the known gaps.
 
 ## Examples
 
