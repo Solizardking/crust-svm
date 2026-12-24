@@ -85,12 +85,13 @@ def randKey : G (List UInt8) := do (List.range 32).mapM fun _ => do return UInt8
 
 /-- Integers near the edges where contracts break, plus values already used in this case. -/
 def randU64 (pool : List UInt64) : G UInt64 := do
-  match ← below 10 with
+  match ← below 11 with
   | 0 => return 0
   | 1 => return 1
   | 2 => oneOf [0xffffffffffffffff, 0xfffffffffffffffe, 0x7fffffffffffffff, 0x8000000000000000]
-  | 3 | 4 => return UInt64.ofNat (← below 1000)
-  | 5 | 6 => return UInt64.ofNat (← below 1000000000000)
+  | 3 => oneOf [0xffffffff, 0x100000000, 0x100000001, 0xfffffffffffffffd]
+  | 4 | 5 => return UInt64.ofNat (← below 1000)
+  | 6 | 7 => return UInt64.ofNat (← below 1000000000000)
   | _ => if pool.isEmpty then return UInt64.ofNat (← below 100) else
     let v ← oneOf pool
     match ← below 5 with
@@ -158,7 +159,19 @@ def genCase (i : Instr) (programId : List UInt8) : G Case := do
             fs := fs ++ bytesOf v
       data := fs
     | _ => if ← chance 20 then owner := ← randKey
-    let lamports := 1 + UInt64.ofNat (← below 10000000000000)
+    -- Include exact rent-exempt boundaries for this account's data length and a
+    -- minimal 1-lamport account, alongside ordinary funded accounts. (Zero lamports
+    -- would make the account absent before execution rather than a rent boundary.)
+    -- 5080 lamports/byte is LiteSVM 0.18.2's active SIMD-0437 rate; examples use the
+    -- conservative 6960 formula for their own reserve checks.
+    let rentMin : Nat := (128 + data.length) * 5080
+    let lamports : UInt64 ← do
+      match ← below 12 with
+      | 0 => pure (UInt64.ofNat (rentMin - 1))
+      | 1 => pure (UInt64.ofNat rentMin)
+      | 2 => pure (UInt64.ofNat (rentMin + 1))
+      | 3 => pure 1
+      | _ => pure (1 + UInt64.ofNat (← below 10000000000000))
     let signer := match a.kind with | .signer => true | _ => false
     accts := accts.push ⟨k, owner, lamports, data, signer, a.decl.isMut⟩
   let mut c : Case := ⟨i.handler.name, "", accts.toList, none, bytesOf i.handler.disc ++ args⟩

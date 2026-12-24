@@ -22,4 +22,26 @@ Vectors that leave an account below the rent-exempt minimum are reported as excl
 Toolchain: Lean from `lean-toolchain`, Rust from `harness/rust-toolchain.toml`, dependencies from
 `lake-manifest.json` and `harness/Cargo.lock`. Output is deterministic for a given compiler version.
 
-No comparison with Lean-SVM, Crust or rustc has been run, so none is claimed.
+`scripts/benchmark.py` is a separate, local size/CU comparison against the closest built-in
+`Solizardking/Crust` sBPF targets (not identical programs); see the notes in that script and its
+JSON report. No comparison with Lean-SVM or rustc is included, and nothing is claimed beyond the
+tested programs.
+
+## Adversarial and benchmark suites
+
+These are opt-in one-command suites and need the binaries produced by `scripts/check.sh`.
+`scripts/adversarial.py` fuzzes extra seeds with the boundary-expanded generator, checks
+rent-exempt exclusions, mutates ELF/vector/spec/receipt artifacts, and writes
+`build/adversarial/report.json`:
+
+```sh
+python3 scripts/adversarial.py
+```
+
+`scripts/benchmark.py` needs a `Solizardking/Crust` checkout at commit
+`53ea682ffc6f3803bda7235a50e9011fa25c064b` and a Python interpreter with `solders==0.29.0`
+for Crust's own replay scripts, and writes `build/benchmark-report.json`:
+
+```sh
+python3 scripts/benchmark.py --crust /path/to/Crust --crust-python /path/to/python
+```

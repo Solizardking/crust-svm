@@ -88,7 +88,7 @@ every build, and the build fails if validation does.
 | Program | Obligations proved | ELF bytes | Build | Vectors replayed | CU of accepted cases |
 |---|---|---|---|---|---|
 | [counter](examples/counter.crust) | 4 of 4 | 1,696 | 2 s | 260 | 72–87 |
-| [vault](examples/vault.crust): time-locked SOL | 13 of 13 | 3,352 | 20 s | 560 | 67–142 |
+| [vault](examples/vault.crust): time-locked SOL | 13 of 13 | 3,352 | 20 s | 559 | 67–142 |
 | [ledger](examples/ledger.crust): capped token ledger | 12 of 12 | 3,952 | 23 s | 570 | 77–154 |
 | [pool](examples/pool.crust): constant-product swap | 7 of 7, one by hand | 2,480 | 7 s | 310 | 89–157 |
 
