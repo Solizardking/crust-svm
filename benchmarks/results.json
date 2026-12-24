@@ -1,0 +1,537 @@
+{
+  "schema": "crust-svm/benchmark/v1",
+  "generated_utc": "2026-12-24T08:50:24Z",
+  "environment": {
+    "os": "Windows 11 (10.0.26300)",
+    "arch": "AMD64",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "python": "3.14.1",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "litesvm": "0.18.2",
+    "crust_svm_baseline_commit": "227bdf925efd327585ab422a1485e68c552bdb52",
+    "solizardking_crust_commit": "b9d04f01299a12c4b084cffb74776e0f586e4177"
+  },
+  "programs": {
+    "counter": {
+      "comparison_note": "exact identical vector corpus across all compilers",
+      "crust_svm": {
+        "accepted_total": 80,
+        "elf_bytes": 1696,
+        "elf_sha256": "12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47",
+        "instructions": {
+          "increment": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 87,
+            "mean_cu": 87.0,
+            "median_cu": 87,
+            "min_cu": 87,
+            "mismatched": 0,
+            "rejected": 100
+          },
+          "initialize": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 72,
+            "mean_cu": 72.0,
+            "median_cu": 72,
+            "min_cu": 72,
+            "mismatched": 0,
+            "rejected": 80
+          }
+        },
+        "max_cu": 87,
+        "mean_cu": 79.5,
+        "median_cu": 87,
+        "min_cu": 72,
+        "mismatched_total": 0,
+        "sbpf_instructions": 161
+      },
+      "crust_default": {
+        "accepted_total": 39,
+        "elf_bytes": 1072,
+        "elf_sha256": "f13882817817ac76ad5dce61986c7242ead542416beb041dca4b27474c67e992",
+        "instructions": {
+          "increment": {
+            "accepted": 39,
+            "excluded_sub_rent": 0,
+            "max_cu": 65,
+            "mean_cu": 65.0,
+            "median_cu": 65,
+            "min_cu": 65,
+            "mismatched": 1,
+            "rejected": 100
+          },
+          "initialize": {
+            "accepted": 0,
+            "excluded_sub_rent": 0,
+            "max_cu": 0,
+            "mean_cu": 0.0,
+            "median_cu": 0,
+            "min_cu": 0,
+            "mismatched": 40,
+            "rejected": 80
+          }
+        },
+        "max_cu": 65,
+        "mean_cu": 65.0,
+        "median_cu": 65,
+        "min_cu": 65,
+        "mismatched_total": 41
+      },
+      "crust_optimize": {
+        "accepted_total": 39,
+        "elf_bytes": 1072,
+        "elf_sha256": "f13882817817ac76ad5dce61986c7242ead542416beb041dca4b27474c67e992",
+        "instructions": {
+          "increment": {
+            "accepted": 39,
+            "excluded_sub_rent": 0,
+            "max_cu": 65,
+            "mean_cu": 65.0,
+            "median_cu": 65,
+            "min_cu": 65,
+            "mismatched": 1,
+            "rejected": 100
+          },
+          "initialize": {
+            "accepted": 0,
+            "excluded_sub_rent": 0,
+            "max_cu": 0,
+            "mean_cu": 0.0,
+            "median_cu": 0,
+            "min_cu": 0,
+            "mismatched": 40,
+            "rejected": 80
+          }
+        },
+        "max_cu": 65,
+        "mean_cu": 65.0,
+        "median_cu": 65,
+        "min_cu": 65,
+        "mismatched_total": 41
+      }
+    },
+    "ledger": {
+      "comparison_note": "exact identical vector corpus across all compilers",
+      "crust_svm": {
+        "accepted_total": 160,
+        "elf_bytes": 3952,
+        "elf_sha256": "71421645011707ee9caaebbb245d23a81eb9cbb1786adfbdcafac863a93d1a4f",
+        "instructions": {
+          "create_mint": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 77,
+            "mean_cu": 77.0,
+            "median_cu": 77,
+            "min_cu": 77,
+            "mismatched": 0,
+            "rejected": 80
+          },
+          "mint_to": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 154,
+            "mean_cu": 154.0,
+            "median_cu": 154,
+            "min_cu": 154,
+            "mismatched": 0,
+            "rejected": 120
+          },
+          "open_holding": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 115,
+            "mean_cu": 115.0,
+            "median_cu": 115,
+            "min_cu": 115,
+            "mismatched": 0,
+            "rejected": 89
+          },
+          "transfer": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 153,
+            "mean_cu": 153.0,
+            "median_cu": 153,
+            "min_cu": 153,
+            "mismatched": 0,
+            "rejected": 120
+          }
+        },
+        "max_cu": 154,
+        "mean_cu": 124.75,
+        "median_cu": 153,
+        "min_cu": 77,
+        "mismatched_total": 0,
+        "sbpf_instructions": 436
+      },
+      "crust_default": {
+        "accepted_total": 80,
+        "elf_bytes": 3016,
+        "elf_sha256": "8dddfcbdd3843d96d269b36b2f3ab12266f566d126d20498792d52a306f05469",
+        "instructions": {
+          "create_mint": {
+            "accepted": 0,
+            "excluded_sub_rent": 0,
+            "max_cu": 0,
+            "mean_cu": 0.0,
+            "median_cu": 0,
+            "min_cu": 0,
+            "mismatched": 40,
+            "rejected": 80
+          },
+          "mint_to": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 105,
+            "mean_cu": 105.0,
+            "median_cu": 105,
+            "min_cu": 105,
+            "mismatched": 0,
+            "rejected": 120
+          },
+          "open_holding": {
+            "accepted": 0,
+            "excluded_sub_rent": 0,
+            "max_cu": 0,
+            "mean_cu": 0.0,
+            "median_cu": 0,
+            "min_cu": 0,
+            "mismatched": 40,
+            "rejected": 89
+          },
+          "transfer": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 112,
+            "mean_cu": 112.0,
+            "median_cu": 112,
+            "min_cu": 112,
+            "mismatched": 0,
+            "rejected": 120
+          }
+        },
+        "max_cu": 112,
+        "mean_cu": 108.5,
+        "median_cu": 112,
+        "min_cu": 105,
+        "mismatched_total": 80
+      },
+      "crust_optimize": {
+        "accepted_total": 80,
+        "elf_bytes": 2960,
+        "elf_sha256": "0aed14bd2807beb3614bfcf6f3189892521c57df027f392b0ac2cbe43757ffe2",
+        "instructions": {
+          "create_mint": {
+            "accepted": 0,
+            "excluded_sub_rent": 0,
+            "max_cu": 0,
+            "mean_cu": 0.0,
+            "median_cu": 0,
+            "min_cu": 0,
+            "mismatched": 40,
+            "rejected": 80
+          },
+          "mint_to": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 102,
+            "mean_cu": 102.0,
+            "median_cu": 102,
+            "min_cu": 102,
+            "mismatched": 0,
+            "rejected": 120
+          },
+          "open_holding": {
+            "accepted": 0,
+            "excluded_sub_rent": 0,
+            "max_cu": 0,
+            "mean_cu": 0.0,
+            "median_cu": 0,
+            "min_cu": 0,
+            "mismatched": 40,
+            "rejected": 89
+          },
+          "transfer": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 108,
+            "mean_cu": 108.0,
+            "median_cu": 108,
+            "min_cu": 108,
+            "mismatched": 0,
+            "rejected": 120
+          }
+        },
+        "max_cu": 108,
+        "mean_cu": 105.0,
+        "median_cu": 108,
+        "min_cu": 102,
+        "mismatched_total": 80
+      }
+    },
+    "pool": {
+      "comparison_note": "exact identical vector corpus across all compilers",
+      "crust_svm": {
+        "accepted_total": 80,
+        "elf_bytes": 2480,
+        "elf_sha256": "fcf89da564c7bc0d745b592f099afae93548f81b3cc0eabe17b1dea856c9e6b2",
+        "instructions": {
+          "create": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 89,
+            "mean_cu": 89.0,
+            "median_cu": 89,
+            "min_cu": 89,
+            "mismatched": 0,
+            "rejected": 100
+          },
+          "swap_x_for_y": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 157,
+            "mean_cu": 156.7,
+            "median_cu": 157,
+            "min_cu": 153,
+            "mismatched": 0,
+            "rejected": 130
+          }
+        },
+        "max_cu": 157,
+        "mean_cu": 122.85,
+        "median_cu": 153,
+        "min_cu": 89,
+        "mismatched_total": 0,
+        "sbpf_instructions": 258
+      },
+      "crust_default": {
+        "accepted_total": 40,
+        "elf_bytes": 1816,
+        "elf_sha256": "098a37df70f648fadafa20725155d7a1b29131e5134e95ed1813869b6bbe7e25",
+        "instructions": {
+          "create": {
+            "accepted": 0,
+            "excluded_sub_rent": 0,
+            "max_cu": 0,
+            "mean_cu": 0.0,
+            "median_cu": 0,
+            "min_cu": 0,
+            "mismatched": 40,
+            "rejected": 100
+          },
+          "swap_x_for_y": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 117,
+            "mean_cu": 116.48,
+            "median_cu": 117,
+            "min_cu": 114,
+            "mismatched": 0,
+            "rejected": 130
+          }
+        },
+        "max_cu": 117,
+        "mean_cu": 116.48,
+        "median_cu": 117,
+        "min_cu": 114,
+        "mismatched_total": 40
+      },
+      "crust_optimize": {
+        "accepted_total": 40,
+        "elf_bytes": 1768,
+        "elf_sha256": "8aa39e675dca46cf79857e1f9a9ca8cf5b6d6e7b7b4fe5ff14f38acf177c0195",
+        "instructions": {
+          "create": {
+            "accepted": 0,
+            "excluded_sub_rent": 0,
+            "max_cu": 0,
+            "mean_cu": 0.0,
+            "median_cu": 0,
+            "min_cu": 0,
+            "mismatched": 40,
+            "rejected": 100
+          },
+          "swap_x_for_y": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 117,
+            "mean_cu": 116.48,
+            "median_cu": 117,
+            "min_cu": 114,
+            "mismatched": 0,
+            "rejected": 130
+          }
+        },
+        "max_cu": 117,
+        "mean_cu": 116.48,
+        "median_cu": 117,
+        "min_cu": 114,
+        "mismatched_total": 40
+      }
+    },
+    "vault": {
+      "comparison_note": "crust-svm uses SysvarClock account; Solizardking/Crust passes unix_timestamp as u64 arg and requires system-owned empty dest wallet",
+      "crust_svm": {
+        "accepted_total": 159,
+        "elf_bytes": 3352,
+        "elf_sha256": "b1fc7b76521ebb4ba0e1557612ac82b96c751d3d7a8f0752f4d620bbbbd3a5be",
+        "instructions": {
+          "open": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 106,
+            "mean_cu": 106.0,
+            "median_cu": 106,
+            "min_cu": 106,
+            "mismatched": 0,
+            "rejected": 90
+          },
+          "record_deposit": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 67,
+            "mean_cu": 67.0,
+            "median_cu": 67,
+            "min_cu": 67,
+            "mismatched": 0,
+            "rejected": 90
+          },
+          "shut": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 116,
+            "mean_cu": 116.0,
+            "median_cu": 116,
+            "min_cu": 116,
+            "mismatched": 0,
+            "rejected": 100
+          },
+          "withdraw": {
+            "accepted": 39,
+            "excluded_sub_rent": 1,
+            "max_cu": 142,
+            "mean_cu": 142.0,
+            "median_cu": 142,
+            "min_cu": 142,
+            "mismatched": 0,
+            "rejected": 116
+          }
+        },
+        "max_cu": 142,
+        "mean_cu": 107.53,
+        "median_cu": 106,
+        "min_cu": 67,
+        "mismatched_total": 0,
+        "sbpf_instructions": 358
+      },
+      "crust_default": {
+        "accepted_total": 103,
+        "elf_bytes": 2512,
+        "elf_sha256": "0d8c8f2ef61363735b7cfe41a19de9b418d6b6e5225764ed4ad7bc7c1ee5a807",
+        "instructions": {
+          "open": {
+            "accepted": 0,
+            "excluded_sub_rent": 0,
+            "max_cu": 0,
+            "mean_cu": 0.0,
+            "median_cu": 0,
+            "min_cu": 0,
+            "mismatched": 40,
+            "rejected": 66
+          },
+          "record_deposit": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 45,
+            "mean_cu": 45.0,
+            "median_cu": 45,
+            "min_cu": 45,
+            "mismatched": 0,
+            "rejected": 90
+          },
+          "shut": {
+            "accepted": 33,
+            "excluded_sub_rent": 0,
+            "max_cu": 91,
+            "mean_cu": 91.0,
+            "median_cu": 91,
+            "min_cu": 91,
+            "mismatched": 0,
+            "rejected": 68
+          },
+          "withdraw": {
+            "accepted": 30,
+            "excluded_sub_rent": 1,
+            "max_cu": 82,
+            "mean_cu": 82.0,
+            "median_cu": 82,
+            "min_cu": 82,
+            "mismatched": 3,
+            "rejected": 78
+          }
+        },
+        "max_cu": 91,
+        "mean_cu": 70.51,
+        "median_cu": 82,
+        "min_cu": 45,
+        "mismatched_total": 43
+      },
+      "crust_optimize": {
+        "accepted_total": 103,
+        "elf_bytes": 2464,
+        "elf_sha256": "190efd4bd5c08a98e2bc212110c2b1f0989c63c9df9b5699efb36aed9b3489e2",
+        "instructions": {
+          "open": {
+            "accepted": 0,
+            "excluded_sub_rent": 0,
+            "max_cu": 0,
+            "mean_cu": 0.0,
+            "median_cu": 0,
+            "min_cu": 0,
+            "mismatched": 40,
+            "rejected": 66
+          },
+          "record_deposit": {
+            "accepted": 40,
+            "excluded_sub_rent": 0,
+            "max_cu": 43,
+            "mean_cu": 43.0,
+            "median_cu": 43,
+            "min_cu": 43,
+            "mismatched": 0,
+            "rejected": 90
+          },
+          "shut": {
+            "accepted": 33,
+            "excluded_sub_rent": 0,
+            "max_cu": 91,
+            "mean_cu": 91.0,
+            "median_cu": 91,
+            "min_cu": 91,
+            "mismatched": 0,
+            "rejected": 68
+          },
+          "withdraw": {
+            "accepted": 30,
+            "excluded_sub_rent": 1,
+            "max_cu": 78,
+            "mean_cu": 78.0,
+            "median_cu": 78,
+            "min_cu": 78,
+            "mismatched": 3,
+            "rejected": 78
+          }
+        },
+        "max_cu": 91,
+        "mean_cu": 68.57,
+        "median_cu": 78,
+        "min_cu": 43,
+        "mismatched_total": 43
+      }
+    }
+  }
+}

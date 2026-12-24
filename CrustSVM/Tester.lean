@@ -83,21 +83,48 @@ def oneOf {α} [Inhabited α] (xs : List α) : G α := do return xs.getD (← be
 def chance (pct : Nat) : G Bool := do return (← below 100) < pct
 def randKey : G (List UInt8) := do (List.range 32).mapM fun _ => do return UInt8.ofNat (← below 256)
 
-/-- Integers near the edges where contracts break, plus values already used in this case. -/
+/-- Canonical u64 boundary values: 0, 1, 2, 2^32±1, 2^32, 2^63-1, 2^63, 2^64-2, 2^64-1. -/
+def u64Edges : List UInt64 :=
+  [0, 1, 2, 0xffffffff, 0x100000000, 0x100000001,
+   0x7ffffffffffffffe, 0x7fffffffffffffff, 0x8000000000000000,
+   0xfffffffffffffffe, 0xffffffffffffffff]
+
+/-- Default Solana rent-exempt minimum in lamports for an account holding `dataLen` bytes. -/
+def rentExemptMin (dataLen : Nat) : UInt64 :=
+  UInt64.ofNat ((128 + dataLen) * 6960)
+
+/-- Integers near u64 and pairwise arithmetic overflow/underflow boundaries. -/
 def randU64 (pool : List UInt64) : G UInt64 := do
-  match ← below 10 with
+  match ← below 12 with
   | 0 => return 0
   | 1 => return 1
-  | 2 => oneOf [0xffffffffffffffff, 0xfffffffffffffffe, 0x7fffffffffffffff, 0x8000000000000000]
-  | 3 | 4 => return UInt64.ofNat (← below 1000)
-  | 5 | 6 => return UInt64.ofNat (← below 1000000000000)
-  | _ => if pool.isEmpty then return UInt64.ofNat (← below 100) else
+  | 2 | 3 => oneOf u64Edges
+  | 4 | 5 => return UInt64.ofNat (← below 1000)
+  | 6 => return UInt64.ofNat (← below 1000000000000)
+  | _ => if pool.isEmpty then oneOf u64Edges else
     let v ← oneOf pool
-    match ← below 5 with
+    let hi : UInt64 := 0xffffffffffffffff
+    match ← below 8 with
     | 0 => return v + 1
     | 1 => return v - 1
     | 2 => return v / 2
+    | 3 => return hi - v
+    | 4 => return (hi - v) + 1
+    | 5 => return if v > 1 then hi / v else hi
+    | 6 => return if v > 1 then (hi / v) + 1 else 0
     | _ => return v
+
+/-- Account lamports covering normal balances and exact rent-exempt thresholds. -/
+def randLamports (dataLen : Nat) (pool : List UInt64) : G UInt64 := do
+  let rmin := rentExemptMin dataLen
+  match ← below 10 with
+  | 0 => oneOf (if dataLen == 0 then [0, 1, rmin - 1, rmin, rmin + 1] else [1, rmin - 1, rmin, rmin + 1])
+  | 1 =>
+    if pool.isEmpty then oneOf [rmin - 1, rmin, rmin + 1]
+    else
+      let amt ← oneOf pool
+      oneOf [rmin + amt - 1, rmin + amt, rmin + amt + 1]
+  | _ => return rmin + UInt64.ofNat (← below 10000000000)
 
 def systemId : List UInt8 := List.replicate 32 0
 
@@ -158,7 +185,7 @@ def genCase (i : Instr) (programId : List UInt8) : G Case := do
             fs := fs ++ bytesOf v
       data := fs
     | _ => if ← chance 20 then owner := ← randKey
-    let lamports := 1 + UInt64.ofNat (← below 10000000000000)
+    let lamports ← randLamports data.length pool
     let signer := match a.kind with | .signer => true | _ => false
     accts := accts.push ⟨k, owner, lamports, data, signer, a.decl.isMut⟩
   let mut c : Case := ⟨i.handler.name, "", accts.toList, none, bytesOf i.handler.disc ++ args⟩

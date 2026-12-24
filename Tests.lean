@@ -141,11 +141,207 @@ def proverTests : IO Unit := IO.FS.withTempDir fun dir => do
   refused "proof about another program rejected" "swap" bad (some <| hdr "other" ++ "crust_verify t\n")
     "did not load"
 
+
+/-- Compile a single-instruction program once and return a fast `(a0, x) -> Option UInt64` evaluator. -/
+def compileEval (src : String) : Option (UInt64 → UInt64 → Option UInt64) := do
+  let out ← (compileSource src).toOption
+  let i ← out.instrs.head?
+  let sd ← out.decl.states.head?
+  let pid := List.replicate 32 (3 : UInt8)
+  let key (b : UInt8) := List.replicate 32 b
+  let discBytes := Tester.bytesOf (stateDisc sd)
+  let k : Tester.Acct := ⟨key 2, key 0, 5, [], true, false⟩
+  let hdisc := Tester.bytesOf i.handler.disc
+  pure fun a0 x =>
+    let s : Tester.Acct := ⟨key 1, pid, 5, discBytes ++ Tester.bytesOf a0 ++ key 2 ++ Tester.bytesOf 0, false, true⟩
+    let c : Tester.Case := ⟨"go", "", [s, k], none, hdisc ++ Tester.bytesOf x⟩
+    match (Tester.runCase out.program c pid).1 with
+    | .ok st => some (st.post.cells 0 12)
+    | .error _ => none
+
+/-- Part A adversarial suite: u64 boundary matrix, rent-exempt boundaries, multi-byte ELF
+    corruptions, and specification + receipt mutation checks. -/
+def u64BoundaryMatrixTests : IO Unit := do
+  let some fAdd := compileEval (withBody "s.a += x;") | expect "u64 setup add" false
+  let some fSub := compileEval (withBody "s.a -= x;") | expect "u64 setup sub" false
+  let some fMul := compileEval (withBody "s.a *= x;") | expect "u64 setup mul" false
+  let some fDiv := compileEval (withBody "s.a /= x;") | expect "u64 setup div" false
+  let some fMod := compileEval (withBody "s.a %= x;") | expect "u64 setup mod" false
+  let edges := Tester.u64Edges
+  let mut checked := 0
+  let mut bad := 0
+  for a in edges do
+    for x in edges do
+      checked := checked + 5
+      -- Addition overflow boundary
+      let wantAdd : Option UInt64 := if a.toNat + x.toNat < 18446744073709551616 then some (a + x) else none
+      if fAdd a x != wantAdd then bad := bad + 1
+      -- Subtraction underflow boundary
+      let wantSub : Option UInt64 := if x.toNat ≤ a.toNat then some (a - x) else none
+      if fSub a x != wantSub then bad := bad + 1
+      -- Multiplication 64-bit overflow boundary (including 2^32 * 2^32 == 2^64)
+      let wantMul : Option UInt64 := if a.toNat * x.toNat < 18446744073709551616 then some (a * x) else none
+      if fMul a x != wantMul then bad := bad + 1
+      -- Division by zero & boundary quotients
+      let wantDiv : Option UInt64 := if x == 0 then none else some (a / x)
+      if fDiv a x != wantDiv then bad := bad + 1
+      -- Modulo by zero & boundary remainders
+      let wantMod : Option UInt64 := if x == 0 then none else some (a % x)
+      if fMod a x != wantMod then bad := bad + 1
+  expect s!"u64 edge matrix ({checked} boundary evaluations across +,-,*,/,%)" (bad == 0) s!"{bad} mismatches"
+
+def rentAndExamplePropertyFuzzTests : IO Unit := do
+  -- Confirm exact rent-exempt constant parity with vault.crust RESERVE ((128 + 56) * 6960 = 1280640)
+  expect "rent-exempt formula matches 56-byte state reserve (1280640)" (Tester.rentExemptMin 56 == 1280640)
+  for f in ["examples/counter.crust", "examples/ledger.crust", "examples/pool.crust", "examples/vault.crust"] do
+    let src ← IO.FS.readFile f
+    match compileSource src with
+    | .error d => expect s!"fuzz compile {f}" false d.msg
+    | .ok out =>
+      let mut totalCases := 0
+      let mut subRentSeen := 0
+      let mut exactRentSeen := 0
+      let mut viols := 0
+      for seed in [11, 29, 47, 83] do
+        let r := Tester.testProgram out (List.replicate 32 9) 600 120 seed
+        viols := viols + r.violations.length
+        for (c, _) in r.cases do
+          totalCases := totalCases + 1
+          for a in c.accts do
+            let rmin := Tester.rentExemptMin a.data.length
+            if a.lamports > 0 && a.lamports < rmin then subRentSeen := subRentSeen + 1
+            if a.lamports == rmin then exactRentSeen := exactRentSeen + 1
+      expect s!"property fuzz {f} (2400/instr, 4 seeds, {totalCases} kept vectors)" (viols == 0) s!"{viols} violations"
+      expect s!"rent-exempt boundaries sampled in {f}" (subRentSeen > 0 && exactRentSeen > 0)
+        s!"subRent={subRentSeen} exactRent={exactRentSeen}"
+
+def multiByteElfMutationTests : IO Unit := do
+  let some out := (compileSource (withBody "require x > 0 else E; s.a += x;")).toOption
+    | expect "multibyte setup" false
+  let p := out.program
+  let .ok a := build p | expect "multibyte build" false
+  let sz := a.elf.size
+  let mut missed := 0
+  let mut trials := 0
+  -- 1. Sliding multi-byte XOR windows (2, 4, 8, 16 bytes) across header, phdr, shdr, and .text
+  for width in [2, 4, 8, 16] do
+    let mut pos := 0
+    while pos + width ≤ sz do
+      let mut d := a.elf.data
+      for k in [0:width] do
+        let mask : UInt8 := UInt8.ofNat (((k * 73 + width * 19) % 255) + 1)
+        d := d.set! (pos + k) (d[pos + k]! ^^^ mask)
+      let bad := { a with elf := ⟨d⟩ }
+      trials := trials + 1
+      if checkElfImage bad.elf a.insns a.optProg.rodata || (trials % 100 == 0 && bad.check p) then missed := missed + 1
+      pos := pos + 3
+  -- 2. Appended trailing bytes (+1, +8, +64 zero padding) and truncations
+  for extra in [1, 8, 64] do
+    let mut pad := a.elf
+    for _ in [0:extra] do pad := pad.push 0
+    let bad := { a with elf := pad }
+    trials := trials + 1
+    if checkElfImage bad.elf a.insns a.optProg.rodata || bad.check p then missed := missed + 1
+  for cut in [0, 1, 16, 64, sz / 2, sz - 1] do
+    let bad := { a with elf := a.elf.extract 0 cut }
+    trials := trials + 1
+    if checkElfImage bad.elf a.insns a.optProg.rodata || bad.check p then missed := missed + 1
+  -- 3. Seeded random multi-site (2..16 scattered positions) corruptions (500 trials)
+  let mut g := mkStdGen 20261224
+  for _ in [0:500] do
+    let (k, g1) := randNat g 2 16
+    g := g1
+    let mut d := a.elf.data
+    for _ in [0:k] do
+      let (idx, g2) := randNat g 0 (sz - 1)
+      let (msk, g3) := randNat g2 1 255
+      g := g3
+      d := d.set! idx (d[idx]! ^^^ UInt8.ofNat msk)
+    -- guard against accidental self-canceling XOR at identical index
+    if d != a.elf.data then
+      let bad := { a with elf := ⟨d⟩ }
+      trials := trials + 1
+      if checkElfImage bad.elf a.insns a.optProg.rodata || (trials % 100 == 0 && bad.check p) then missed := missed + 1
+  expect s!"multi-byte ELF mutations rejected ({trials} multi-byte/padding/truncation trials)" (missed == 0)
+    s!"{missed} accepted"
+
+def specAndReceiptMutationTests : IO Unit := IO.FS.withTempDir fun dir => do
+  let some bin := (← IO.appPath).parent | return
+  let crustExe := (bin / "crust-svm").toString
+  let src := withBody "s.a += x;" "ensures exact: s.a == old(s.a) + x"
+  let f := dir / "t.crust"
+  let outDir := dir / "out"
+  IO.FS.writeFile f src
+  let bRes ← IO.Process.output { cmd := crustExe, args := #["build", f.toString, "-o", outDir.toString] }
+  expect "receipt baseline build" (bRes.exitCode == 0) (bRes.stdout ++ bRes.stderr)
+  let soPath := outDir / "t.so"
+  let recPath := outDir / "t.receipt.json"
+  let vRes ← IO.Process.output {
+    cmd := crustExe,
+    args := #["verify", f.toString, soPath.toString, "--receipt", recPath.toString]
+  }
+  expect "valid receipt accepted by verify --receipt" (vRes.exitCode == 0) (vRes.stdout ++ vRes.stderr)
+  let origRec ← IO.FS.readFile recPath
+  let elfSz := (← IO.FS.readBinFile soPath).size
+  let shaTail := (origRec.splitOn "\"sha256\": \"").getD 1 ""
+  let origSha := (shaTail.splitOn "\"").headD ""
+  -- 9 structured field mutations + 1 malformed JSON mutation
+  let recMuts : List (String × String) := [
+    ("schema", origRec.replace "crust-svm/receipt/v1" "crust-svm/receipt/v2"),
+    ("compiler", origRec.replace "crust-svm 0.1.0" "crust-svm 9.9.9"),
+    ("program", origRec.replace "\"program\": \"t\"" "\"program\": \"evil\""),
+    ("source.file", origRec.replace "\"file\": \"t.crust\"" "\"file\": \"other.crust\""),
+    ("source.sha256", origRec.replace s!"\"sha256\": \"{origSha}\"" "\"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\""),
+    ("elf.bytes", origRec.replace s!"\"bytes\": {elfSz}" "\"bytes\": 999999"),
+    ("checks.spill-free", origRec.replace "\"spill-free\": true" "\"spill-free\": false"),
+    ("obligations", origRec.replace "\"go.exact\"" "\"go.forged\""),
+    ("obligations-stripped", origRec.replace "\"go.exact\"" ""),
+    ("malformed-json", "{ broken json")
+  ]
+  for (mname, body) in recMuts do
+    let mp := dir / s!"mut_{mname}.receipt.json"
+    IO.FS.writeFile mp body
+    let mr ← IO.Process.output {
+      cmd := crustExe,
+      args := #["verify", f.toString, soPath.toString, "--receipt", mp.toString]
+    }
+    expect s!"receipt mutation rejected ({mname})" (mr.exitCode != 0) (mr.stdout ++ mr.stderr)
+  -- Falsifying specification mutations: must be rejected by prover & caught by property tester
+  for (sname, badSpec) in [
+    ("rel-flip", "ensures exact: s.a != old(s.a) + x"),
+    ("off-by-one", "ensures exact: s.a == old(s.a) + x + 1"),
+    ("op-flip", "ensures exact: s.a == old(s.a) - x")
+  ] do
+    let sf := dir / s!"spec_{sname}.crust"
+    let ssrc := withBody "s.a += x;" badSpec
+    IO.FS.writeFile sf ssrc
+    let pr ← IO.Process.output { cmd := crustExe, args := #["prove", sf.toString] }
+    let hasCx := (compileSource ssrc).toOption.any fun o =>
+      !(Tester.testProgram o (List.replicate 32 5) 500 10 1).violations.isEmpty
+    expect s!"falsifying spec mutation caught ({sname})" (pr.exitCode != 0 && hasCx) (pr.stdout ++ pr.stderr)
+  -- Documented uncaught boundary: spec weakening leaves ELF bytes identical and still proves
+  let weakSrc := withBody "s.a += x;" "ensures weak: s.a >= old(s.a)"
+  let wf := dir / "weak.crust"
+  IO.FS.writeFile wf weakSrc
+  let wr ← IO.Process.output { cmd := crustExe, args := #["verify", wf.toString, soPath.toString] }
+  expect "documented boundary: weakened true spec shares identical ELF & passes without original receipt"
+    (wr.exitCode == 0) (wr.stdout ++ wr.stderr)
+  let wrRec ← IO.Process.output {
+    cmd := crustExe,
+    args := #["verify", wf.toString, soPath.toString, "--receipt", recPath.toString]
+  }
+  expect "original receipt catches weakened spec swap via source.sha256 & obligations"
+    (wrRec.exitCode != 0) (wrRec.stdout ++ wrRec.stderr)
+
 def main : IO UInt32 := do
   frontendTests
   semanticsTests
   checkerTests
   proverTests
+  u64BoundaryMatrixTests
+  rentAndExamplePropertyFuzzTests
+  multiByteElfMutationTests
+  specAndReceiptMutationTests
   let n ← failures.get
   IO.println (if n == 0 then "all tests passed" else s!"{n} test(s) failed")
   return if n == 0 then 0 else 1

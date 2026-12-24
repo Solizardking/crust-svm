@@ -1,4 +1,4 @@
-//! Replays vectors written by `crust-svm test` against the compiled ELF in LiteSVM.
+//! Replays vectors written by `crust-svm test` and runs LiteSVM CU/size benchmarks.
 //!
 //! The expected exit code and account contents come from the Crust source semantics, evaluated
 //! in Lean. Agreement here is a local observation about these inputs; the theorem covering all
@@ -6,7 +6,7 @@
 
 use {
     litesvm::LiteSVM,
-    serde_json::Value,
+    serde_json::{json, Value},
     sha2::{Digest, Sha256},
     solana_account::Account,
     solana_address::Address,
@@ -14,7 +14,7 @@ use {
     solana_keypair::Keypair,
     solana_message::Message,
     solana_signer::Signer,
-    solana_transaction::Transaction,
+    solana_transaction::{Transaction, TransactionError},
     std::{collections::BTreeMap, process::exit},
 };
 
@@ -34,6 +34,9 @@ fn num(v: &Value, k: &str) -> u64 {
 fn addr(s: &str) -> Address {
     Address::new_from_array(unhex(s).try_into().expect("32-byte key"))
 }
+fn rent_exempt_min(data_len: usize) -> u64 {
+    (128 + data_len as u64) * 6960
+}
 
 struct Slot {
     key: Address,
@@ -46,9 +49,8 @@ enum Seen {
     Success { cu: u64, post: Vec<(u64, Vec<u8>)> },
     /// The program returned this error.
     Program(InstructionError),
-    /// The program finished, but the transaction broke a runtime rule outside the program, such
-    /// as leaving an account below the rent-exempt minimum.
-    Runtime(String),
+    /// The program finished, but the transaction broke a runtime rule outside the program.
+    Runtime(TransactionError),
 }
 
 fn run(elf: &[u8], program: Address, slots: &[Slot], data: Vec<u8>) -> Seen {
@@ -77,8 +79,8 @@ fn run(elf: &[u8], program: Address, slots: &[Slot], data: Vec<u8>) -> Seen {
                 .collect(),
         },
         Err(f) => match f.err {
-            solana_transaction::TransactionError::InstructionError(0, e) => Seen::Program(e),
-            e => Seen::Runtime(format!("{e:?}")),
+            TransactionError::InstructionError(0, e) => Seen::Program(e),
+            e => Seen::Runtime(e),
         },
     }
 }
@@ -90,6 +92,19 @@ struct Tally {
     excluded: usize,
     mismatched: usize,
     cu: Vec<u64>,
+}
+
+fn has_sub_rent_post_account(case: &Value) -> bool {
+    if let Some(post_arr) = case["post"].as_array() {
+        for e in post_arr {
+            let lamp = num(e, "lamports");
+            let dlen = unhex(text(e, "data")).len();
+            if lamp > 0 && lamp < rent_exempt_min(dlen) {
+                return true;
+            }
+        }
+    }
+    false
 }
 
 fn replay(elf: &[u8], doc: &Value) -> bool {
@@ -131,13 +146,21 @@ fn replay(elf: &[u8], doc: &Value) -> bool {
                 t.rejected += 1;
                 None
             }
+            (Seen::Runtime(TransactionError::InsufficientFundsForRent { .. }), 0) => {
+                if has_sub_rent_post_account(case) {
+                    t.excluded += 1;
+                    None
+                } else {
+                    Some("unexpected InsufficientFundsForRent on rent-exempt post state".into())
+                }
+            }
             (Seen::Runtime(_), 0) => {
                 t.excluded += 1;
                 None
             }
             (Seen::Success { .. }, w) => Some(format!("expected error {w}, but it succeeded")),
             (Seen::Program(e), w) => Some(format!("expected {w}, got {e:?}")),
-            (Seen::Runtime(e), w) => Some(format!("expected {w}, got transaction error {e}")),
+            (Seen::Runtime(e), w) => Some(format!("expected {w}, got transaction error {e:?}")),
         };
         if let Some(p) = problem {
             t.mismatched += 1;
@@ -157,6 +180,95 @@ fn replay(elf: &[u8], doc: &Value) -> bool {
         good &= t.mismatched == 0;
     }
     good
+}
+
+/// Measure CU and binary size for an arbitrary ELF against vector cases (ignoring elfSha256 pin
+/// and specific non-zero custom error code numbers so rival compilers with identical ABI can run).
+fn bench(elf: &[u8], doc: &Value) -> Value {
+    let sha = hex(&Sha256::digest(elf));
+    let program = addr(text(doc, "programId"));
+    let mut tallies: BTreeMap<String, Tally> = BTreeMap::new();
+    for case in doc["cases"].as_array().expect("cases") {
+        let slots: Vec<Slot> = case["accounts"].as_array().expect("accounts").iter().map(|a| Slot {
+            key: addr(text(a, "key")),
+            account: Account {
+                lamports: num(a, "lamports"),
+                data: unhex(text(a, "data")),
+                owner: addr(text(a, "owner")),
+                executable: false,
+                rent_epoch: u64::MAX,
+            },
+            signer: a["signer"].as_bool().expect("signer"),
+            writable: a["writable"].as_bool().expect("writable"),
+        }).collect();
+        let want = num(case, "code");
+        let name = text(case, "instruction");
+        let t = tallies.entry(name.to_string()).or_default();
+        match (run(elf, program, &slots, unhex(text(case, "data"))), want) {
+            (Seen::Success { cu, post }, 0) => {
+                let bad = case["post"].as_array().expect("post").iter().zip(&post)
+                    .filter(|(e, _)| num(e, "lamports") != 0)
+                    .any(|(e, got)| num(e, "lamports") != got.0 || unhex(text(e, "data")) != got.1);
+                if bad {
+                    t.mismatched += 1;
+                } else {
+                    t.ok += 1;
+                    t.cu.push(cu);
+                }
+            }
+            (Seen::Program(_), w) if w != 0 => {
+                t.rejected += 1;
+            }
+            (Seen::Runtime(TransactionError::InsufficientFundsForRent { .. }), 0) => {
+                t.excluded += 1;
+            }
+            _ => {
+                t.mismatched += 1;
+            }
+        }
+    }
+    let mut by_ix = serde_json::Map::new();
+    let mut all_cu: Vec<u64> = Vec::new();
+    let mut total_mismatch = 0usize;
+    for (name, mut t) in tallies {
+        t.cu.sort();
+        all_cu.extend_from_slice(&t.cu);
+        total_mismatch += t.mismatched;
+        let (min_cu, med_cu, mean_cu, max_cu) = if t.cu.is_empty() {
+            (0, 0, 0.0, 0)
+        } else {
+            let sum: u64 = t.cu.iter().sum();
+            (t.cu[0], t.cu[t.cu.len() / 2], (sum as f64) / (t.cu.len() as f64), t.cu[t.cu.len() - 1])
+        };
+        by_ix.insert(name, json!({
+            "accepted": t.ok,
+            "rejected": t.rejected,
+            "excluded_sub_rent": t.excluded,
+            "mismatched": t.mismatched,
+            "min_cu": min_cu,
+            "median_cu": med_cu,
+            "mean_cu": (mean_cu * 100.0).round() / 100.0,
+            "max_cu": max_cu
+        }));
+    }
+    all_cu.sort();
+    let (amin, amed, amean, amax) = if all_cu.is_empty() {
+        (0, 0, 0.0, 0)
+    } else {
+        let sum: u64 = all_cu.iter().sum();
+        (all_cu[0], all_cu[all_cu.len() / 2], (sum as f64) / (all_cu.len() as f64), all_cu[all_cu.len() - 1])
+    };
+    json!({
+        "elf_bytes": elf.len(),
+        "elf_sha256": sha,
+        "accepted_total": all_cu.len(),
+        "mismatched_total": total_mismatch,
+        "min_cu": amin,
+        "median_cu": amed,
+        "mean_cu": (amean * 100.0).round() / 100.0,
+        "max_cu": amax,
+        "instructions": by_ix
+    })
 }
 
 /// `fixtures/increment.json` through the counter example's `increment(1)`.
@@ -207,17 +319,23 @@ fn increment(elf: &[u8], doc: &Value) -> bool {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let (mode, so, json) = match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
-        ["replay", so, json] => ("replay", so, json),
-        ["increment", so, json] => ("increment", so, json),
+    let (mode, so, json_path) = match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
+        ["replay", so, json_path] => ("replay", so, json_path),
+        ["increment", so, json_path] => ("increment", so, json_path),
+        ["bench", so, json_path] => ("bench", so, json_path),
         _ => {
-            eprintln!("usage: crust-svm-harness replay <program.so> <program.vectors.json>\n       crust-svm-harness increment <counter.so> <increment.json>");
+            eprintln!("usage: crust-svm-harness replay <program.so> <program.vectors.json>\n       crust-svm-harness increment <counter.so> <increment.json>\n       crust-svm-harness bench <program.so> <program.vectors.json>");
             exit(2);
         }
     };
     let elf = std::fs::read(so).unwrap_or_else(|e| panic!("{so}: {e}"));
-    let raw = std::fs::read(json).unwrap_or_else(|e| panic!("{json}: {e}"));
-    let doc: Value = serde_json::from_slice(&raw).unwrap_or_else(|e| panic!("{json}: {e}"));
+    let raw = std::fs::read(json_path).unwrap_or_else(|e| panic!("{json_path}: {e}"));
+    let doc: Value = serde_json::from_slice(&raw).unwrap_or_else(|e| panic!("{json_path}: {e}"));
+    if mode == "bench" {
+        let out = bench(&elf, &doc);
+        println!("{}", serde_json::to_string_pretty(&out).unwrap());
+        exit(if out["mismatched_total"].as_u64() == Some(0) { 0 } else { 1 });
+    }
     let good = if mode == "replay" { replay(&elf, &doc) } else { increment(&elf, &doc) };
     exit(if good { 0 } else { 1 });
 }

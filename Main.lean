@@ -24,6 +24,7 @@ options:
   --program-id <key>     address to put in the IDL
   --cases <n>            inputs per instruction for `test` (default 2000)
   --seed <n>             random seed for `test` (default 1)
+  --receipt <file>       verify build receipt JSON during `verify`
   --deny-warnings        treat lints as errors"
 
 structure Opts where
@@ -32,6 +33,7 @@ structure Opts where
   address : String := "11111111111111111111111111111111"
   cases   : Nat := 2000
   seed    : Nat := 1
+  receipt : Option String := none
   deny    : Bool := false
 
 def parseArgs : List String → Opts → Except String Opts
@@ -44,6 +46,7 @@ def parseArgs : List String → Opts → Except String Opts
     | some n => parseArgs r { o with cases := n } | none => .error "--cases needs a number"
   | "--seed" :: n :: r, o => match n.toNat? with
     | some n => parseArgs r { o with seed := n } | none => .error "--seed needs a number"
+  | "--receipt" :: f :: r, o => parseArgs r { o with receipt := some f }
   | "--deny-warnings" :: r, o => parseArgs r { o with deny := true }
   | a :: r, o =>
     if a.startsWith "-" then .error s!"unknown or incomplete option `{a}`"
@@ -159,15 +162,51 @@ def cmdTest (o : Opts) (file : String) : IO Unit := do
   IO.println s!"{path}  {r.cases.size} replay vectors"
   unless r.violations.isEmpty do IO.Process.exit 1
 
+def checkReceipt (file src : String) (out : Output) (a : Artifact) (raw : String) : Except String Unit := do
+  let j ← Lean.Json.parse raw |>.mapError fun e => s!"invalid receipt JSON: {e}"
+  let strField (obj : Lean.Json) (k : String) : Except String String :=
+    (obj.getObjVal? k >>= (·.getStr?)).mapError fun _ => s!"missing or non-string `{k}`"
+  let natField (obj : Lean.Json) (k : String) : Except String Nat :=
+    (obj.getObjVal? k >>= (·.getNat?)).mapError fun _ => s!"missing or non-nat `{k}`"
+  if (← strField j "schema") != "crust-svm/receipt/v1" then throw "receipt schema mismatch"
+  if (← strField j "compiler") != s!"crust-svm {version}" then throw "receipt compiler version mismatch"
+  if (← strField j "program") != out.program.name then throw "receipt program name mismatch"
+  let srcObj ← j.getObjVal? "source" |>.mapError fun _ => "missing `source`"
+  let wantFile := (System.FilePath.mk file).fileName.getD file
+  if (← strField srcObj "file") != wantFile then throw "receipt source.file mismatch"
+  if (← strField srcObj "sha256") != sha256 src.toUTF8 then throw "receipt source.sha256 mismatch"
+  let coreObj ← j.getObjVal? "core" |>.mapError fun _ => "missing `core`"
+  if (← strField coreObj "sha256") != sha256 (Idl.core out).toUTF8 then throw "receipt core.sha256 mismatch"
+  let elfObj ← j.getObjVal? "elf" |>.mapError fun _ => "missing `elf`"
+  if (← strField elfObj "sha256") != sha256 a.elf then throw "receipt elf.sha256 mismatch"
+  if (← natField elfObj "bytes") != a.elf.size then throw "receipt elf.bytes mismatch"
+  if (← natField elfObj "instructions") != a.insnCount then throw "receipt elf.instructions mismatch"
+  let chkObj ← j.getObjVal? "checks" |>.mapError fun _ => "missing `checks`"
+  for (n, want) in a.checks out.program do
+    let got ← (chkObj.getObjVal? n >>= (·.getBool?)).mapError fun _ => s!"missing check `{n}`"
+    if got != want || !got then throw s!"receipt check `{n}` failed or tampered"
+  let obArr ← (j.getObjVal? "obligations" >>= (·.getArr?)).mapError fun _ => "missing `obligations`"
+  let gotObs ← obArr.toList.mapM fun x => x.getStr?.mapError fun _ => "non-string obligation"
+  let wantObs := out.instrs.flatMap fun i => i.spec.ensures.map fun c => s!"{i.handler.name}.{c.name}"
+  if gotObs != wantObs then throw "receipt obligations mismatch"
+
 def cmdVerify (o : Opts) (file so : String) : IO Unit := do
-  let (_, out) ← load o file
+  let (src, out) ← load o file
   let bytes ← try IO.FS.readBinFile so catch _ => die s!"cannot read {so}"
   let proved ← doProve file out
   let a ← compile file out
   let same := a.elf.data == bytes.data
   IO.println s!"  {if same then "ok" else "FAILED"}  {so} is the image this compiler produces for {file}"
+  let mut receiptOk := true
+  if let some rp := o.receipt then
+    let rraw ← try IO.FS.readFile rp catch _ => die s!"cannot read receipt {rp}"
+    match checkReceipt file src out a rraw with
+    | .ok () => IO.println s!"  ok  {rp} matches source, core, ELF and obligations"
+    | .error e =>
+      receiptOk := false
+      IO.eprintln s!"  FAILED  {rp}: {e}"
   IO.println s!"sha256 {sha256 bytes}"
-  unless proved && same do die "verification failed"
+  unless proved && same && receiptOk do die "verification failed"
   IO.println "verification succeeded"
 
 def main (args : List String) : IO UInt32 := do
