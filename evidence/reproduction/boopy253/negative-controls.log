@@ -1,0 +1,40 @@
+# Negative controls on native macOS arm64, baseline 227bdf9
+
+## 1. Mutated ELF: flip one byte in build/counter.so
+command: cp build/counter.so /tmp/counter-mutated.so; python3 -c "...flip byte 848 (0x15 -> 0x14)..."
+flipped byte 848 size 1696
+
+crust-svm verify examples/counter.crust /tmp/counter-mutated.so:
+verification failed
+  proved  initialize.starts_at_zero  (examples/counter.crust:12)
+  proved  initialize.authority_recorded  (examples/counter.crust:13)
+  proved  increment.only_authority  (examples/counter.crust:20)
+  proved  increment.exact  (examples/counter.crust:21)
+verified: 4/4 obligations, kernel-checked, no extra axioms
+  FAILED  /tmp/counter-mutated.so is the image this compiler produces for examples/counter.crust
+sha256 8a6a2bbfd41f1c4b89a395ec68d7c7df031b282613363e20a290bbb3c677808e
+exit=1
+
+crust-svm-harness replay /tmp/counter-mutated.so build/counter.vectors.json:
+these vectors were written for a different ELF
+  vectors: 12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47
+  file:    8a6a2bbfd41f1c4b89a395ec68d7c7df031b282613363e20a290bbb3c677808e
+exit=1
+
+## 2. Swapped specification clause: ensures exact changed to + by + 1
+crust-svm verify /tmp/counter-swapped.crust build/counter.so:
+/private/tmp/counter-swapped.crust:21:13: could not prove `increment.exact`
+    s : NState
+    ¬s.flags 0 2 = 0
+    ¬s.flags 1 1 = 0
+    ⊢ False
+verification failed
+  proved  initialize.starts_at_zero  (/tmp/counter-swapped.crust:12)
+  proved  initialize.authority_recorded  (/tmp/counter-swapped.crust:13)
+  proved  increment.only_authority  (/tmp/counter-swapped.crust:20)
+  FAILED  increment.exact  (/tmp/counter-swapped.crust:21)
+NOT verified: 3/4 obligations proved
+next: `crust-svm test /tmp/counter-swapped.crust` looks for a counterexample; if the claim is true, prove it in /tmp/counter-swapped.proof.lean
+  ok  build/counter.so is the image this compiler produces for /tmp/counter-swapped.crust
+sha256 12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47
+exit=1
