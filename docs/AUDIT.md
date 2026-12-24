@@ -3,7 +3,7 @@
 For researchers reviewing Crust-SVM. It says what is claimed, what the claim rests on, where a bug
 could hide, what we already know is missing, and how to reproduce every result.
 
-Start from commit `227bdf9` or later, and quote the commit you reviewed. The project has had no
+Review the current `main` branch, and quote the commit you reviewed. The project has had no
 independent review. The known gaps below come from the authors' own pass, so treat them as a
 starting point and not as the full list.
 
@@ -83,18 +83,21 @@ the real VM is a trust assumption. The files that matter are `Compiler/ProgramMa
 
 We know about these. Showing that one is exploitable in a way we did not describe is still useful.
 
-**G1. Specifications cannot mention signatures.** `Signer` accounts do get a generated `is_signer`
-check, but no clause can say so. This program never checks a signature, and its clause is proved:
+**G1. An `Account` clause does not imply a signature.** This was worse: until the change that added
+`is_signer` to clauses, specifications could not mention signatures at all. Now each `Signer` gets an
+obligation named `<account>_signed`, stated separately from the code that emits the check, and
+clauses can use `account.is_signer`. A clause about an `Account` still says only what it says. This
+one is proved although nobody has to sign:
 
 ```rust
 permissionless instruction go
   accounts { mut s: S, k: Account }          // Account, not Signer
-  ensures only_k: s.k == k.key
+  ensures only_k: s.k == k.key               // add `&& k.is_signer` and the proof fails
 { require s.k == k.key else E; s.a = 1; }
 ```
 
-A clause named `only_authority` therefore proves a key match and nothing about who signed. Confirm
-the signature check in `crust-svm core`. The lints help, but `permissionless` turns them off.
+There is no lint for it, because comparing the key of an unsigned account is also how a program
+checks a payout address. Look for a `_signed` obligation wherever a clause name suggests authority.
 
 **G2. The theorem's memory never faults.** lean-svm's `ProgramMachine` has one flat address space. An
 out-of-region access, which the real VM rejects, is not ruled out by `check_sound`. We rely on Core
@@ -142,12 +145,12 @@ scripts/check.sh                                    # everything below, for all 
 |---|---|
 | `lake build` | succeeds; `Audit.lean` fails it if a main theorem gains an axiom |
 | `lake test` | `all tests passed` |
-| `crust-svm prove examples/vault.crust` | 13/13; counter 4/4, ledger 12/12, pool 7/7 |
+| `crust-svm prove examples/vault.crust` | 16/16; counter 6/6, ledger 16/16, pool 9/9 |
 | `crust-svm verify examples/counter.crust build/counter.so` | `verification succeeded` |
 | `crust-svm-harness replay build/x.so build/x.vectors.json` | `0 mismatched` for each instruction |
 | `crust-svm-harness increment build/counter.so fixtures/increment.json` | `12/12 cases agree` |
 
-SHA-256 of the example ELFs at `227bdf9`:
+SHA-256 of the example ELFs, unchanged since `227bdf9`:
 
 ```text
 12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47  counter.so

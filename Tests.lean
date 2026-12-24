@@ -77,6 +77,23 @@ def semanticsTests : IO Unit := do
   evals "require" "require x != 7 else E; s.a = x;" [(0, 7, none), (0, 8, some 8)]
   evals "min max" "s.a = min(max(s.a, x), 100);" [(1, 50, some 50), (500, 1, some 100)]
 
+def signerTests : IO Unit := do
+  let src := withBody "s.a += x;"
+  let some out := (compileSource src).toOption | expect "signer setup" false
+  let pid := List.replicate 32 (3 : UInt8)
+  let clauses := (Tester.testProgram · pid 500 1 1 |>.violations.map (·.clause))
+  expect "each Signer gets an obligation" <|
+    out.instrs.map (·.spec.ensures.map (·.name)) == [["k_signed"]]
+  expect "signature clause holds" (clauses out).isEmpty
+  -- Simulate a frontend that forgets the check: the generated clause has to notice.
+  let drop (h : Handler) : Handler := { h with body := h.body.filter fun
+    | .require (.flag 1 1) _ => false | _ => true }
+  let broken := { out with program := { out.program with handlers := out.program.handlers.map drop } }
+  expect "a forgotten signature check is caught" (clauses broken == ["k_signed"])
+  rejects "signature property in an invariant"
+    "program t { state S { a: u64, invariant i: a.is_signer } instruction go accounts { mut s: S } { } }"
+    "invariant"
+
 /-- Every bit of evidence in an artifact has to matter to `check`. -/
 def checkerTests : IO Unit := do
   let some out := (compileSource (withBody "s.a += x;")).toOption | expect "checker setup" false
@@ -122,7 +139,7 @@ def proverTests : IO Unit := IO.FS.withTempDir fun dir => do
     -- insist on the intended reason, so that a typo in the proof file cannot pass the test
     expect name (!ok && has log "NOT verified" && has log why) log
   let (ok, log) ← run "good" good
-  expect "true clause proved" (ok && has log "verified: 1/1") log
+  expect "true clause proved" (ok && has log "verified: 2/2") log
   let (ok, log) ← run "bad" bad
   expect "false clause not proved" (!ok && has log "proved  go.up" && has log "FAILED  go.wrong") log
   expect "false clause has a counterexample" <| (compileSource bad).toOption.any fun o =>
@@ -135,7 +152,13 @@ def proverTests : IO Unit := IO.FS.withTempDir fun dir => do
   refused "axiom rejected" "axiomatic" bad (some <| hdr "axiomatic" ++
     "axiom t.go.wrong.proof : t.go.wrong\ncrust_verify t\n") "FAILED  go.wrong"
   refused "forged `verified` rejected" "forged" bad (some <| hdr "forged" ++
-    "axiom cheat : False\ntheorem t.verified : CrustSVM.Verified t.program t.specs := cheat.elim\n") "0/2"
+    "axiom cheat : False\ntheorem t.verified : CrustSVM.Verified t.program t.specs := cheat.elim\n") "0/3"
+  -- `Account` promises nothing about signatures, so a clause that claims one needs a real check.
+  let acct (body : String) := prog s!"permissionless instruction go accounts \{ mut s: S, k: Account } \
+    ensures signed: s.k == k.key && k.is_signer \{ require s.k == k.key else E; {body} s.a = 1; }"
+  refused "unchecked signature not provable" "unsigned" (acct "") none "FAILED  go.signed"
+  let (ok, log) ← run "signed" (acct "require k.is_signer else E;")
+  expect "checked signature provable" (ok && has log "verified: 1/1") log
   -- Proving a different, true specification must not count for this file.
   IO.FS.writeFile (dir / "other.crust") good
   refused "proof about another program rejected" "swap" bad (some <| hdr "other" ++ "crust_verify t\n")
@@ -144,6 +167,7 @@ def proverTests : IO Unit := IO.FS.withTempDir fun dir => do
 def main : IO UInt32 := do
   frontendTests
   semanticsTests
+  signerTests
   checkerTests
   proverTests
   let n ← failures.get
