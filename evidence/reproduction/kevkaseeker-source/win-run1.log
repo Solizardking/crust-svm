@@ -1,0 +1,60 @@
+2026-12-24T10:31:13Z
+ok    unknown field
+ok    unknown name
+ok    type mismatch
+ok    assign to immutable
+ok    write to read-only account
+ok    unknown error
+ok    loop bound
+ok    literal too large
+ok    old outside a spec
+ok    missing brace
+ok    built-in field name
+ok    missing signer is linted
+ok    add a=1 x=2
+ok    add a=18446744073709551615 x=0
+ok    add a=18446744073709551615 x=1
+ok    sub a=3 x=3
+ok    sub a=3 x=4
+ok    mul a=3 x=4
+ok    mul a=0 x=18446744073709551615
+ok    mul a=4294967296 x=4294967296
+ok    mul a=18446744073709551615 x=1
+ok    div a=7 x=2
+ok    div a=7 x=0
+ok    mod a=7 x=2
+ok    mod a=7 x=0
+ok    loop a=0 x=5
+ok    if a=0 x=11
+ok    if a=0 x=10
+ok    require a=0 x=7
+ok    require a=0 x=8
+ok    min max a=1 x=50
+ok    min max a=500 x=1
+ok    artifact accepted
+ok    every one-bit ELF change rejected (1064 positions)
+ok    truncated ELF rejected
+ok    swapped artifact rejected: wrong operator
+ok    swapped artifact rejected: missing store
+ok    swapped artifact rejected: extra check
+ok    build is deterministic
+ok    true clause proved
+ok    false clause not proved
+ok    false clause has a counterexample
+ok    manual proof accepted
+ok    sorry rejected
+ok    axiom rejected
+ok    forged `verified` rejected
+ok    proof about another program rejected
+all tests passed
+info: syncing channel updates for 1.97.1-x86_64-pc-windows-msvc
+info: latest update on 2026-07-16 for version 1.97.1 (8bab26f4f 2026-07-14)
+info: downloading 3 components
+warn: the missing active toolchain `1.97.1-x86_64-pc-windows-msvc` has been auto-installed
+warn: this might cause rustup commands to take longer time to finish than expected
+info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+    Finished `dev` profile [optimized + debuginfo] target(s) in 6m 18s
+== counter
+C:/Users/kevka/Kevin/projekte/crust-svm-repro/win-lf/.lake/build/bin/crust-svm.exe: error while loading shared libraries: libleanshared.dll: cannot open shared object file: No such file or directory
+EXIT=127 WALL=940s
+2026-12-24T10:46:53Z
