@@ -267,7 +267,6 @@ partial def elabExpr (e : SExpr) : M Val := do
   | .name p s =>
     let ctx ← read
     if let some b := (← get).scope.lookup s then
-      markUsed s
       match b with
       | .loc slot t _ => return readSlot slot t
       | .const v => return v
@@ -330,8 +329,11 @@ partial def elabExpr (e : SExpr) : M Val := do
     select p c va vb
   | .block _ lets body =>
     let saved := (← get).scope
-    for (_, n, e) in lets do
+    for (q, n, t, e) in lets do
       let v ← atomize (← elabExpr e)
+      if let some t := t then
+        if t != v.ty then err e.pos s!"`{n}` is declared {t.name}, found {v.ty.name}"
+      if (← read).accs.any (·.decl.name == n) then err q s!"`{n}` is already the name of an account"
       modify fun s => { s with scope := (n, .const v) :: s.scope }
     let v ← elabExpr body
     modify fun s => { s with scope := saved }
@@ -453,6 +455,7 @@ partial def elabStmt (s : SStmt) : M Unit := do
     let a ← lit lo
     let b ← lit hi
     if b - a > 64 then err p s!"this loop runs {b - a} times; at most 64 iterations are unrolled"
+    if (← read).accs.any (·.decl.name == v) then err p s!"`{v}` is already the name of an account"
     for i in [a:b] do
       let saved := (← get).scope
       modify fun s => { s with scope := (v, .const (.word (.lit (UInt64.ofNat i)) false)) :: s.scope }
@@ -635,7 +638,7 @@ private partial def mentionsName (n : String) : SExpr → Bool
   | .bin _ _ a b => mentionsName n a || mentionsName n b
   | .call _ _ as => as.any (mentionsName n)
   | .ite _ a b c => mentionsName n a || mentionsName n b || mentionsName n c
-  | .block _ ls b => ls.any (fun l => mentionsName n l.2.2) || mentionsName n b
+  | .block _ ls b => ls.any (fun l => mentionsName n l.2.2.2) || mentionsName n b
   | _ => false
 
 private def elabInstr (base : Ctx) (d : InstrDecl) : Except Diag (Instr × List Diag × List String) := do
@@ -750,6 +753,11 @@ def elaborate (d : ProgramDecl) : Except Diag Output := do
     let binds := f.params.map fun q => (q.name, Binding.const (readSlot 0 q.ty))
     let (v, _) ← (elabExpr f.body).run { ctx with fns := d.fns.takeWhile (·.name != f.name) } |>.run { scope := binds }
     if v.ty != f.ret then throw ⟨f.pos, s!"`{f.name}` is declared to return {f.ret.name} but returns {v.ty.name}"⟩
+  -- check invariants of states that no instruction uses, which `elabInstr` never sees
+  for s in d.states do
+    unless d.instrs.any (·.accounts.any (·.kind == s.name)) do
+      for c in s.invariants do
+        discard <| elabFml { ctx, self := some (s, 0) } c.expr
   let mut instrArr := #[]
   let mut warns := #[]
   let mut used := []
