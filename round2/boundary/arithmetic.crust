@@ -1,0 +1,28 @@
+program boundary_arithmetic {
+  state Cell { value: u64, }
+
+  permissionless instruction add(x: u64)
+    accounts { mut cell: Cell }
+    ensures exact: cell.value == old(cell.value) + x
+  { cell.value += x; }
+
+  permissionless instruction sub(x: u64)
+    accounts { mut cell: Cell }
+    ensures exact: cell.value == old(cell.value) - x
+  { cell.value -= x; }
+
+  permissionless instruction mul(x: u64)
+    accounts { mut cell: Cell }
+    ensures exact: cell.value == old(cell.value) * x
+  { cell.value *= x; }
+
+  permissionless instruction div(x: u64)
+    accounts { mut cell: Cell }
+    ensures exact: cell.value == old(cell.value) / x
+  { cell.value /= x; }
+
+  permissionless instruction mod(x: u64)
+    accounts { mut cell: Cell }
+    ensures exact: cell.value == old(cell.value) % x
+  { cell.value %= x; }
+}

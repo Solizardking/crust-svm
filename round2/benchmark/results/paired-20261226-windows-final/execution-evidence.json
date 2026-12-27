@@ -1,0 +1,73 @@
+{
+  "schema": "crust-svm/benchmark-execution-evidence/v1",
+  "recordedUtc": "2026-12-26T10:46:25.621635+00:00",
+  "benchmarkExitCode": 0,
+  "authoritativeResultDirectory": "paired-20261226-windows-final",
+  "originalCheckSh": {
+    "result": "all checks passed",
+    "log": "../original-check-and-path-failure-20261226.log",
+    "logSha256": "32e09874a12840ffe98e9381dc8a56eabf4bf9544efa55c66b3c1da37e64ad75",
+    "postCheckFailure": "Initial benchmark Windows rustc bare-name resolution failure; original QA had already passed"
+  },
+  "finalBenchmark": {
+    "skipCheck": true,
+    "reason": "Original QA passed. After restoring the original runner source, a fresh directory repairs evidence overwritten by an interrupted, unrequested failed-CU extension. No extra feature is retained.",
+    "log": "../paired-20261226-windows-final.log",
+    "logSha256": "04194723af866cf6cf8bc28cbf2ffcfc631af5e0f9557caf0fc4b9bb479cde50",
+    "runManifestSha256": "f8e5ce1bcefedd3088d8793afd234eba834e0d048398c71df0eb01c7c49d2428",
+    "startedUtc": "2026-12-26T10:45:22.120687+00:00",
+    "completedUtc": "2026-12-26T10:45:41.671198+00:00"
+  },
+  "supersededDirectory": "../paired-20261226-windows (partly overwritten during interrupted optional extension; not authoritative)",
+  "totals": {
+    "cases": 1700,
+    "accepted": 480,
+    "rejected": 1220,
+    "excludedRent": 0,
+    "mismatched": 0
+  },
+  "programs": {
+    "counter": {
+      "cases": 260,
+      "allAgree": true,
+      "accepted": 80,
+      "rejected": 180,
+      "excludedRent": 0,
+      "mismatched": 0,
+      "baselineElfBytes": 1696,
+      "referenceElfBytes": 1896
+    },
+    "vault": {
+      "cases": 560,
+      "allAgree": true,
+      "accepted": 160,
+      "rejected": 400,
+      "excludedRent": 0,
+      "mismatched": 0,
+      "baselineElfBytes": 3352,
+      "referenceElfBytes": 3512
+    },
+    "ledger": {
+      "cases": 570,
+      "allAgree": true,
+      "accepted": 160,
+      "rejected": 410,
+      "excludedRent": 0,
+      "mismatched": 0,
+      "baselineElfBytes": 3952,
+      "referenceElfBytes": 3864
+    },
+    "pool": {
+      "cases": 310,
+      "allAgree": true,
+      "accepted": 80,
+      "rejected": 230,
+      "excludedRent": 0,
+      "mismatched": 0,
+      "baselineElfBytes": 2480,
+      "referenceElfBytes": 3000
+    }
+  },
+  "rejectedCaseCu": "null by design; exact rejected classification is retained",
+  "retainedBaselineArtifacts": "Exact copies of baseline ELF and source vectors."
+}

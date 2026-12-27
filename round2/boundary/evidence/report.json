@@ -1,0 +1,920 @@
+{
+  "schema": "crust-svm/round2-boundary/v1",
+  "seed": 20261226,
+  "startedAtUtc": "2026-12-26T10:40:38.387783+00:00",
+  "scope": "local functional compiler/source-semantics/LiteSVM testing",
+  "unexpectedOutcomes": [],
+  "commands": [
+    {
+      "name": "revision",
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.027891,
+      "log": "logs\\revision.log"
+    },
+    {
+      "name": "lake-version",
+      "args": [
+        "H:/ai_agent/money/outputs/product-portfolio/bounties/lean-directory-b019/tools/extracted/lean-4.36.0-windows/bin\\lake.exe",
+        "--version"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.061022,
+      "log": "logs\\lake-version.log"
+    },
+    {
+      "name": "compiler-version",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "--version"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.061167,
+      "log": "logs\\compiler-version.log"
+    },
+    {
+      "name": "arithmetic-build",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "build",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\round2\\boundary\\arithmetic.crust",
+        "--out",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.121758,
+      "log": "logs\\arithmetic-build.log"
+    },
+    {
+      "name": "rent-build",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "build",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\round2\\boundary\\rent.crust",
+        "--out",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.43081,
+      "log": "logs\\rent-build.log"
+    },
+    {
+      "name": "runtime-rent-probe",
+      "args": [
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-probe.exe"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.015816,
+      "log": "logs\\runtime-rent-probe.log"
+    },
+    {
+      "name": "source-fixtures",
+      "args": [
+        "H:/ai_agent/money/outputs/product-portfolio/bounties/lean-directory-b019/tools/extracted/lean-4.36.0-windows/bin\\lake.exe",
+        "env",
+        "lean",
+        "--run",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\round2\\boundary\\Boundary.lean",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary",
+        "20261226",
+        "731520",
+        "650240"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 63.592194,
+      "log": "logs\\source-fixtures.log"
+    },
+    {
+      "name": "arithmetic-replay",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_arithmetic.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\arithmetic.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.844105,
+      "log": "logs\\arithmetic-replay.log"
+    },
+    {
+      "name": "rent-dest-above",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-dest-above.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.014817,
+      "log": "logs\\rent-dest-above.log"
+    },
+    {
+      "name": "rent-dest-below",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-dest-below.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.015409,
+      "log": "logs\\rent-dest-below.log"
+    },
+    {
+      "name": "rent-reason-dest-below",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\diagnostic-dest-below.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 0.015722,
+      "log": "logs\\rent-reason-dest-below.log"
+    },
+    {
+      "name": "rent-dest-exact",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-dest-exact.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.015094,
+      "log": "logs\\rent-dest-exact.log"
+    },
+    {
+      "name": "rent-dest-overflow",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-dest-overflow.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.014541,
+      "log": "logs\\rent-dest-overflow.log"
+    },
+    {
+      "name": "rent-dest-zero",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-dest-zero.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.014301,
+      "log": "logs\\rent-dest-zero.log"
+    },
+    {
+      "name": "rent-legacy-dest-below",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-legacy-dest-below.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.014652,
+      "log": "logs\\rent-legacy-dest-below.log"
+    },
+    {
+      "name": "rent-legacy-source-below",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-legacy-source-below.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.025085,
+      "log": "logs\\rent-legacy-source-below.log"
+    },
+    {
+      "name": "rent-source-above",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-source-above.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.014911,
+      "log": "logs\\rent-source-above.log"
+    },
+    {
+      "name": "rent-source-below",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-source-below.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.015546,
+      "log": "logs\\rent-source-below.log"
+    },
+    {
+      "name": "rent-reason-source-below",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\diagnostic-source-below.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 0.016461,
+      "log": "logs\\rent-reason-source-below.log"
+    },
+    {
+      "name": "rent-source-exact",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-source-exact.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.014833,
+      "log": "logs\\rent-source-exact.log"
+    },
+    {
+      "name": "rent-source-underflow",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-source-underflow.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.01555,
+      "log": "logs\\rent-source-underflow.log"
+    },
+    {
+      "name": "rent-source-zero",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_rent.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\rent-source-zero.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.016024,
+      "log": "logs\\rent-source-zero.log"
+    },
+    {
+      "name": "seeded-source-test",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "test",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\round2\\boundary\\arithmetic.crust",
+        "--out",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\sampled",
+        "--seed",
+        "20261226",
+        "--cases",
+        "256"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.230741,
+      "log": "logs\\seeded-source-test.log"
+    },
+    {
+      "name": "seeded-source-replay",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\boundary_arithmetic.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\sampled\\boundary_arithmetic.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.915967,
+      "log": "logs\\seeded-source-replay.log"
+    },
+    {
+      "name": "verify-build",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "build",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "--out",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.193912,
+      "log": "logs\\verify-build.log"
+    },
+    {
+      "name": "verify-original",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.so"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.380347,
+      "log": "logs\\verify-original.log"
+    },
+    {
+      "name": "verify-vectors",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "test",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "--out",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification",
+        "--seed",
+        "20261226",
+        "--cases",
+        "64"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.142873,
+      "log": "logs\\verify-vectors.log"
+    },
+    {
+      "name": "verify-original-replay",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.vectors.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.157933,
+      "log": "logs\\verify-original-replay.log"
+    },
+    {
+      "name": "elf-header-two-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\header-two-bytes.so"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.430062,
+      "log": "logs\\elf-header-two-bytes.log"
+    },
+    {
+      "name": "binding-header-two-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\header-two-bytes.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.vectors.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 0.011987,
+      "log": "logs\\binding-header-two-bytes.log"
+    },
+    {
+      "name": "elf-middle-two-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\middle-two-bytes.so"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.372812,
+      "log": "logs\\elf-middle-two-bytes.log"
+    },
+    {
+      "name": "binding-middle-two-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\middle-two-bytes.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.vectors.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 0.011004,
+      "log": "logs\\binding-middle-two-bytes.log"
+    },
+    {
+      "name": "elf-tail-two-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\tail-two-bytes.so"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.269044,
+      "log": "logs\\elf-tail-two-bytes.log"
+    },
+    {
+      "name": "binding-tail-two-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\tail-two-bytes.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.vectors.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 0.010813,
+      "log": "logs\\binding-tail-two-bytes.log"
+    },
+    {
+      "name": "elf-separated-three-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\separated-three-bytes.so"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.267157,
+      "log": "logs\\elf-separated-three-bytes.log"
+    },
+    {
+      "name": "binding-separated-three-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\separated-three-bytes.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.vectors.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 0.01191,
+      "log": "logs\\binding-separated-three-bytes.log"
+    },
+    {
+      "name": "elf-truncate-two-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\truncate-two-bytes.so"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.250008,
+      "log": "logs\\elf-truncate-two-bytes.log"
+    },
+    {
+      "name": "binding-truncate-two-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\truncate-two-bytes.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.vectors.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 0.009913,
+      "log": "logs\\binding-truncate-two-bytes.log"
+    },
+    {
+      "name": "elf-append-two-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\append-two-bytes.so"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.215435,
+      "log": "logs\\elf-append-two-bytes.log"
+    },
+    {
+      "name": "binding-append-two-bytes",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+        "replay",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\append-two-bytes.so",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.vectors.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 0.010883,
+      "log": "logs\\binding-append-two-bytes.log"
+    },
+    {
+      "name": "false-spec",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\false-spec.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.so"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.369651,
+      "log": "logs\\false-spec.log"
+    },
+    {
+      "name": "weaker-true-spec",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\weaker-true-spec.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.so"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.292476,
+      "log": "logs\\weaker-true-spec.log"
+    },
+    {
+      "name": "receipt-source-sha",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.so"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.294993,
+      "log": "logs\\receipt-source-sha.log"
+    },
+    {
+      "name": "receipt-elf-sha",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.so"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.2992,
+      "log": "logs\\receipt-elf-sha.log"
+    },
+    {
+      "name": "receipt-claims",
+      "args": [
+        "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+        "verify",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\original.crust",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-base\\build\\round2-boundary\\verification\\boundary_verify.so"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.224307,
+      "log": "logs\\receipt-claims.log"
+    }
+  ],
+  "tools": {
+    "lake": "H:/ai_agent/money/outputs/product-portfolio/bounties/lean-directory-b019/tools/extracted/lean-4.36.0-windows/bin\\lake.exe",
+    "compiler": "H:/ai_agent/money/.worktrees/crust-svm-round2-base/.lake/build/bin\\crust-svm.exe",
+    "harness": "H:/ai_agent/money/.worktrees/crust-svm-round2-base/harness/target/debug\\crust-svm-harness.exe",
+    "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "win32",
+    "leanPath": null,
+    "compilerSha256": "e090753d353e51abacd67eb09845aa3beb943a082d752e696372ae4f6156d7c0",
+    "harnessSha256": "e57c858064498d8af4ad5684d7ccdab22fe44cf74ceb0a53242cf70bcba48299"
+  },
+  "revision": "227bdf925efd327585ab422a1485e68c552bdb52",
+  "fixtureSha256": {
+    "arithmetic.crust": "26fe7b56fa24ec77538a481e4c9e9d77d5b4fd741f37ff7bb19e30d23b26cd39",
+    "rent.crust": "d1f38ce95c8108be3b8454a1324381fcefa39087923d61b89603bf505d1fd397",
+    "Boundary.lean": "52d38f4c9d5ef10100cdf6ed070f9595ffe8d56371957da6cc6730f69933dd07",
+    "run.py": "4a3045c15cb5212d04a4284349f209bf9a969f0baec635e36b3f847a3c8c1c59",
+    "probe.rs": "2660bcad3e681fc3fc6b222d1bf3890cd14b165dd1de42b75e34f1a0f4a5daa5"
+  },
+  "runtimeRent": {
+    "schema": "crust-svm/runtime-rent-probe/v1",
+    "lamportsPerByte": 5080,
+    "exemptionThreshold": 1,
+    "minimum0": 650240,
+    "minimum16": 731520,
+    "probeSha256": "930da21471f148caeb349d97bbe38996bd2f3c0c5619d9522afdb4c84d82b5c2"
+  },
+  "legacyRentAssumption": {
+    "lamportsPerByte": 6960,
+    "minimum0": 890880,
+    "minimum16": 1002240,
+    "finding": "The initial 6960 assumption was not the active LiteSVM rent configuration. The current runtime sysvar is read independently and both boundaries are replayed."
+  },
+  "artifactChecker": {
+    "original": "accepted",
+    "changedArtifactsRejected": 6
+  },
+  "arithmetic": {
+    "cases": 405,
+    "observed": {
+      "add": {
+        "accepted": 50,
+        "rejected": 31,
+        "excluded": 0,
+        "mismatched": 0,
+        "cu": "50..50 CU, median 50"
+      },
+      "div": {
+        "accepted": 70,
+        "rejected": 11,
+        "excluded": 0,
+        "mismatched": 0,
+        "cu": "59..59 CU, median 59"
+      },
+      "mod": {
+        "accepted": 70,
+        "rejected": 11,
+        "excluded": 0,
+        "mismatched": 0,
+        "cu": "61..61 CU, median 61"
+      },
+      "mul": {
+        "accepted": 34,
+        "rejected": 47,
+        "excluded": 0,
+        "mismatched": 0,
+        "cu": "57..61 CU, median 61"
+      },
+      "sub": {
+        "accepted": 54,
+        "rejected": 27,
+        "excluded": 0,
+        "mismatched": 0,
+        "cu": "53..53 CU, median 53"
+      }
+    },
+    "vectorsSha256": "42891d7aac8a24ba2389a47143ca06e35f8c84dfc12a1527c21d69df997f672a",
+    "elfSha256": "773e8d3246a30174432195546926fb15a37010cf09d977498ecb669a8f71fda8"
+  },
+  "rent": [
+    {
+      "case": "dest-above",
+      "classification": "accepted",
+      "observed": {
+        "transfer": {
+          "accepted": 1,
+          "rejected": 0,
+          "excluded": 0,
+          "mismatched": 0,
+          "cu": "66..66 CU, median 66"
+        }
+      },
+      "vectorsSha256": "52b2bd8752a90b822a68c404afd49433d5dfd193aacd693e1a35d2936c292742"
+    },
+    {
+      "case": "dest-below",
+      "classification": "excluded",
+      "observed": {
+        "transfer": {
+          "accepted": 0,
+          "rejected": 0,
+          "excluded": 1,
+          "mismatched": 0,
+          "cu": "no successful case"
+        }
+      },
+      "vectorsSha256": "eb27757d96400595a708d5c822597e59bf13b5bca7057d3e2f8fafafa34ce210"
+    },
+    {
+      "case": "dest-exact",
+      "classification": "accepted",
+      "observed": {
+        "transfer": {
+          "accepted": 1,
+          "rejected": 0,
+          "excluded": 0,
+          "mismatched": 0,
+          "cu": "66..66 CU, median 66"
+        }
+      },
+      "vectorsSha256": "d5b03ec75a9ecf0c174c54e7f51703f8329d97f3f9326bee4577e61d25928e47"
+    },
+    {
+      "case": "dest-overflow",
+      "classification": "rejected",
+      "observed": {
+        "transfer": {
+          "accepted": 0,
+          "rejected": 1,
+          "excluded": 0,
+          "mismatched": 0,
+          "cu": "no successful case"
+        }
+      },
+      "vectorsSha256": "838ed3e564be35354ee3378672eb0d40fc97411b47bf211578226c05365c0b81"
+    },
+    {
+      "case": "dest-zero",
+      "classification": "accepted",
+      "observed": {
+        "transfer": {
+          "accepted": 1,
+          "rejected": 0,
+          "excluded": 0,
+          "mismatched": 0,
+          "cu": "66..66 CU, median 66"
+        }
+      },
+      "vectorsSha256": "e989ce1b128645cc06590e99c73243a32f8baef1be7b4fc23338b000a1a31636"
+    },
+    {
+      "case": "legacy-dest-below",
+      "classification": "accepted",
+      "observed": {
+        "transfer": {
+          "accepted": 1,
+          "rejected": 0,
+          "excluded": 0,
+          "mismatched": 0,
+          "cu": "66..66 CU, median 66"
+        }
+      },
+      "vectorsSha256": "710513bd8a5f42ba034d37138e3aed8d78e736722a449f58021cc5a8cd7b7bc1"
+    },
+    {
+      "case": "legacy-source-below",
+      "classification": "accepted",
+      "observed": {
+        "transfer": {
+          "accepted": 1,
+          "rejected": 0,
+          "excluded": 0,
+          "mismatched": 0,
+          "cu": "66..66 CU, median 66"
+        }
+      },
+      "vectorsSha256": "2b6884101f684c0cf7d9c3fd0c06af9d51569023d45225534a0af8233832676a"
+    },
+    {
+      "case": "source-above",
+      "classification": "accepted",
+      "observed": {
+        "transfer": {
+          "accepted": 1,
+          "rejected": 0,
+          "excluded": 0,
+          "mismatched": 0,
+          "cu": "66..66 CU, median 66"
+        }
+      },
+      "vectorsSha256": "8502984f33044a2776e43c9e47653587f8f4fed3c4ac522a0ec3b9a743d8f7fa"
+    },
+    {
+      "case": "source-below",
+      "classification": "excluded",
+      "observed": {
+        "transfer": {
+          "accepted": 0,
+          "rejected": 0,
+          "excluded": 1,
+          "mismatched": 0,
+          "cu": "no successful case"
+        }
+      },
+      "vectorsSha256": "39fd45006954fe1de1104daa470c0653e00eb2073a6be2c627015d4970bbc770"
+    },
+    {
+      "case": "source-exact",
+      "classification": "accepted",
+      "observed": {
+        "transfer": {
+          "accepted": 1,
+          "rejected": 0,
+          "excluded": 0,
+          "mismatched": 0,
+          "cu": "66..66 CU, median 66"
+        }
+      },
+      "vectorsSha256": "68730f3c7ce06cfb24744dad7d79f28f3cff3c312b038661e2b82846e73b4b9a"
+    },
+    {
+      "case": "source-underflow",
+      "classification": "rejected",
+      "observed": {
+        "transfer": {
+          "accepted": 0,
+          "rejected": 1,
+          "excluded": 0,
+          "mismatched": 0,
+          "cu": "no successful case"
+        }
+      },
+      "vectorsSha256": "bc6a30bcebb888b03d88268113853bfbc77e30a5aa14ee288fa78f2b429f7d86"
+    },
+    {
+      "case": "source-zero",
+      "classification": "accepted",
+      "observed": {
+        "transfer": {
+          "accepted": 1,
+          "rejected": 0,
+          "excluded": 0,
+          "mismatched": 0,
+          "cu": "66..66 CU, median 66"
+        }
+      },
+      "vectorsSha256": "80b1a3a55cf7de90eb6353bbb58ebeca380dd5de5cc90d45042ba002c347597c"
+    }
+  ],
+  "sampledReplay": {
+    "add": {
+      "accepted": 40,
+      "rejected": 52,
+      "excluded": 0,
+      "mismatched": 0,
+      "cu": "50..50 CU, median 50"
+    },
+    "div": {
+      "accepted": 40,
+      "rejected": 58,
+      "excluded": 0,
+      "mismatched": 0,
+      "cu": "59..59 CU, median 59"
+    },
+    "mod": {
+      "accepted": 40,
+      "rejected": 53,
+      "excluded": 0,
+      "mismatched": 0,
+      "cu": "61..61 CU, median 61"
+    },
+    "mul": {
+      "accepted": 40,
+      "rejected": 58,
+      "excluded": 0,
+      "mismatched": 0,
+      "cu": "57..61 CU, median 61"
+    },
+    "sub": {
+      "accepted": 40,
+      "rejected": 56,
+      "excluded": 0,
+      "mismatched": 0,
+      "cu": "53..53 CU, median 53"
+    }
+  },
+  "verification": {
+    "originalElfSha256": "9586b2884d4b2245349e94ecd5946230f50fcf1fd11928d725194de8eda69e95",
+    "originalReplay": {
+      "add": {
+        "accepted": 40,
+        "rejected": 18,
+        "excluded": 0,
+        "mismatched": 0,
+        "cu": "49..49 CU, median 49"
+      }
+    },
+    "multiByteElfChanges": [
+      {
+        "name": "header-two-bytes",
+        "bytes": 936,
+        "sha256": "c1e508710ee9693a182477a5b6ab1d54c5c799223d18bd312ae679a6610b4eb3",
+        "verification": "correct rejection",
+        "replay": "ELF binding rejection"
+      },
+      {
+        "name": "middle-two-bytes",
+        "bytes": 936,
+        "sha256": "3e924899869b9ae651d547e96016c12ab4e4f53645c9e7aa739b1f0bc8ba9584",
+        "verification": "correct rejection",
+        "replay": "ELF binding rejection"
+      },
+      {
+        "name": "tail-two-bytes",
+        "bytes": 936,
+        "sha256": "13e618c7d44fc3fe1bb63fe3a4dd33224339747b3b17f5ce71a97af7b6ff62b1",
+        "verification": "correct rejection",
+        "replay": "ELF binding rejection"
+      },
+      {
+        "name": "separated-three-bytes",
+        "bytes": 936,
+        "sha256": "6b99dcd1e523472d2e91ab5d942afdfc0d8a2898108d45acb692dfaffec8d6b1",
+        "verification": "correct rejection",
+        "replay": "ELF binding rejection"
+      },
+      {
+        "name": "truncate-two-bytes",
+        "bytes": 934,
+        "sha256": "0bb8cfe6599fdfb4a4f2f05d523720936f696ef852b9695661e8bfd0212bc90c",
+        "verification": "correct rejection",
+        "replay": "ELF binding rejection"
+      },
+      {
+        "name": "append-two-bytes",
+        "bytes": 938,
+        "sha256": "e4bd845b659b9004b1ee81a67199006a7e347a5c08f650a9390c614627a0d04e",
+        "verification": "correct rejection",
+        "replay": "ELF binding rejection"
+      }
+    ],
+    "specChanges": [
+      {
+        "name": "false-spec",
+        "sourceSha256": "d1a3e2a5bdff3b4aff2f9253ea27c84a10bd21a2e04db9cd3d286df9c27975eb",
+        "expectedExitCode": 1,
+        "sameExecutableBody": true
+      },
+      {
+        "name": "weaker-true-spec",
+        "sourceSha256": "53735629dc4ffb4bc425762a9015d11af1c253b2618a62710b934d43e0f55a31",
+        "expectedExitCode": 0,
+        "sameExecutableBody": true
+      }
+    ],
+    "receiptChanges": {
+      "receipt-source-sha": "accepted: verify does not consume the receipt",
+      "receipt-elf-sha": "accepted: verify does not consume the receipt",
+      "receipt-claims": "accepted: verify does not consume the receipt"
+    }
+  },
+  "status": "passed"
+}

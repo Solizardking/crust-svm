@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/anza-xyz/platform-tools",
+  "release": "v1.58",
+  "releaseUrl": "https://github.com/anza-xyz/platform-tools/releases/tag/v1.58",
+  "rustVersion": "1.95.0-dev",
+  "rustCommit": "1e20dd0d58d5fc0fda2a882f3638a337d51df93e",
+  "llvmVersion": "22",
+  "target": "sbpfv3-solana-solana",
+  "windowsX86_64": {
+    "url": "https://github.com/anza-xyz/platform-tools/releases/download/v1.58/platform-tools-windows-x86_64.tar.bz2",
+    "sha256": "4e13969c0e291e59db4a4514c28383598d78f8aa9a3f0e221423c1554d2f0f8d",
+    "digestSource": "https://github.com/anza-xyz/platform-tools/releases/expanded_assets/v1.58"
+  }
+}
