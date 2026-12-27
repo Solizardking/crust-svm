@@ -1,0 +1,21 @@
+// bonding_curve.crust
+
+import CrustSVM
+
+program BondingCurve {
+    // Define the state
+    state {
+        balance: u64,
+        price: u64
+    }
+
+    // Define the entry point
+    entry {
+        deposit(amount: u64) {
+            ensures balance + amount <= 1000000,
+            ensures price * (balance + amount) <= 1000000000,
+            balance := balance + amount,
+            price := price * (balance + amount) / balance
+        }
+    }
+}
