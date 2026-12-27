@@ -20,3 +20,7 @@ for file in examples/*.crust; do
 done
 "$svm" increment build/counter.so fixtures/increment.json
 echo "all checks passed"
+
+# Run fuzzing and benchmark scripts
+./scripts/fuzz.sh
+./scripts/benchmark.sh
