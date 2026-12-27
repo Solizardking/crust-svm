@@ -91,3 +91,7 @@ theorem x.put.name.proof : x.put.name := by
 
 crust_verify x              -- automates the rest and proves `x.verified`
 ```
+
+### `u128` Support
+
+- Added support for `u128` in the language, semantics, lowering, and proofs.
