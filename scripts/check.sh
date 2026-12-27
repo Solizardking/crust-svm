@@ -20,3 +20,5 @@ for file in examples/*.crust; do
 done
 "$svm" increment build/counter.so fixtures/increment.json
 echo "all checks passed"
+
+crust-svm build examples/bonding_curve.crust
