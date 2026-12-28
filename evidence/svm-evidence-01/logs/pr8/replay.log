@@ -1,0 +1,6 @@
+$ <src>/harness/target/debug/crust-svm-harness replay <out>/build/turnstile.so <out>/build/turnstile.vectors.json
+turnstile  sha256 56a49a2588c730f627468297ce8b8d7c6956c70bbcb335ab80748dde035f3280
+  enter: 40 accepted, 120 rejected as expected, 0 excluded by the runtime, 0 mismatched; 101..101 CU, median 101
+  leave: 40 accepted, 110 rejected as expected, 0 excluded by the runtime, 0 mismatched; 95..95 CU, median 95
+  open: 40 accepted, 90 rejected as expected, 0 excluded by the runtime, 0 mismatched; 78..78 CU, median 78
+[exit 0]

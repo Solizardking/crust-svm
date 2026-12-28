@@ -1,0 +1,6 @@
+$ python3 <evidence>/mutate.py <src>/scripts/receipt_inventory.py <out>/build/turnstile.receipt.json <out>/work/turnstile.crust <out>/build/core.txt <out>/build/turnstile.so <out>/work/mutations
+unchanged: exit 0 -> matched
+source changed: exit 1: inventory failed: source digest mismatch -> detected
+core changed: exit 1: inventory failed: core digest mismatch -> detected
+elf changed: exit 1: inventory failed: elf digest mismatch -> detected
+[exit 0]

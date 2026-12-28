@@ -1,0 +1,135 @@
+$ lake -q test
+ok    unknown field
+ok    unknown name
+ok    type mismatch
+ok    assign to immutable
+ok    write to read-only account
+ok    unknown error
+ok    loop bound
+ok    literal too large
+ok    old outside a spec
+ok    missing brace
+ok    built-in field name
+ok    missing signer is linted
+ok    add a=1 x=2
+ok    add a=18446744073709551615 x=0
+ok    add a=18446744073709551615 x=1
+ok    sub a=3 x=3
+ok    sub a=3 x=4
+ok    mul a=3 x=4
+ok    mul a=0 x=18446744073709551615
+ok    mul a=4294967296 x=4294967296
+ok    mul a=18446744073709551615 x=1
+ok    div a=7 x=2
+ok    div a=7 x=0
+ok    mod a=7 x=2
+ok    mod a=7 x=0
+ok    loop a=0 x=5
+ok    if a=0 x=11
+ok    if a=0 x=10
+ok    require a=0 x=7
+ok    require a=0 x=8
+ok    min max a=1 x=50
+ok    min max a=500 x=1
+ok    each Signer gets an obligation
+ok    signature clause holds
+ok    a forgotten signature check is caught
+ok    signature property in an invariant
+ok    program_id in state invariant rejected
+ok    const redefines U64_MAX
+ok    const redefines program_id
+ok    state field named U64_MAX
+ok    fn named U64_MAX
+ok    fn param named program_id
+ok    account named program_id
+ok    argument named U64_MAX
+ok    stmt let shadows U64_MAX
+ok    block let shadows program_id
+ok    for loop shadows U64_MAX
+ok    block let type annotation mismatch
+ok    block let matching type annotation a=0 x=4
+ok    block let shadows account
+ok    for variable shadows account
+ok    unused state invariant unknown identifier
+ok    unused state invariant non-formula
+ok    unused state duplicate invariant name
+ok    let-shadowed unused argument is linted
+ok    argument read on RHS of shadowing let is not linted
+ok    for-shadowed unused argument is linted
+ok    inlined fn parameter does not mask unused caller argument
+ok    constant in ensures does not mask unused account of same name
+ok    account field in ensures counts as account use
+ok    min wrong arity reports argument count
+ok    max wrong arity reports argument count
+ok    old wrong arity reports argument count
+ok    chained comparison rejected
+ok    unary minus rejected
+ok    hex u64 overflow rejected
+ok    hex u64 max with underscores a=0 x=5
+ok    invalid base58 address rejected
+ok    non-constant initializer rejected
+ok    constant arithmetic overflow rejected
+ok    duplicate error name
+ok    duplicate const name
+ok    duplicate state name
+ok    duplicate account name
+ok    duplicate argument name
+ok    account and argument share name
+ok    more than 16 accounts rejected
+ok    forward fn call rejected
+ok    mutable Clock rejected
+ok    init non-state rejected
+ok    move_lamports from non-state rejected
+ok    trapping lhs in mul-by-zero still aborts a=10 x=20
+ok    trapping lhs in mul-by-zero still aborts a=18446744073709551615 x=1
+ok    short-circuit and guards div-by-zero a=0 x=0
+ok    short-circuit and guards div-by-zero a=0 x=10
+ok    short-circuit and guards div-by-zero a=0 x=50
+ok    short-circuit or guards div-by-zero a=0 x=0
+ok    short-circuit or guards div-by-zero a=0 x=10
+ok    short-circuit or guards div-by-zero a=0 x=50
+ok    hoisted if branch guards overflow a=0 x=0
+ok    hoisted if branch guards overflow a=0 x=2
+ok    user error codes assign 6000, 6001
+ok    init zeroes dirty state fields
+ok    multi-handler program_id matches pid
+ok    multi-handler bool arg written
+ok    bool arg > 1 rejected with errIx
+ok    empty ix data rejected with errIx
+ok    init rejects non-zero disc (3000)
+ok    stored non-zero bool & Clock words (11,13,15) read accurately
+ok    pubkey self-copy preserves all 4 words
+ok    missing account rejected (errKeys)
+ok    too many accounts rejected (errKeys)
+ok    duplicate account marker rejected (errDup)
+ok    wrong owner rejected (3007)
+ok    wrong data length rejected (3003)
+ok    wrong state discriminator rejected (3002)
+ok    read-only mutable account rejected (3006)
+ok    unsigned Signer rejected (3010)
+ok    fake Clock address rejected (3015)
+ok    account data > 10 MiB rejected (errData)
+ok    close drains source lamports and credits destination
+ok    close writes closedDisc tombstone
+ok    closed account cannot be re-initialized in same tx (3000)
+ok    closed account cannot be used as live state (3002)
+ok    artifact accepted
+ok    every one-bit ELF change rejected (1064 positions)
+ok    truncated ELF rejected
+ok    swapped artifact rejected: wrong operator
+ok    swapped artifact rejected: missing store
+ok    swapped artifact rejected: extra check
+ok    build is deterministic
+ok    true clause proved
+ok    false clause not proved
+ok    false clause has a counterexample
+ok    manual proof accepted
+ok    sorry rejected
+ok    axiom rejected
+ok    forged `verified` rejected
+ok    unchecked signature not provable
+ok    checked signature provable
+ok    proof about another program rejected
+ok    program_id in ensures proved end-to-end
+all tests passed
+[exit 0]

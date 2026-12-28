@@ -1,0 +1,10 @@
+$ <src>/.lake/build/bin/crust-svm build <out>/work/turnstile.crust -o <out>/build
+  ok  core-wellformed
+  ok  target-wellformed
+  ok  optimizer-certificate
+  ok  spill-free
+  ok  machine-refinement
+  ok  elf-image
+<out>/build/turnstile.so  2480 bytes, 257 instructions
+sha256 56a49a2588c730f627468297ce8b8d7c6956c70bbcb335ab80748dde035f3280
+[exit 0]

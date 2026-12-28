@@ -1,0 +1,35 @@
+$ python3 scripts/receipt_inventory.py <out>/build/turnstile.receipt.json <out>/work/turnstile.crust <out>/build/core.txt <out>/build/turnstile.so
+{
+  "artifact_identity": "matched",
+  "build_checks_reported": [
+    "core-wellformed",
+    "elf-image",
+    "machine-refinement",
+    "optimizer-certificate",
+    "spill-free",
+    "target-wellformed"
+  ],
+  "compiler_reported": "crust-svm 0.1.0",
+  "core_sha256": "800f3e19af4f6a690e0999714a3ba7558005fd79c7a9e168730e0cca582c1df4",
+  "elf_bytes": 2480,
+  "elf_sha256": "56a49a2588c730f627468297ce8b8d7c6956c70bbcb335ab80748dde035f3280",
+  "obligations_listed": [
+    "open.owned",
+    "open.empty",
+    "open.gate_within_capacity",
+    "enter.authorized",
+    "enter.counted",
+    "enter.fixed",
+    "enter.gate_within_capacity",
+    "leave.authorized",
+    "leave.removed",
+    "leave.fixed",
+    "leave.gate_within_capacity"
+  ],
+  "program": "turnstile",
+  "proof_validity": "not_checked",
+  "runtime_replay": "not_run",
+  "schema": "crust-svm/evidence-inventory/v1",
+  "source_sha256": "beac31b59aa4396ab2464bfc0dd7b01f7de6fe6ea63816115c6ac243b4834371"
+}
+[exit 0]

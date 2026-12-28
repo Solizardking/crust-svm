@@ -1,0 +1,53 @@
+instruction open  // discriminator e4dc9b47c7bd3c2d
+  require gate.is_writable else 3006
+  require (gate.owner[0] == program_id[0]) else 3007
+  require (gate.owner[1] == program_id[1]) else 3007
+  require (gate.owner[2] == program_id[2]) else 3007
+  require (gate.owner[3] == program_id[3]) else 3007
+  require (gate.data_len == 64) else 3003
+  require (gate.discriminator == 0) else 3000
+  gate.discriminator := 12385243769234266381
+  gate.keeper[0] := 0
+  gate.keeper[1] := 0
+  gate.keeper[2] := 0
+  gate.keeper[3] := 0
+  gate.inside := 0
+  gate.capacity := 0
+  gate.entries := 0
+  require keeper.is_signer else 3010
+  require (limit > 0) else 6001
+  gate.keeper[0] := keeper.key[0]
+  gate.keeper[1] := keeper.key[1]
+  gate.keeper[2] := keeper.key[2]
+  gate.keeper[3] := keeper.key[3]
+  gate.capacity := limit
+
+instruction enter  // discriminator 8b31d172585b4d86
+  require gate.is_writable else 3006
+  require (gate.owner[0] == program_id[0]) else 3007
+  require (gate.owner[1] == program_id[1]) else 3007
+  require (gate.owner[2] == program_id[2]) else 3007
+  require (gate.owner[3] == program_id[3]) else 3007
+  require (gate.data_len == 64) else 3003
+  require (gate.discriminator == 12385243769234266381) else 3002
+  require keeper.is_signer else 3010
+  require ((((gate.keeper[0] == keeper.key[0]) && (gate.keeper[1] == keeper.key[1])) && (gate.keeper[2] == keeper.key[2])) && (gate.keeper[3] == keeper.key[3])) else 6000
+  require (people > 0) else 6002
+  require (people <= (gate.capacity - gate.inside)) else 6003
+  gate.inside := (gate.inside + people)
+  gate.entries := (gate.entries + people)
+
+instruction leave  // discriminator 3bea946c6b95ad70
+  require gate.is_writable else 3006
+  require (gate.owner[0] == program_id[0]) else 3007
+  require (gate.owner[1] == program_id[1]) else 3007
+  require (gate.owner[2] == program_id[2]) else 3007
+  require (gate.owner[3] == program_id[3]) else 3007
+  require (gate.data_len == 64) else 3003
+  require (gate.discriminator == 12385243769234266381) else 3002
+  require keeper.is_signer else 3010
+  require ((((gate.keeper[0] == keeper.key[0]) && (gate.keeper[1] == keeper.key[1])) && (gate.keeper[2] == keeper.key[2])) && (gate.keeper[3] == keeper.key[3])) else 6000
+  require (people > 0) else 6002
+  require (people <= gate.inside) else 6004
+  gate.inside := (gate.inside - people)
+

@@ -1,0 +1,13 @@
+$ python3 -m unittest discover -s scripts/tests -p test_receipt_inventory.py -v
+test_matched_identity_is_not_proof (test_receipt_inventory.InventoryTests.test_matched_identity_is_not_proof) ... ok
+test_missing_check (test_receipt_inventory.InventoryTests.test_missing_check) ... ok
+test_reported_failed_check (test_receipt_inventory.InventoryTests.test_reported_failed_check) ... ok
+test_unknown_schema (test_receipt_inventory.InventoryTests.test_unknown_schema) ... ok
+test_wrong_digest (test_receipt_inventory.InventoryTests.test_wrong_digest) ... ok
+test_wrong_size (test_receipt_inventory.InventoryTests.test_wrong_size) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+[exit 0]
