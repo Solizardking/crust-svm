@@ -1,0 +1,20 @@
+$ <src>/.lake/build/bin/crust-svm verify <out>/work/turnstile.crust <out>/build/turnstile.so
+  proved  open.owned  (<out>/work/turnstile.crust:15)
+  proved  open.empty  (<out>/work/turnstile.crust:16)
+  proved  open.gate_within_capacity  (<out>/work/turnstile.crust:10)
+  proved  open.keeper_signed  (<out>/work/turnstile.crust:14)
+  proved  enter.authorized  (<out>/work/turnstile.crust:25)
+  proved  enter.counted  (<out>/work/turnstile.crust:26)
+  proved  enter.fixed  (<out>/work/turnstile.crust:27)
+  proved  enter.gate_within_capacity  (<out>/work/turnstile.crust:10)
+  proved  enter.keeper_signed  (<out>/work/turnstile.crust:24)
+  proved  leave.authorized  (<out>/work/turnstile.crust:38)
+  proved  leave.removed  (<out>/work/turnstile.crust:39)
+  proved  leave.fixed  (<out>/work/turnstile.crust:40)
+  proved  leave.gate_within_capacity  (<out>/work/turnstile.crust:10)
+  proved  leave.keeper_signed  (<out>/work/turnstile.crust:37)
+verified: 14/14 obligations, kernel-checked, no extra axioms
+  ok  <out>/build/turnstile.so is the image this compiler produces for <out>/work/turnstile.crust
+sha256 56a49a2588c730f627468297ce8b8d7c6956c70bbcb335ab80748dde035f3280
+verification succeeded
+[exit 0]

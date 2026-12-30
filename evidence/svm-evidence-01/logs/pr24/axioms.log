@@ -1,0 +1,24 @@
+$ lake env lean <out>/work/axioms.lean
+turnstile: 11 obligation(s) proved; `turnstile.verified` holds
+turnstile.verified : CrustSVM.Verified turnstile.program turnstile.specs
+'turnstile.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrustSVM.verified_on_chain : ∀ (p : CrustSVM.Core.Program) (specs : List CrustSVM.HandlerSpec) (a : CrustSVM.Artifact),
+  CrustSVM.Verified p specs →
+    CrustSVM.Artifact.check p a = true →
+      LeanSVM.Compiler.CertifiedElf.CertifiedImage a.elf a.insns a.optProg.rodata ∧
+        ∀ (x : LeanSVM.Compiler.LowerObservation.Input),
+          CrustSVM.InputOk x →
+            ∃ z,
+              LeanSVM.Compiler.ProgramMachine.MachineHalts a.insns a.optProg.rodata x z ∧
+                (z.retCode = 0 →
+                  ∃ s,
+                    p.run x.initMem x.ptr = Except.ok s ∧
+                      CrustSVM.MemRel s.handler.nAccs s.bases s.post z.finalMem ∧
+                        CrustSVM.Frame s.handler.nAccs s.bases x.initMem z.finalMem ∧
+                          ∀ (sp : CrustSVM.HandlerSpec),
+                            (s.handler, sp) ∈ p.handlers.zip specs →
+                              (∀ (f : CrustSVM.Fml), f ∈ sp.assumes → CrustSVM.Fml.holds s.pre.toN s.pre.toN f) →
+                                ∀ (c : CrustSVM.Clause), c ∈ sp.ensures → CrustSVM.Fml.holds s.pre.toN s.post.toN c.fml)
+'CrustSVM.verified_on_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrustSVM.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]

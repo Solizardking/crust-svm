@@ -1,0 +1,10 @@
+lake-build	passed
+lake-test	passed
+harness-build	passed
+check	passed
+core	passed
+build	passed
+verify	passed
+test	passed
+replay	passed
+axioms	passed

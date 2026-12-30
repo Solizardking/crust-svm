@@ -1,0 +1,6 @@
+$ <src>/.lake/build/bin/crust-svm test <out>/work/turnstile.crust -o <out>/build
+  open: 1504 succeeded, 496 rejected
+  enter: 381 succeeded, 1619 rejected
+  leave: 786 succeeded, 1214 rejected
+<out>/build/turnstile.vectors.json  440 replay vectors
+[exit 0]

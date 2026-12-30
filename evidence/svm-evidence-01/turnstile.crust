@@ -1,0 +1,47 @@
+// A capped turnstile counter: one keeper counts people in and out of a room.
+program turnstile {
+  error { WrongKeeper, NoCapacity, NobodyMoved, RoomFull, TooManyLeaving }
+
+  state Gate {
+    keeper: pubkey,
+    inside: u64,
+    capacity: u64,
+    entries: u64,
+    invariant within_capacity: inside <= capacity,
+  }
+
+  instruction open(limit: u64)
+    accounts { init gate: Gate, keeper: Signer }
+    ensures owned: gate.keeper == keeper.key
+    ensures empty: gate.inside == 0 && gate.entries == 0 && gate.capacity == limit
+  {
+    require limit > 0 else NoCapacity;
+    gate.keeper = keeper.key;
+    gate.capacity = limit;
+  }
+
+  instruction enter(people: u64)
+    accounts { mut gate: Gate, keeper: Signer }
+    ensures authorized: old(gate.keeper) == keeper.key
+    ensures counted: gate.inside == old(gate.inside) + people && gate.entries == old(gate.entries) + people
+    ensures fixed: gate.capacity == old(gate.capacity) && gate.keeper == old(gate.keeper)
+  {
+    require gate.keeper == keeper.key else WrongKeeper;
+    require people > 0 else NobodyMoved;
+    require people <= gate.capacity - gate.inside else RoomFull;
+    gate.inside += people;
+    gate.entries += people;
+  }
+
+  instruction leave(people: u64)
+    accounts { mut gate: Gate, keeper: Signer }
+    ensures authorized: old(gate.keeper) == keeper.key
+    ensures removed: gate.inside + people == old(gate.inside) && gate.entries == old(gate.entries)
+    ensures fixed: gate.capacity == old(gate.capacity) && gate.keeper == old(gate.keeper)
+  {
+    require gate.keeper == keeper.key else WrongKeeper;
+    require people > 0 else NobodyMoved;
+    require people <= gate.inside else TooManyLeaving;
+    gate.inside -= people;
+  }
+}

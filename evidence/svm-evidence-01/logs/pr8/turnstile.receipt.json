@@ -1,0 +1,37 @@
+{"source":
+ {"sha256": "beac31b59aa4396ab2464bfc0dd7b01f7de6fe6ea63816115c6ac243b4834371",
+  "file": "turnstile.crust"},
+ "schema": "crust-svm/receipt/v1",
+ "program": "turnstile",
+ "obligations":
+ ["open.owned",
+  "open.empty",
+  "open.gate_within_capacity",
+  "open.keeper_signed",
+  "enter.authorized",
+  "enter.counted",
+  "enter.fixed",
+  "enter.gate_within_capacity",
+  "enter.keeper_signed",
+  "leave.authorized",
+  "leave.removed",
+  "leave.fixed",
+  "leave.gate_within_capacity",
+  "leave.keeper_signed"],
+ "note":
+ "Checks were run by this build. Obligations are listed, not claimed: run `crust-svm verify`.",
+ "idlAddress": "11111111111111111111111111111111",
+ "elf":
+ {"sha256": "56a49a2588c730f627468297ce8b8d7c6956c70bbcb335ab80748dde035f3280",
+  "instructions": 257,
+  "bytes": 2480},
+ "core":
+ {"sha256": "800f3e19af4f6a690e0999714a3ba7558005fd79c7a9e168730e0cca582c1df4"},
+ "compiler": "crust-svm 0.1.0",
+ "checks":
+ {"target-wellformed": true,
+  "spill-free": true,
+  "optimizer-certificate": true,
+  "machine-refinement": true,
+  "elf-image": true,
+  "core-wellformed": true}}

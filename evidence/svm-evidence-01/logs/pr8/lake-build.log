@@ -1,0 +1,2 @@
+$ lake -q build CrustSVM crust-svm tests
+[exit 0]

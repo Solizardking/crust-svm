@@ -1,0 +1,53 @@
+host Darwin arm64
+Python 3.9.6
+$ python3 -m unittest discover -s scripts/tests -p test_receipt_inventory.py -v   # in <src> at 789e291
+test_matched_identity_is_not_proof (test_receipt_inventory.InventoryTests) ... ok
+test_missing_check (test_receipt_inventory.InventoryTests) ... ok
+test_reported_failed_check (test_receipt_inventory.InventoryTests) ... ok
+test_unknown_schema (test_receipt_inventory.InventoryTests) ... ok
+test_wrong_digest (test_receipt_inventory.InventoryTests) ... ok
+test_wrong_size (test_receipt_inventory.InventoryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
+$ python3 <evidence>/mutate.py <src>/scripts/receipt_inventory.py <build>/turnstile.receipt.json <evidence>/turnstile.crust <build>/core.txt <build>/turnstile.so <tmp>   # <build> from the Linux job
+unchanged: exit 0 -> matched
+source changed: exit 1: inventory failed: source digest mismatch -> detected
+core changed: exit 1: inventory failed: core digest mismatch -> detected
+elf changed: exit 1: inventory failed: elf digest mismatch -> detected
+[exit 0]
+$ python3 scripts/receipt_inventory.py r.json s c e   # r.json is [], s c e are empty
+Traceback (most recent call last):
+  File "<src>/scripts/receipt_inventory.py", line 48, in <module>
+    main()
+  File "<src>/scripts/receipt_inventory.py", line 42, in main
+    report = inventory(json.loads(a.receipt.read_text()), a.source, a.core, a.elf)
+  File "<src>/scripts/receipt_inventory.py", line 15, in inventory
+    checks = receipt.get('checks')
+AttributeError: 'list' object has no attribute 'get'
+[exit 1]
+$ python3 scripts/receipt_inventory.py hand.json s c e   # hand-written receipt, no obligations
+{
+  "artifact_identity": "matched",
+  "build_checks_reported": [
+    "core-wellformed",
+    "elf-image",
+    "machine-refinement",
+    "optimizer-certificate",
+    "spill-free",
+    "target-wellformed"
+  ],
+  "compiler_reported": "anything",
+  "core_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "elf_bytes": 0,
+  "elf_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "obligations_listed": [],
+  "program": "x",
+  "proof_validity": "not_checked",
+  "runtime_replay": "not_run",
+  "schema": "crust-svm/evidence-inventory/v1",
+  "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
+[exit 0]
