@@ -8,7 +8,7 @@
     "ram_total_gib": 15,
     "lean": "leanprover/lean4:v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
     "lake": "5.0.0-src+611c117",
-    "rustc": "1.85.1 (harness requires 1.97.1)"
+    "rustc": "1.101.0 (4fe83d837 2026-12-22; upgraded via rustup from system 1.85.1)"
   },
   "pins": {
     "crust_svm_main": "aee567edc8ec128a1bda0f46ed5de93c28bb94d1",
@@ -89,8 +89,59 @@
       "result": "REFUSED (exit 1)"
     },
     "litesvm_harness": {
-      "status": "NOT RUN",
-      "blocker": "host rustc 1.85.1 < required rustc 1.97.1 (solana-*-4.3.2 crates in harness/Cargo.lock)"
+      "status": "PASS (0 mismatched, 0 excluded)",
+      "cargo_build_wall_s": 230.35,
+      "cargo_build_rss_mib": 3070.2,
+      "increment_fixture": "12/12 cases agree",
+      "vectors_replayed": {
+        "counter": {
+          "total": 260,
+          "mismatched": 0,
+          "cu": {
+            "initialize": 72,
+            "increment": 87
+          }
+        },
+        "vault": {
+          "total": 560,
+          "mismatched": 0,
+          "cu": {
+            "open": 106,
+            "record_deposit": 67,
+            "shut": 116,
+            "withdraw": 142
+          }
+        },
+        "ledger": {
+          "total": 570,
+          "mismatched": 0,
+          "cu": {
+            "create_mint": 77,
+            "open_holding": 115,
+            "mint_to": 154,
+            "transfer": 153
+          }
+        },
+        "pool": {
+          "total": 310,
+          "mismatched": 0,
+          "cu": {
+            "create": 89,
+            "swap_x_for_y_median": 157
+          }
+        },
+        "inventory": {
+          "total": 640,
+          "mismatched": 0,
+          "cu": {
+            "receive": 78,
+            "reserve": 144,
+            "cancel": 156,
+            "ship": 161
+          }
+        }
+      },
+      "total_baseline_vectors": 2340
     }
   },
   "svm_b_upstream_compat": {

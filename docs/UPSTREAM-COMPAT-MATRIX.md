@@ -12,7 +12,7 @@ Independent Crust-SVM engineering record; not affiliated with or endorsed by ups
 - **`lake test`:** PASS.
 - **`lake build CrustSVM.Audit`:** PASS — `CrustSVM.check_sound`, `CrustSVM.verified_on_chain`, and `CrustSVM.obligation_of_wp` depend strictly on `[propext, Classical.choice, Quot.sound]`.
 - **Negative control (1-bit flip on `build/counter.so`, SHA-256 `ffa4063f…`):** `crust-svm verify` REFUSED (exit 1).
-- **LiteSVM Rust harness (`harness/cargo build --locked`):** **NOT RUN** on this host because system `rustc` is `1.85.1`, while `harness/Cargo.lock` pins `solana-*-4.3.2` requiring `rustc 1.97.1`.
+- **LiteSVM Rust harness (`harness/cargo build --locked` with `rustc 1.101.0`):** **PASS** (230.35 s wall, 3,070.2 MiB RSS). Replayed all **2,340 baseline vectors** across all 5 examples (`counter` 260, `vault` 560, `ledger` 570, `pool` 310, `inventory` 640) with **0 mismatched, 0 excluded**, plus `increment` fixture **12/12 cases agree**. (Initial system `rustc 1.85.1` failed on `solana-*-4.3.2` requiring `>= 1.97.1`; resolved with `rustup toolchain install stable`.)
 
 | Example | ELF Bytes | SHA-256 | Obligations (kernel-checked) | Build (s) | Verify (s / MiB) |
 |---|---:|---|---|---:|---:|
