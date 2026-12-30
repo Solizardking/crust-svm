@@ -1,0 +1,71 @@
+// SVM-D reference lane: a bounded oracle price gate over an explicitly admissible
+// authority and runtime-owned Clock account.
+//
+// Proves: checked arithmetic, positive price, confidence bound, strictly monotone
+// publication timestamp, future-timestamp rejection, staleness rejection against
+// runtime Clock, and policy/authority preservation. On refusal, the program returns
+// an error code and the runtime discards all account writes.
+//
+// Proof boundary (NOT proved here): live Pyth Core signature verification, receiver
+// program ID / account owner authentication, live Clock sysvar authenticity, or
+// risk-engine correctness. Those remain separate runtime gates.
+program price_gate {
+  error {
+    Unauthorized,
+    InvalidMaxAge,
+    ZeroPrice,
+    ConfidenceTooWide,
+    NotMonotone,
+    FutureTimestamp,
+    StalePrice,
+  }
+
+  const MAX_ALLOWED_AGE: u64 = 300;
+
+  state PriceGate {
+    authority: pubkey,
+    price: u64,
+    conf: u64,
+    published_at: u64,
+    max_age: u64,
+    max_conf: u64,
+    invariant policy_bounded: max_age > 0 && max_age <= MAX_ALLOWED_AGE,
+    invariant accepted_bounded: published_at == 0 || (price > 0 && conf <= max_conf),
+  }
+
+  instruction initialize(max_age: u64, max_conf: u64)
+    accounts { init gate: PriceGate, authority: Signer }
+    ensures authority_recorded: gate.authority == authority.key
+    ensures starts_empty: gate.price == 0 && gate.published_at == 0
+    ensures policy_recorded: gate.max_age == max_age && gate.max_conf == max_conf
+  {
+    require max_age > 0 else InvalidMaxAge;
+    require max_age <= MAX_ALLOWED_AGE else InvalidMaxAge;
+    gate.authority = authority.key;
+    gate.max_age = max_age;
+    gate.max_conf = max_conf;
+  }
+
+  instruction update_price(new_price: u64, new_conf: u64, published_at: u64)
+    accounts { mut gate: PriceGate, authority: Signer, clock: Clock }
+    ensures only_authority: old(gate.authority) == authority.key
+    ensures positive_price: gate.price > 0
+    ensures confidence_bounded: gate.conf <= gate.max_conf
+    ensures monotone_freshness: gate.published_at > old(gate.published_at)
+    ensures not_future: gate.published_at <= clock.unix_timestamp
+    ensures not_stale: clock.unix_timestamp - gate.published_at <= gate.max_age
+    ensures state_updated: gate.price == new_price && gate.conf == new_conf && gate.published_at == published_at
+    ensures policy_preserved: gate.authority == old(gate.authority) && gate.max_age == old(gate.max_age) && gate.max_conf == old(gate.max_conf)
+  {
+    require gate.authority == authority.key else Unauthorized;
+    require new_price > 0 else ZeroPrice;
+    require new_conf <= gate.max_conf else ConfidenceTooWide;
+    require published_at > gate.published_at else NotMonotone;
+    require published_at <= clock.unix_timestamp else FutureTimestamp;
+    let age = clock.unix_timestamp - published_at;
+    require age <= gate.max_age else StalePrice;
+    gate.price = new_price;
+    gate.conf = new_conf;
+    gate.published_at = published_at;
+  }
+}
