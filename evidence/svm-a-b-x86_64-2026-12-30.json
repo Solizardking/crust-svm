@@ -1,0 +1,121 @@
+{
+  "schema": "crust-svm/svm-a-b-reproduction/v1",
+  "recorded_at_utc": "2026-12-30T20:28:00Z",
+  "host": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "cpus": 8,
+    "ram_total_gib": 15,
+    "lean": "leanprover/lean4:v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+    "lake": "5.0.0-src+611c117",
+    "rustc": "1.85.1 (harness requires 1.97.1)"
+  },
+  "pins": {
+    "crust_svm_main": "aee567edc8ec128a1bda0f46ed5de93c28bb94d1",
+    "lean_svm_fork": "33f257ee05a39de431ef708ec07268dea71042e1",
+    "lean_svm_upstream_ref": "2a4e185640f2ad7dcc341271c68c57747973fe18",
+    "lean_svm_upstream_candidate": "25f0dc1e6e7f8f059c9b9ca5dca19f829c95ef0a"
+  },
+  "svm_a_baseline": {
+    "lake_build": "PASS",
+    "lake_test": "PASS",
+    "audit_axioms": {
+      "status": "PASS",
+      "theorems": [
+        "CrustSVM.check_sound",
+        "CrustSVM.verified_on_chain",
+        "CrustSVM.obligation_of_wp"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "examples": [
+      {
+        "name": "counter",
+        "bytes": 1696,
+        "sha256": "12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47",
+        "obligations": "4/4",
+        "build_wall_s": 1.32,
+        "verify_wall_s": 2.13,
+        "verify_rss_mib": 1744.7,
+        "status": "PASS (kernel-checked)"
+      },
+      {
+        "name": "vault",
+        "bytes": 3352,
+        "sha256": "b1fc7b76521ebb4ba0e1557612ac82b96c751d3d7a8f0752f4d620bbbbd3a5be",
+        "obligations": "13/13",
+        "build_wall_s": 19.65,
+        "verify_wall_s": 10.21,
+        "verify_rss_mib": 1782.1,
+        "status": "PASS (kernel-checked)"
+      },
+      {
+        "name": "ledger",
+        "bytes": 3952,
+        "sha256": "71421645011707ee9caaebbb245d23a81eb9cbb1786adfbdcafac863a93d1a4f",
+        "obligations": "12/12",
+        "build_wall_s": 21.65,
+        "verify_wall_s": 12.35,
+        "verify_rss_mib": 1791.8,
+        "status": "PASS (kernel-checked)"
+      },
+      {
+        "name": "pool",
+        "bytes": 2480,
+        "sha256": "fcf89da564c7bc0d745b592f099afae93548f81b3cc0eabe17b1dea856c9e6b2",
+        "obligations": "7/7",
+        "build_wall_s": 7,
+        "verify_wall_s": 5.65,
+        "verify_rss_mib": 1775.8,
+        "status": "PASS (kernel-checked)"
+      },
+      {
+        "name": "inventory",
+        "bytes": 4360,
+        "sha256": "178157892b89ab94a8bb1fc52662cc45d2af57a9e75590c16873fafd9eac25df",
+        "obligations": "14/14",
+        "build_wall_s": 14.07,
+        "verify_wall_s": 11.03,
+        "verify_rss_mib": 1810.7,
+        "status": "PASS (kernel-checked)"
+      }
+    ],
+    "negative_control_bit_flip_counter": {
+      "tampered_sha256": "ffa4063f0f86b14d9737bf6eb4ea5c53c246d9b3150d48e75537e2f975b04617",
+      "result": "REFUSED (exit 1)"
+    },
+    "litesvm_harness": {
+      "status": "NOT RUN",
+      "blocker": "host rustc 1.85.1 < required rustc 1.97.1 (solana-*-4.3.2 crates in harness/Cargo.lock)"
+    }
+  },
+  "svm_b_upstream_compat": {
+    "fork_only_features": "Falcon-512 and FN-DSA-512 post-quantum verifiers + CI workflow (NOT imported by CrustSVM)",
+    "crust_svm_lean_svm_imports": [
+      "LeanSVM.Compiler.CertifiedIR",
+      "LeanSVM.Compiler.CompileProofs",
+      "LeanSVM.Compiler.Proofs",
+      "LeanSVM.Sha256"
+    ],
+    "upstream_breaking_commit": "3f43b6c9 (Remove equiv-asymmetric-svm, loader models, and dead SolanaProg front end, lean-svm#124)",
+    "disposable_ab_against_25f0dc1e": {
+      "status": "FAIL (exit 1)",
+      "failing_modules": [
+        "CrustSVM/Lower.lean: Unknown constant LeanSVM.Compiler.CompileProofs.SolanaExpr (removed in 3f43b6c9)",
+        "CrustSVM/Admissible.lean: unsolved goals and Type mismatch on CertifiedIR/ordinary_admissible"
+      ],
+      "passing_modules": [
+        "CrustSVM.Core",
+        "CrustSVM.Frontend.*",
+        "CrustSVM.Spec",
+        "CrustSVM.Wp",
+        "CrustSVM.Sha256 usage"
+      ],
+      "migration_benefit": "Lowering Core.Program directly to SbfIR (LeanSVM.Compiler.Program) removes both the Solizardking/lean-svm fork pin and transitive iris/batteries/Qq dependencies."
+    }
+  }
+}
