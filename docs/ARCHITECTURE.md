@@ -65,7 +65,9 @@ lists the obligations without claiming them; `crust-svm verify` is the command t
   compiled and which axioms it uses, but it is not a sandbox against hostile Lean code. To check a
   proof independently, replay the compiled module with a tool such as `lean4checker`.
 
-Not modelled: compute units, rent, transaction size, concurrency, and anything a client does.
+Not modelled: memory access faults (lean-svm's `ProgramMachine` uses one flat address space), compute units, rent, transaction size, concurrency, and anything a client does.
+
+See [AUDIT.md](AUDIT.md) for the known gaps and how to review them.
 
 ## Known costs
 

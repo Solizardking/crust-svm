@@ -248,7 +248,7 @@ end
 
 /-- Words mentioned by a term are 64-bit. -/
 @[crust_wp_simps] def Term.bnd (s : NState) : Term → Prop
-  | .lit _ => True
+  | .lit _ | .flag _ _ => True
   | .cell a w | .old a w => s.cells a w < 18446744073709551616
   | .add a b | .sub a b | .mul a b | .div a b | .mod a b => a.bnd s ∧ b.bnd s
 
@@ -264,7 +264,7 @@ end
 
 theorem Term.bnd_toN (st : State) (t : Term) : t.bnd st.toN := by
   induction t with
-  | lit => trivial
+  | lit | flag => trivial
   | cell a w | old a w => exact UInt64.toNat_lt _
   | add _ _ iha ihb | sub _ _ iha ihb | mul _ _ iha ihb | div _ _ iha ihb | mod _ _ iha ihb =>
     exact ⟨iha, ihb⟩

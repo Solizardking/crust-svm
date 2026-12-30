@@ -26,9 +26,10 @@ program counter {
 }
 ```
 
-Owner, discriminator, size, signer and writable checks are generated from the account types.
-Arithmetic traps on overflow. Instruction and account discriminators, error codes and the IDL follow
-Anchor's conventions.
+Owner, discriminator, size, signer and writable checks are generated from the account types. Every
+`Signer` also gets a proof obligation, here `authority_signed`, so a missing signature check fails
+the proof. Arithmetic traps on overflow. Instruction and account discriminators, error codes and the
+IDL follow Anchor's conventions.
 
 ## Quick start
 
@@ -77,20 +78,22 @@ every build, and the build fails if validation does.
   `crust-svm core file.crust` prints it so you can read what was actually proved.
 - The checker runs as compiled Lean, so the Lean compiler is trusted along with its kernel. The
   machine model and runtime input layout, the ELF loader and the validator client are trusted too.
+- The machine model has flat memory without access faults.
 - Compute units and rent are not modelled. A program can be correct and still run out of budget.
 - A specification only says what you wrote. Crust-SVM cannot tell you that you forgot a clause.
 - Proof files are Lean code and run on your machine. Read one before running it.
 
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the full list of assumptions.
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the full list of assumptions, and
+[docs/AUDIT.md](docs/AUDIT.md) is the guide for reviewers, with the known gaps.
 
 ## Examples
 
 | Program | Obligations proved | ELF bytes | Build | Vectors replayed | CU of accepted cases |
 |---|---|---|---|---|---|
-| [counter](examples/counter.crust) | 4 of 4 | 1,696 | 2 s | 260 | 72–87 |
-| [vault](examples/vault.crust): time-locked SOL | 13 of 13 | 3,352 | 20 s | 560 | 67–142 |
-| [ledger](examples/ledger.crust): capped token ledger | 12 of 12 | 3,952 | 23 s | 570 | 77–154 |
-| [pool](examples/pool.crust): constant-product swap | 7 of 7, one by hand | 2,480 | 7 s | 310 | 89–157 |
+| [counter](examples/counter.crust) | 6 of 6 | 1,696 | 2 s | 260 | 72–87 |
+| [vault](examples/vault.crust): time-locked SOL | 16 of 16 | 3,352 | 20 s | 560 | 67–142 |
+| [ledger](examples/ledger.crust): capped token ledger | 16 of 16 | 3,952 | 23 s | 570 | 77–154 |
+| [pool](examples/pool.crust): constant-product swap | 9 of 9, one by hand | 2,480 | 7 s | 310 | 89–157 |
 
 Every replayed vector gave the exit code and account bytes the source semantics predicted. These are
 local LiteSVM 0.18.2 observations on synthetic inputs from one 4-core machine, not a benchmark
