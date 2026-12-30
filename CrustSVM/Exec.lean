@@ -11,7 +11,7 @@ namespace CrustSVM
 
 open CrustSVM.Core
 open LeanSVM LeanSVM.SBPF LeanSVM.Compiler
-open LeanSVM.Compiler.Proofs LeanSVM.Compiler.CompileProofs
+open LeanSVM.Compiler.Proofs LeanSVM.Compiler.CompileProofs CrustSVM.SolanaIR
 
 abbrev Env := Nat → UInt64
 

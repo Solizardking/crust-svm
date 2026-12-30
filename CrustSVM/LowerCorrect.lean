@@ -15,7 +15,7 @@ namespace CrustSVM
 open CrustSVM.Core CrustSVM.Lower
 open LeanSVM LeanSVM.SBPF
 open LeanSVM.Compiler (CmpOp BinOp)
-open LeanSVM.Compiler.Proofs LeanSVM.Compiler.CompileProofs
+open LeanSVM.Compiler.Proofs LeanSVM.Compiler.CompileProofs CrustSVM.SolanaIR
 open LeanSVM.Compiler.ProgramRefinement (loadBytes_eq_of_mem_agree storeBytes_eq_outside memSizeNat)
 
 /-! ## Account regions are disjoint -/

@@ -3,13 +3,13 @@ version = "0.1.0"
 defaultTargets = ["CrustSVM", "crust-svm"]
 testDriver = "tests"
 
-# Crust-SVM uses lean-svm as a *library*: the sBPF v3 ISA, SSA IR, optimizer, register
-# allocator, validators and ELF writer. The language, frontend, source semantics, lowering,
-# correctness proof, verifier and CLI all live in this package.
+# Crust-SVM uses upstream lean-svm as a *library*: the sBPF v3 ISA, SSA IR, optimizer,
+# register allocator, validators and ELF writer. The language, frontend, source semantics,
+# structured lowering (CrustSVM.SolanaIR), correctness proof, verifier and CLI all live here.
 [[require]]
 name = "lean-svm"
-git = "https://github.com/Solizardking/lean-svm"
-rev = "33f257ee05a39de431ef708ec07268dea71042e1"
+git = "https://github.com/aeyakovenko/lean-svm.git"
+rev = "25f0dc1e6e7f8f059c9b9ca5dca19f829c95ef0a"
 
 [[lean_lib]]
 name = "CrustSVM"

@@ -1,3 +1,4 @@
+import CrustSVM.SolanaIR
 import CrustSVM.Core
 import CrustSVM.Lower
 import CrustSVM.Exec
