@@ -6,7 +6,7 @@ namespace CrustSVM
 
 open CrustSVM.Core CrustSVM.Lower
 open LeanSVM LeanSVM.SBPF LeanSVM.Compiler
-open LeanSVM.Compiler.Proofs LeanSVM.Compiler.CompileProofs
+open LeanSVM.Compiler.Proofs LeanSVM.Compiler.CompileProofs CrustSVM.SolanaIR
 
 /-! ## Word-level facts -/
 

@@ -1,4 +1,5 @@
 import CrustSVM.LowerCorrect
+import CrustSVM.SolanaIR
 import CrustSVM.Admissible
 
 /-!
@@ -14,7 +15,7 @@ namespace CrustSVM
 
 open CrustSVM.Core CrustSVM.Lower
 open LeanSVM
-open LeanSVM.Compiler.CompileProofs
+open LeanSVM.Compiler.CompileProofs CrustSVM.SolanaIR
 open LeanSVM.Compiler.LowerObservation LeanSVM.Compiler.ProgramRefinement
 open LeanSVM.Compiler.ProgramMachine LeanSVM.Compiler.ProgramEndToEnd
 open LeanSVM.Compiler.OptimizeProofs LeanSVM.Compiler.CertifiedElf
@@ -39,7 +40,7 @@ def Artifact.insnCount (a : Artifact) : Nat :=
 
 /-- No spill slots, helper calls, syscalls or read-only data. -/
 def Artifact.spillFree (a : Artifact) : Bool :=
-  fcBase a.entryCert == 0 && fcTotal a.entryCert == 0 && a.optProg.rodata.size == 0 &&
+  fcBase a.entryCert == 0 && fcTotal a.entryCert == 0 && a.optProg.rodata.size == 0 && !a.optProg.allocates &&
   a.optProg.entry.blocks.toList.all fun b => b.stmts.toList.all Admissible.ordinary
 
 /-- The named independent checks. All must pass for an artifact to be accepted. -/
@@ -84,10 +85,10 @@ theorem check_sound (p : Core.Program) (a : Artifact) (h : a.check p = true) :
     ⟨irFuel, hir⟩
   have hoptRun := (IRHalts.opt_of_raw hopt hraw).1
   simp only [Artifact.spillFree, Bool.and_eq_true, beq_iff_eq, List.all_eq_true] at hsf
-  obtain ⟨⟨⟨hb, ht⟩, hro⟩, hord⟩ := hsf
+  obtain ⟨⟨⟨⟨hb, ht⟩, hro⟩, hna⟩, hord⟩ := hsf
   have hadm : MachineAdmissible a.optProg a.entryCert [] x :=
     Admissible.ordinary_admissible _ _ _ _ hx.exact hx.stack hb ht
-      (fun b hb => List.all_eq_true.mpr (hord b hb)) (fun i hi => by omega)
+      (fun b hb => List.all_eq_true.mpr (hord b hb)) (fun i hi => by omega) (by simpa using hna)
   obtain ⟨z, hz, hobs⟩ := validateMachineProgram_sound _ _ _ _ _ hmac hadm hoptRun
   refine ⟨z, hz, hobs.1.symm, ?_, hobs.2.1.symm⟩
   have hm : z.finalMem = m' := by

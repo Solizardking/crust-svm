@@ -1,5 +1,5 @@
 import CrustSVM.Core
-import LeanSVM.Compiler.CompileProofs
+import CrustSVM.SolanaIR
 
 /-!
 # Lowering Crust Core to structured sBPF statements
@@ -16,7 +16,7 @@ namespace CrustSVM.Lower
 
 open CrustSVM.Core
 open LeanSVM.Compiler (BinOp CmpOp)
-open LeanSVM.Compiler.CompileProofs (SolanaExpr SolanaStmt SolanaFunc SolanaProg)
+open CrustSVM.SolanaIR (SolanaExpr SolanaStmt SolanaFunc SolanaProg)
 
 def vPtr : Nat := 0
 def vRet : Nat := 1
