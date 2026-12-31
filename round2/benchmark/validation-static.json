@@ -1,0 +1,127 @@
+{
+  "schema": "crust-svm/benchmark-static-validation/v1",
+  "recordedUtc": "2026-12-26T10:01:27.830329+00:00",
+  "baseline": "227bdf925efd327585ab422a1485e68c552bdb52",
+  "status": "implementation prepared; SBF/runtime measurements blocked pending official platform-tools availability",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.97.1\nLLVM version: 22.1.6",
+  "checks": [
+    {
+      "program": "counter",
+      "check": "host Rust rlib build only",
+      "exitCode": 0,
+      "artifactSha256": "110dc984102db6a3c60ff251ca10e802ed12adc0ab997dff839608a51fa4b688",
+      "command": [
+        "H:\\ai_agent\\money\\outputs\\product-portfolio\\bounties\\crust-svm-round2-tests\\tools\\rust-host-1.97.1\\bin\\rustc.exe",
+        "--crate-name",
+        "reference_counter",
+        "--crate-type",
+        "rlib",
+        "--edition",
+        "2021",
+        "-C",
+        "panic=abort",
+        "--cfg",
+        "feature=\"counter\"",
+        "round2/benchmark/reference/src/lib.rs",
+        "-o",
+        "round2\\benchmark\\results\\local\\static\\counter.rlib"
+      ]
+    },
+    {
+      "program": "vault",
+      "check": "host Rust rlib build only",
+      "exitCode": 0,
+      "artifactSha256": "f78540bc031c95114e7b19a8060d24f0502a07b686418d941a3104ccf131766a",
+      "command": [
+        "H:\\ai_agent\\money\\outputs\\product-portfolio\\bounties\\crust-svm-round2-tests\\tools\\rust-host-1.97.1\\bin\\rustc.exe",
+        "--crate-name",
+        "reference_vault",
+        "--crate-type",
+        "rlib",
+        "--edition",
+        "2021",
+        "-C",
+        "panic=abort",
+        "--cfg",
+        "feature=\"vault\"",
+        "round2/benchmark/reference/src/lib.rs",
+        "-o",
+        "round2\\benchmark\\results\\local\\static\\vault.rlib"
+      ]
+    },
+    {
+      "program": "ledger",
+      "check": "host Rust rlib build only",
+      "exitCode": 0,
+      "artifactSha256": "4c4a598c6796cf4bdbcbfd64684f0f57a17e699ba52f924ea6368a70bd8c01de",
+      "command": [
+        "H:\\ai_agent\\money\\outputs\\product-portfolio\\bounties\\crust-svm-round2-tests\\tools\\rust-host-1.97.1\\bin\\rustc.exe",
+        "--crate-name",
+        "reference_ledger",
+        "--crate-type",
+        "rlib",
+        "--edition",
+        "2021",
+        "-C",
+        "panic=abort",
+        "--cfg",
+        "feature=\"ledger\"",
+        "round2/benchmark/reference/src/lib.rs",
+        "-o",
+        "round2\\benchmark\\results\\local\\static\\ledger.rlib"
+      ]
+    },
+    {
+      "program": "pool",
+      "check": "host Rust rlib build only",
+      "exitCode": 0,
+      "artifactSha256": "017fcb2697c69b02ef2ece326e68d899d0ef99cca35493706c91a243fbcf19c9",
+      "command": [
+        "H:\\ai_agent\\money\\outputs\\product-portfolio\\bounties\\crust-svm-round2-tests\\tools\\rust-host-1.97.1\\bin\\rustc.exe",
+        "--crate-name",
+        "reference_pool",
+        "--crate-type",
+        "rlib",
+        "--edition",
+        "2021",
+        "-C",
+        "panic=abort",
+        "--cfg",
+        "feature=\"pool\"",
+        "round2/benchmark/reference/src/lib.rs",
+        "-o",
+        "round2\\benchmark\\results\\local\\static\\pool.rlib"
+      ]
+    }
+  ],
+  "pythonCompile": {
+    "command": [
+      "python",
+      "-m",
+      "py_compile",
+      "round2/benchmark/run.py"
+    ],
+    "exitCode": 0
+  },
+  "discriminatorCheck": {
+    "result": "passed: all literal-name SHA-256 discriminators and Clock public key match"
+  },
+  "runnerLockComparison": "Only local package name differs from baseline harness/Cargo.lock",
+  "runtimeMeasurements": null,
+  "runnerCargoCheck": null,
+  "scriptsCheckShRunByThisAgent": false,
+  "limitations": [
+    "Host rlib builds do not generate SBF or prove runtime equivalence.",
+    "No LiteSVM CU or SBF ELF size result has been measured.",
+    "The independent paired runner still needs a real Cargo build against the pinned dependencies.",
+    "The unchanged scripts/check.sh still needs a successful full run."
+  ],
+  "sourceHashes": {
+    "reference/src/lib.rs": "5ec4a8e04230cd91fa70a9f06857db678b7b4544eb98de740dda3b6ae76bcdef",
+    "reference/src/discriminators.rs": "8f7df6c1815a5c3f4f8cb3d3b101a196aecb20822aa5a5c49c3977163b24525d",
+    "run.py": "0bd8a8a8bb47823437e4641e5a8ab7821a261182c413984bcf54a3d6fa6e2471",
+    "runner/src/main.rs": "92575f945225638b99167c2f6221fff6004c5e4e67155ef34d497a6b6dad4c49",
+    "runner/Cargo.toml": "74edffb0cb822fac7d6e85e72a28b142474737ff57f1817534f2d285e028a2db",
+    "runner/Cargo.lock": "608f9a93f189d68cd2d15c66f94bd631c76f38ad3f6eb171ba3c2bc8f6c1a23a"
+  }
+}

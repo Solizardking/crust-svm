@@ -1,0 +1,95 @@
++ git rev-parse HEAD
++ git diff --exit-code 227bdf925efd327585ab422a1485e68c552bdb52 -- CrustSVM CrustSVM.lean Main.lean examples harness lakefile.toml lake-manifest.json lean-toolchain Tests.lean scripts/check.sh
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\platform-tools-v1.58\rust\bin\rustc.exe -Vv
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\platform-tools-v1.58\rust\bin\rustc.exe --print target-list
++ H:/ai_agent/money/outputs/product-portfolio/bounties/crust-svm-round2-tests/tools/rust-host-1.97.1/bin/cargo.exe --version
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\rust-host-1.97.1\bin\rustc.EXE -Vv
++ H:/ai_agent/money/outputs/product-portfolio/bounties/crust-svm-round2-tests/tools/rust-host-1.97.1/bin/cargo.exe build --locked --manifest-path H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\runner\Cargo.toml
+   Compiling crust-equivalence-benchmark v0.1.0 (H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\runner)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 3.06s
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\platform-tools-v1.58\rust\bin\rustc.exe --crate-type cdylib --edition 2021 --target sbpfv3-solana-solana --crate-name crust_equivalent_reference -C opt-level=3 -C lto=yes -C codegen-units=1 -C panic=abort -C overflow-checks=yes --cfg feature=\"counter\" src/lib.rs -o H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\counter.rust.so
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\platform-tools-v1.58\llvm\bin\llvm-objcopy.exe --strip-all H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\counter.rust.so
++ H:\ai_agent\money\.worktrees\crust-svm-round2-base\harness\target\debug\crust-svm-harness.exe replay H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\counter.so H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\counter.vectors.json
+counter  sha256 12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47
+  increment: 40 accepted, 100 rejected as expected, 0 excluded by the runtime, 0 mismatched; 87..87 CU, median 87
+  initialize: 40 accepted, 80 rejected as expected, 0 excluded by the runtime, 0 mismatched; 72..72 CU, median 72
++ H:\ai_agent\money\.worktrees\crust-svm-round2-base\harness\target\debug\crust-svm-harness.exe replay H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\counter.rust.so H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\counter.rust.bound.vectors.json
+counter  sha256 db7ac634cf7ff1cbbad64bb3397db43020dbf3295319784a38f266f51747a65d
+  increment: 40 accepted, 100 rejected as expected, 0 excluded by the runtime, 0 mismatched; 89..89 CU, median 89
+  initialize: 40 accepted, 80 rejected as expected, 0 excluded by the runtime, 0 mismatched; 80..80 CU, median 80
++ H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\runner\target\debug\crust-equivalence-benchmark.exe H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\counter.so H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\counter.vectors.json H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\counter.rust.so H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\counter.rust.bound.vectors.json H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\counter.paired.json
+counter increment: {"accepted":40,"baselineCu":{"count":40,"max":87,"medianUpper":87,"min":87,"sum":3480},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":89,"medianUpper":89,"min":89,"sum":3560},"rejected":100}
+counter initialize: {"accepted":40,"baselineCu":{"count":40,"max":72,"medianUpper":72,"min":72,"sum":2880},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":80,"medianUpper":80,"min":80,"sum":3200},"rejected":80}
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\platform-tools-v1.58\rust\bin\rustc.exe --crate-type cdylib --edition 2021 --target sbpfv3-solana-solana --crate-name crust_equivalent_reference -C opt-level=3 -C lto=yes -C codegen-units=1 -C panic=abort -C overflow-checks=yes --cfg feature=\"vault\" src/lib.rs -o H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\vault.rust.so
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\platform-tools-v1.58\llvm\bin\llvm-objcopy.exe --strip-all H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\vault.rust.so
++ H:\ai_agent\money\.worktrees\crust-svm-round2-base\harness\target\debug\crust-svm-harness.exe replay H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\vault.so H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\vault.vectors.json
+vault  sha256 b1fc7b76521ebb4ba0e1557612ac82b96c751d3d7a8f0752f4d620bbbbd3a5be
+  open: 40 accepted, 90 rejected as expected, 0 excluded by the runtime, 0 mismatched; 106..106 CU, median 106
+  record_deposit: 40 accepted, 90 rejected as expected, 0 excluded by the runtime, 0 mismatched; 67..67 CU, median 67
+  shut: 40 accepted, 100 rejected as expected, 0 excluded by the runtime, 0 mismatched; 116..116 CU, median 116
+  withdraw: 40 accepted, 120 rejected as expected, 0 excluded by the runtime, 0 mismatched; 142..142 CU, median 142
++ H:\ai_agent\money\.worktrees\crust-svm-round2-base\harness\target\debug\crust-svm-harness.exe replay H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\vault.rust.so H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\vault.rust.bound.vectors.json
+vault  sha256 158bee5e2c7a0099b9dbf06ce357035da2cc4f430a3f19065e609750a3b90f23
+  open: 40 accepted, 90 rejected as expected, 0 excluded by the runtime, 0 mismatched; 115..115 CU, median 115
+  record_deposit: 40 accepted, 90 rejected as expected, 0 excluded by the runtime, 0 mismatched; 73..73 CU, median 73
+  shut: 40 accepted, 100 rejected as expected, 0 excluded by the runtime, 0 mismatched; 109..109 CU, median 109
+  withdraw: 40 accepted, 120 rejected as expected, 0 excluded by the runtime, 0 mismatched; 143..143 CU, median 143
++ H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\runner\target\debug\crust-equivalence-benchmark.exe H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\vault.so H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\vault.vectors.json H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\vault.rust.so H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\vault.rust.bound.vectors.json H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\vault.paired.json
+vault open: {"accepted":40,"baselineCu":{"count":40,"max":106,"medianUpper":106,"min":106,"sum":4240},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":115,"medianUpper":115,"min":115,"sum":4600},"rejected":90}
+vault record_deposit: {"accepted":40,"baselineCu":{"count":40,"max":67,"medianUpper":67,"min":67,"sum":2680},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":73,"medianUpper":73,"min":73,"sum":2920},"rejected":90}
+vault shut: {"accepted":40,"baselineCu":{"count":40,"max":116,"medianUpper":116,"min":116,"sum":4640},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":109,"medianUpper":109,"min":109,"sum":4360},"rejected":100}
+vault withdraw: {"accepted":40,"baselineCu":{"count":40,"max":142,"medianUpper":142,"min":142,"sum":5680},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":143,"medianUpper":143,"min":143,"sum":5720},"rejected":120}
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\platform-tools-v1.58\rust\bin\rustc.exe --crate-type cdylib --edition 2021 --target sbpfv3-solana-solana --crate-name crust_equivalent_reference -C opt-level=3 -C lto=yes -C codegen-units=1 -C panic=abort -C overflow-checks=yes --cfg feature=\"ledger\" src/lib.rs -o H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\ledger.rust.so
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\platform-tools-v1.58\llvm\bin\llvm-objcopy.exe --strip-all H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\ledger.rust.so
++ H:\ai_agent\money\.worktrees\crust-svm-round2-base\harness\target\debug\crust-svm-harness.exe replay H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\ledger.so H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\ledger.vectors.json
+ledger  sha256 71421645011707ee9caaebbb245d23a81eb9cbb1786adfbdcafac863a93d1a4f
+  create_mint: 40 accepted, 80 rejected as expected, 0 excluded by the runtime, 0 mismatched; 77..77 CU, median 77
+  mint_to: 40 accepted, 120 rejected as expected, 0 excluded by the runtime, 0 mismatched; 154..154 CU, median 154
+  open_holding: 40 accepted, 90 rejected as expected, 0 excluded by the runtime, 0 mismatched; 115..115 CU, median 115
+  transfer: 40 accepted, 120 rejected as expected, 0 excluded by the runtime, 0 mismatched; 153..153 CU, median 153
++ H:\ai_agent\money\.worktrees\crust-svm-round2-base\harness\target\debug\crust-svm-harness.exe replay H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\ledger.rust.so H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\ledger.rust.bound.vectors.json
+ledger  sha256 682df2e2bb222907d1529366d2c002de3e66c91d91ff17fe38278bcd93b693ae
+  create_mint: 40 accepted, 80 rejected as expected, 0 excluded by the runtime, 0 mismatched; 87..87 CU, median 87
+  mint_to: 40 accepted, 120 rejected as expected, 0 excluded by the runtime, 0 mismatched; 151..151 CU, median 151
+  open_holding: 40 accepted, 90 rejected as expected, 0 excluded by the runtime, 0 mismatched; 123..123 CU, median 123
+  transfer: 40 accepted, 120 rejected as expected, 0 excluded by the runtime, 0 mismatched; 139..139 CU, median 139
++ H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\runner\target\debug\crust-equivalence-benchmark.exe H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\ledger.so H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\ledger.vectors.json H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\ledger.rust.so H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\ledger.rust.bound.vectors.json H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\ledger.paired.json
+ledger create_mint: {"accepted":40,"baselineCu":{"count":40,"max":77,"medianUpper":77,"min":77,"sum":3080},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":87,"medianUpper":87,"min":87,"sum":3480},"rejected":80}
+ledger mint_to: {"accepted":40,"baselineCu":{"count":40,"max":154,"medianUpper":154,"min":154,"sum":6160},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":151,"medianUpper":151,"min":151,"sum":6040},"rejected":120}
+ledger open_holding: {"accepted":40,"baselineCu":{"count":40,"max":115,"medianUpper":115,"min":115,"sum":4600},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":123,"medianUpper":123,"min":123,"sum":4920},"rejected":90}
+ledger transfer: {"accepted":40,"baselineCu":{"count":40,"max":153,"medianUpper":153,"min":153,"sum":6120},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":139,"medianUpper":139,"min":139,"sum":5560},"rejected":120}
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\platform-tools-v1.58\rust\bin\rustc.exe --crate-type cdylib --edition 2021 --target sbpfv3-solana-solana --crate-name crust_equivalent_reference -C opt-level=3 -C lto=yes -C codegen-units=1 -C panic=abort -C overflow-checks=yes --cfg feature=\"pool\" src/lib.rs -o H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\pool.rust.so
++ H:\ai_agent\money\outputs\product-portfolio\bounties\crust-svm-round2-tests\tools\platform-tools-v1.58\llvm\bin\llvm-objcopy.exe --strip-all H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\pool.rust.so
++ H:\ai_agent\money\.worktrees\crust-svm-round2-base\harness\target\debug\crust-svm-harness.exe replay H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\pool.so H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\pool.vectors.json
+pool  sha256 fcf89da564c7bc0d745b592f099afae93548f81b3cc0eabe17b1dea856c9e6b2
+  create: 40 accepted, 100 rejected as expected, 0 excluded by the runtime, 0 mismatched; 89..89 CU, median 89
+  swap_x_for_y: 40 accepted, 130 rejected as expected, 0 excluded by the runtime, 0 mismatched; 153..157 CU, median 157
++ H:\ai_agent\money\.worktrees\crust-svm-round2-base\harness\target\debug\crust-svm-harness.exe replay H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\pool.rust.so H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\pool.rust.bound.vectors.json
+pool  sha256 558d46534a389875ea95f751d2eee9b336886e105c1fae96acb93cab9ef69b27
+  create: 40 accepted, 100 rejected as expected, 0 excluded by the runtime, 0 mismatched; 95..95 CU, median 95
+  swap_x_for_y: 40 accepted, 130 rejected as expected, 0 excluded by the runtime, 0 mismatched; 207..207 CU, median 207
++ H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\runner\target\debug\crust-equivalence-benchmark.exe H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\pool.so H:\ai_agent\money\.worktrees\crust-svm-round2-base\build\pool.vectors.json H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\pool.rust.so H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\pool.rust.bound.vectors.json H:\ai_agent\money\.worktrees\crust-svm-round2-benchmark\round2\benchmark\results\paired-20261226-windows-final\pool.paired.json
+pool create: {"accepted":40,"baselineCu":{"count":40,"max":89,"medianUpper":89,"min":89,"sum":3560},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":95,"medianUpper":95,"min":95,"sum":3800},"rejected":100}
+pool swap_x_for_y: {"accepted":40,"baselineCu":{"count":40,"max":157,"medianUpper":157,"min":153,"sum":6268},"excludedRent":0,"mismatched":0,"referenceCu":{"count":40,"max":207,"medianUpper":207,"min":207,"sum":8280},"rejected":130}
+| Program | crust-svm ELF bytes | rustc SBF stripped ELF bytes |
+|---|---:|---:|
+| counter | 1696 | 1896 |
+| vault | 3352 | 3512 |
+| ledger | 3952 | 3864 |
+| pool | 2480 | 3000 |
+
+| Program / instruction | Accepted | Rejected | Rent excluded | Mismatched | crust-svm CU min/max/upper median | rustc SBF CU min/max/upper median |
+|---|---:|---:|---:|---:|---|---|
+| counter / increment | 40 | 100 | 0 | 0 | 87/87/87 | 89/89/89 |
+| counter / initialize | 40 | 80 | 0 | 0 | 72/72/72 | 80/80/80 |
+| vault / open | 40 | 90 | 0 | 0 | 106/106/106 | 115/115/115 |
+| vault / record_deposit | 40 | 90 | 0 | 0 | 67/67/67 | 73/73/73 |
+| vault / shut | 40 | 100 | 0 | 0 | 116/116/116 | 109/109/109 |
+| vault / withdraw | 40 | 120 | 0 | 0 | 142/142/142 | 143/143/143 |
+| ledger / create_mint | 40 | 80 | 0 | 0 | 77/77/77 | 87/87/87 |
+| ledger / mint_to | 40 | 120 | 0 | 0 | 154/154/154 | 151/151/151 |
+| ledger / open_holding | 40 | 90 | 0 | 0 | 115/115/115 | 123/123/123 |
+| ledger / transfer | 40 | 120 | 0 | 0 | 153/153/153 | 139/139/139 |
+| pool / create | 40 | 100 | 0 | 0 | 89/89/89 | 95/95/95 |
+| pool / swap_x_for_y | 40 | 130 | 0 | 0 | 153/157/157 | 207/207/207 |
+

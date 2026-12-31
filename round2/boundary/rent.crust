@@ -1,0 +1,9 @@
+program boundary_rent {
+  state Cell { value: u64, }
+
+  permissionless instruction transfer(amount: u64)
+    accounts { mut source: Cell, mut dest: Account }
+    ensures debited: source.lamports == old(source.lamports) - amount
+    ensures credited: dest.lamports == old(dest.lamports) + amount
+  { move_lamports(source, dest, amount); }
+}

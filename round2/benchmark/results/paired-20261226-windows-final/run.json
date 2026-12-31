@@ -1,0 +1,237 @@
+{
+  "schema": "crust-svm/benchmark-run/v1",
+  "startedUtc": "2026-12-26T10:45:22.120687+00:00",
+  "baseline": "227bdf925efd327585ab422a1485e68c552bdb52",
+  "worktreeHead": "227bdf925efd327585ab422a1485e68c552bdb52",
+  "platformTools": "v1.58",
+  "platformToolsSource": "https://github.com/anza-xyz/platform-tools/releases/tag/v1.58",
+  "rustc": "rustc 1.95.0-dev (1e20dd0d5 2026-10-05)\nbinary: rustc\ncommit-hash: 1e20dd0d58d5fc0fda2a882f3638a337d51df93e\ncommit-date: 2026-10-05\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0-dev\nLLVM version: 22.1.2",
+  "rustcSha256": "f15713d237bba380b41948376b9f64f5d5baacb2450728ae974656bb9916743c",
+  "llvmStripTool": "llvm-objcopy.exe",
+  "llvmStripSha256": "3a5334f293b19d3fa3af09b50d3ba80d315e75558e2fd3cdbd64519d4bd4990e",
+  "hostCargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+  "hostRustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.97.1\nLLVM version: 22.1.6",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "logicalCpus": 20,
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+    "cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i5-13600K",
+      "NumberOfCores": 14,
+      "NumberOfLogicalProcessors": 20
+    },
+    "ramBytes": 34088599552
+  },
+  "compilerFlags": [
+    "--crate-type",
+    "cdylib",
+    "--edition",
+    "2021",
+    "--target",
+    "sbpfv3-solana-solana",
+    "--crate-name",
+    "crust_equivalent_reference",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "lto=yes",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "panic=abort",
+    "-C",
+    "overflow-checks=yes"
+  ],
+  "windowsBuildTools": {
+    "VCToolsVersion": "14.44.35207",
+    "WindowsSDKVersion": "10.0.26100.0\\"
+  },
+  "baselineCheckShRerun": false,
+  "sourceHashes": {
+    "reference/src/discriminators.rs": "8f7df6c1815a5c3f4f8cb3d3b101a196aecb20822aa5a5c49c3977163b24525d",
+    "reference/src/lib.rs": "5ec4a8e04230cd91fa70a9f06857db678b7b4544eb98de740dda3b6ae76bcdef",
+    "reference/Cargo.toml": "31a124a625c4c5ebe0a673369f98def83db56df584f3cec73c1a89fe42609052",
+    "runner/src/main.rs": "92575f945225638b99167c2f6221fff6004c5e4e67155ef34d497a6b6dad4c49",
+    "runner/Cargo.toml": "74edffb0cb822fac7d6e85e72a28b142474737ff57f1817534f2d285e028a2db",
+    "runner/Cargo.lock": "608f9a93f189d68cd2d15c66f94bd631c76f38ad3f6eb171ba3c2bc8f6c1a23a",
+    "platform-tools.json": "44c5cb77c073a76e61a91afc490d5c074b4a4adb825d13c194497448db6c8210",
+    "run.py": "766b763cf127317c59b2e0421125a37f46f0ac203292b748ce8e2b850fd44fc9",
+    "baseline/lean-toolchain": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+    "baseline/lake-manifest.json": "2d512ef97ffc290550b568a76a7fa4ecb2135b14e458db3fe20b1d26d7b69fcd",
+    "baseline/harness/Cargo.lock": "c07027654fe9130baa815a131bfc400f41a09280579ac7c91be441579bb7eb0a",
+    "baseline/harness/src/main.rs": "0bffc0387d77f692405a84f5b1487af88d99b5154f9ed752355182630769d98f",
+    "baseline/examples/counter.crust": "395e9ae2ac3b64d0a4de3c3c27af6b6caf5b9453f90327fa818d9d4dd730a67b",
+    "baseline/examples/vault.crust": "3b2d806baa2503d3b78300ceaffa7818bb3c2d55204be9de569b01ffb8fb777e",
+    "baseline/examples/ledger.crust": "61f3aaf6307facc072b19c001b7a2cb037d44f003bde77b2cb934e1a64bfb068",
+    "baseline/examples/pool.crust": "b1ec6d4b8ffed18110e01792737ef6c93e691c876d02c71362fa554ded8cf0a2"
+  },
+  "programs": {
+    "counter": {
+      "baseline": {
+        "bytes": 1696,
+        "sha256": "12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47",
+        "eFlags": 3
+      },
+      "reference": {
+        "bytes": 1896,
+        "sha256": "db7ac634cf7ff1cbbad64bb3397db43020dbf3295319784a38f266f51747a65d",
+        "eFlags": 3
+      },
+      "sourceVectorsSha256": "3de07f88078a460355bb0ae89950b83c5116addf584837839a56dfda284a5581",
+      "boundVectorsSha256": "73e2d3b788ce70cb1379668a06b02bf859d3d4c966bb1472b8f4fd12da2e42d2",
+      "reportSha256": "1aea0e62d4a60aea0fed36335c480ec606cd0b1fd9e0eaa37403c74a560c13b2",
+      "command": [
+        "H:\\ai_agent\\money\\outputs\\product-portfolio\\bounties\\crust-svm-round2-tests\\tools\\platform-tools-v1.58\\rust\\bin\\rustc.exe",
+        "--crate-type",
+        "cdylib",
+        "--edition",
+        "2021",
+        "--target",
+        "sbpfv3-solana-solana",
+        "--crate-name",
+        "crust_equivalent_reference",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "lto=yes",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "panic=abort",
+        "-C",
+        "overflow-checks=yes",
+        "--cfg",
+        "feature=\"counter\"",
+        "src/lib.rs",
+        "-o",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-benchmark\\round2\\benchmark\\results\\paired-20261226-windows-final\\counter.rust.so"
+      ]
+    },
+    "vault": {
+      "baseline": {
+        "bytes": 3352,
+        "sha256": "b1fc7b76521ebb4ba0e1557612ac82b96c751d3d7a8f0752f4d620bbbbd3a5be",
+        "eFlags": 3
+      },
+      "reference": {
+        "bytes": 3512,
+        "sha256": "158bee5e2c7a0099b9dbf06ce357035da2cc4f430a3f19065e609750a3b90f23",
+        "eFlags": 3
+      },
+      "sourceVectorsSha256": "71f37e6e72e73fa1178832428f3008a596922df26c5415ab3ecab0f1dd26ef99",
+      "boundVectorsSha256": "cef1c7c62cedbe568fcc31cf5019c603339f58080817cb6192948b8d7e8c8dd4",
+      "reportSha256": "75052b73fd0c113616fc00c3887f20b05dad24e1e9b430d1238d0352f64a2b79",
+      "command": [
+        "H:\\ai_agent\\money\\outputs\\product-portfolio\\bounties\\crust-svm-round2-tests\\tools\\platform-tools-v1.58\\rust\\bin\\rustc.exe",
+        "--crate-type",
+        "cdylib",
+        "--edition",
+        "2021",
+        "--target",
+        "sbpfv3-solana-solana",
+        "--crate-name",
+        "crust_equivalent_reference",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "lto=yes",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "panic=abort",
+        "-C",
+        "overflow-checks=yes",
+        "--cfg",
+        "feature=\"vault\"",
+        "src/lib.rs",
+        "-o",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-benchmark\\round2\\benchmark\\results\\paired-20261226-windows-final\\vault.rust.so"
+      ]
+    },
+    "ledger": {
+      "baseline": {
+        "bytes": 3952,
+        "sha256": "71421645011707ee9caaebbb245d23a81eb9cbb1786adfbdcafac863a93d1a4f",
+        "eFlags": 3
+      },
+      "reference": {
+        "bytes": 3864,
+        "sha256": "682df2e2bb222907d1529366d2c002de3e66c91d91ff17fe38278bcd93b693ae",
+        "eFlags": 3
+      },
+      "sourceVectorsSha256": "1237c2ee1d4de1ccad50a8c17e012bb5d28b651295d617a11ba790bccbffbc7d",
+      "boundVectorsSha256": "38c4be03b20422bdf2f88636a68c33a0c2d3ecdcbe4db29454d78018c82c4973",
+      "reportSha256": "7745347b457640b99cfb72691295eec4fb414ce1d5006adc494faa0bc02c6f16",
+      "command": [
+        "H:\\ai_agent\\money\\outputs\\product-portfolio\\bounties\\crust-svm-round2-tests\\tools\\platform-tools-v1.58\\rust\\bin\\rustc.exe",
+        "--crate-type",
+        "cdylib",
+        "--edition",
+        "2021",
+        "--target",
+        "sbpfv3-solana-solana",
+        "--crate-name",
+        "crust_equivalent_reference",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "lto=yes",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "panic=abort",
+        "-C",
+        "overflow-checks=yes",
+        "--cfg",
+        "feature=\"ledger\"",
+        "src/lib.rs",
+        "-o",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-benchmark\\round2\\benchmark\\results\\paired-20261226-windows-final\\ledger.rust.so"
+      ]
+    },
+    "pool": {
+      "baseline": {
+        "bytes": 2480,
+        "sha256": "fcf89da564c7bc0d745b592f099afae93548f81b3cc0eabe17b1dea856c9e6b2",
+        "eFlags": 3
+      },
+      "reference": {
+        "bytes": 3000,
+        "sha256": "558d46534a389875ea95f751d2eee9b336886e105c1fae96acb93cab9ef69b27",
+        "eFlags": 3
+      },
+      "sourceVectorsSha256": "fb16fe1496f113ecd509e8325af5bddf45e05e4aeb9ffa306f1d4b09e87465fd",
+      "boundVectorsSha256": "ac8dc34852dc8553faa60b712ee5260934ccd058ed9de96f66ca311dc18afd2a",
+      "reportSha256": "24d1f043c0d2bdb9c65f104fdd83bccf378b63ee1ca8d69202f35a0b063ccff2",
+      "command": [
+        "H:\\ai_agent\\money\\outputs\\product-portfolio\\bounties\\crust-svm-round2-tests\\tools\\platform-tools-v1.58\\rust\\bin\\rustc.exe",
+        "--crate-type",
+        "cdylib",
+        "--edition",
+        "2021",
+        "--target",
+        "sbpfv3-solana-solana",
+        "--crate-name",
+        "crust_equivalent_reference",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "lto=yes",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "panic=abort",
+        "-C",
+        "overflow-checks=yes",
+        "--cfg",
+        "feature=\"pool\"",
+        "src/lib.rs",
+        "-o",
+        "H:\\ai_agent\\money\\.worktrees\\crust-svm-round2-benchmark\\round2\\benchmark\\results\\paired-20261226-windows-final\\pool.rust.so"
+      ]
+    }
+  },
+  "completedUtc": "2026-12-26T10:45:41.671198+00:00"
+}

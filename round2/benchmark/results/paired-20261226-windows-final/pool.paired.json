@@ -1,0 +1,4710 @@
+{
+  "allAgree": true,
+  "baseline": {
+    "elfBytes": 2480,
+    "elfSha256": "fcf89da564c7bc0d745b592f099afae93548f81b3cc0eabe17b1dea856c9e6b2"
+  },
+  "cases": [
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 0,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 1,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 2,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 3,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 4,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 5,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 6,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 7,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 8,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 9,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 10,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 11,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 12,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 13,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 14,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 15,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 16,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 17,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 18,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 19,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 20,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 21,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 22,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "missing signature",
+      "expectedCode": "0",
+      "index": 23,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 24,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 25,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 26,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 27,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 28,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 29,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 30,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 31,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 32,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 33,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 34,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 35,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 36,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 37,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 38,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 39,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 40,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "6003",
+      "index": 41,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 42,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 43,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 44,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 45,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 46,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 47,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 48,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 49,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 50,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 51,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 52,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 53,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 54,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "short instruction data",
+      "expectedCode": "12884901888",
+      "index": 55,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 56,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 57,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3000",
+      "index": 58,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 59,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "wrong owner",
+      "expectedCode": "0",
+      "index": 60,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 61,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 62,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 63,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 64,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 65,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 66,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 67,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 68,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 69,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 70,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 71,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 72,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 89
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 73,
+      "instruction": "create",
+      "reference": {
+        "classification": "accepted",
+        "cu": 95
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 74,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 75,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "short instruction data",
+      "expectedCode": "12884901888",
+      "index": 76,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 77,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 78,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3000",
+      "index": 79,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3000",
+      "index": 80,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "short instruction data",
+      "expectedCode": "12884901888",
+      "index": 81,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 82,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 83,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3000",
+      "index": 84,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "short instruction data",
+      "expectedCode": "12884901888",
+      "index": 85,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 86,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 87,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 88,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 89,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 90,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 91,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 92,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 93,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 94,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3000",
+      "index": 95,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 96,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 97,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3000",
+      "index": 98,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 99,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 100,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3000",
+      "index": 101,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 102,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 103,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3000",
+      "index": 104,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 105,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 106,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3000",
+      "index": 107,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 108,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 109,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 110,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 111,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3000",
+      "index": 112,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 113,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 114,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 115,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 116,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 117,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 118,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 119,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 120,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 121,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 122,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 123,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 124,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 125,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 126,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 127,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 128,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 129,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 130,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 131,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 132,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 133,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 134,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 135,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 136,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 137,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 138,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 139,
+      "instruction": "create",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6002",
+      "index": 140,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 141,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "103079215104",
+      "index": 142,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 143,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6002",
+      "index": 144,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 145,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "103079215104",
+      "index": 146,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6002",
+      "index": 147,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6002",
+      "index": 148,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "103079215104",
+      "index": 149,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "103079215104",
+      "index": 150,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 151,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 152,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "103079215104",
+      "index": 153,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "103079215104",
+      "index": 154,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "103079215104",
+      "index": 155,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6002",
+      "index": 156,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "missing signature",
+      "expectedCode": "0",
+      "index": 157,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "103079215104",
+      "index": 158,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "103079215104",
+      "index": 159,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "103079215104",
+      "index": 160,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:ArithmeticOverflow",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6000",
+      "index": 161,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 162,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "6002",
+      "index": 163,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 164,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 165,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6002",
+      "index": 166,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 167,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 168,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 169,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6000",
+      "index": 170,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3002",
+      "index": 171,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6000",
+      "index": 172,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 173,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6002",
+      "index": 174,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 175,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 176,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6000",
+      "index": 177,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 178,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 179,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6002",
+      "index": 180,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 181,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 182,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "6001",
+      "index": 183,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 184,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 185,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "short instruction data",
+      "expectedCode": "12884901888",
+      "index": 186,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "6001",
+      "index": 187,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 188,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 189,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6002",
+      "index": 190,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6000",
+      "index": 191,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 192,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 193,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6000",
+      "index": 194,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 195,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6003",
+      "index": 196,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 197,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 198,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 199,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 200,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 201,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 202,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 203,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6000",
+      "index": 204,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6000",
+      "index": 205,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3002",
+      "index": 206,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6001",
+      "index": 207,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6001)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 208,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 209,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3002",
+      "index": 210,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 211,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 212,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 213,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3002",
+      "index": 214,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 215,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 216,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "short instruction data",
+      "expectedCode": "12884901888",
+      "index": 217,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6000",
+      "index": 218,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 219,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 220,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 221,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 222,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3002",
+      "index": 223,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3002",
+      "index": 224,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 153
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 225,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "long instruction data",
+      "expectedCode": "12884901888",
+      "index": 226,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      },
+      "defect": "",
+      "expectedCode": "6000",
+      "index": 227,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(6000)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 228,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 153
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 229,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 230,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 231,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 232,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 233,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      },
+      "defect": "short instruction data",
+      "expectedCode": "12884901888",
+      "index": 234,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:InvalidInstructionData",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 235,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 236,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 237,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 238,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 239,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 240,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 241,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 242,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3002",
+      "index": 243,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 244,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 245,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 246,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 247,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 248,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 249,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 250,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 251,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 252,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 253,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3002",
+      "index": 254,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 255,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      },
+      "defect": "missing account",
+      "expectedCode": "47244640256",
+      "index": 256,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:NotEnoughAccountKeys",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      },
+      "defect": "wrong size",
+      "expectedCode": "3003",
+      "index": 257,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3003)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 258,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 259,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 260,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "wrong owner",
+      "expectedCode": "0",
+      "index": 261,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 262,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 263,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 264,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 265,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 266,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 267,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 268,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 269,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      },
+      "defect": "not writable",
+      "expectedCode": "3006",
+      "index": 270,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3006)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 271,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 272,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 273,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3002",
+      "index": 274,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 275,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 276,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 277,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 278,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 279,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "missing signature",
+      "expectedCode": "0",
+      "index": 280,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 281,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "3002",
+      "index": 282,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3002)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 283,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 284,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 285,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 286,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 287,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 288,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 289,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 290,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      },
+      "defect": "wrong owner",
+      "expectedCode": "3007",
+      "index": 291,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3007)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 292,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 293,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 153
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 294,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 295,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 296,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 297,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 298,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 299,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "wrong size",
+      "expectedCode": "0",
+      "index": 300,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "",
+      "expectedCode": "0",
+      "index": 301,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "accepted",
+        "cu": 157
+      },
+      "defect": "wrong discriminator",
+      "expectedCode": "0",
+      "index": 302,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "accepted",
+        "cu": 207
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 303,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 304,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 305,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 306,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 307,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      },
+      "defect": "missing signature",
+      "expectedCode": "3010",
+      "index": 308,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:Custom(3010)",
+        "cu": null
+      }
+    },
+    {
+      "agrees": true,
+      "baseline": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      },
+      "defect": "duplicate account",
+      "expectedCode": "51539607552",
+      "index": 309,
+      "instruction": "swap_x_for_y",
+      "reference": {
+        "classification": "program:AccountBorrowFailed",
+        "cu": null
+      }
+    }
+  ],
+  "instructions": {
+    "create": {
+      "accepted": 40,
+      "baselineCu": {
+        "count": 40,
+        "max": 89,
+        "medianUpper": 89,
+        "min": 89,
+        "sum": 3560
+      },
+      "excludedRent": 0,
+      "mismatched": 0,
+      "referenceCu": {
+        "count": 40,
+        "max": 95,
+        "medianUpper": 95,
+        "min": 95,
+        "sum": 3800
+      },
+      "rejected": 100
+    },
+    "swap_x_for_y": {
+      "accepted": 40,
+      "baselineCu": {
+        "count": 40,
+        "max": 157,
+        "medianUpper": 157,
+        "min": 153,
+        "sum": 6268
+      },
+      "excludedRent": 0,
+      "mismatched": 0,
+      "referenceCu": {
+        "count": 40,
+        "max": 207,
+        "medianUpper": 207,
+        "min": 207,
+        "sum": 8280
+      },
+      "rejected": 130
+    }
+  },
+  "method": "Fresh LiteSVM 0.18.2 for each case and compiler, default compute budget, sigverify=false, blockhash_check=false; successful paired cases only in CU summaries; upper median; below-rent cases excluded, never accepted",
+  "program": "pool",
+  "reference": {
+    "elfBytes": 3000,
+    "elfSha256": "558d46534a389875ea95f751d2eee9b336886e105c1fae96acb93cab9ef69b27"
+  },
+  "referenceVectorSha256": "ac8dc34852dc8553faa60b712ee5260934ccd058ed9de96f66ca311dc18afd2a",
+  "schema": "crust-svm/paired-benchmark/v1",
+  "sourceVectorSha256": "fb16fe1496f113ecd509e8325af5bddf45e05e4aeb9ffa306f1d4b09e87465fd"
+}

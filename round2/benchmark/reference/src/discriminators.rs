@@ -1,0 +1,20 @@
+// SHA-256 discriminators, derived only from literal account/instruction names.
+const COUNTER: u64 = 0x197cfdbcf504b0ff; // account:Counter
+const VAULT: u64 = 0x777598022be808d3; // account:Vault
+const MINT: u64 = 0x9c398a5f14f5bc50; // account:Mint
+const HOLDING: u64 = 0x9000bfebfa406017; // account:Holding
+const POOL: u64 = 0xbc6db111046d9af1; // account:Pool
+const TRADER: u64 = 0xee05322f6920854a; // account:Trader
+const INITIALIZE: u64 = 0xed9b980d1f6dafaf; // global:initialize
+const INCREMENT: u64 = 0x213bae680968120b; // global:increment
+const OPEN: u64 = 0x2d3cbdc7479bdce4; // global:open
+const RECORD_DEPOSIT: u64 = 0xa2102a10b9f98262; // global:record_deposit
+const WITHDRAW: u64 = 0x22a16d949c4612b7; // global:withdraw
+const SHUT: u64 = 0x2b7233769f5aaeff; // global:shut
+const CREATE_MINT: u64 = 0x2d29d6fd84d72c45; // global:create_mint
+const OPEN_HOLDING: u64 = 0x7348b9f453b9309c; // global:open_holding
+const MINT_TO: u64 = 0xc07bb325ba3022f1; // global:mint_to
+const TRANSFER: u64 = 0xba45038ce7c834a3; // global:transfer
+const CREATE: u64 = 0x77071c0528c81e18; // global:create
+const SWAP_X_FOR_Y: u64 = 0xf02ed0dcdedccf2f; // global:swap_x_for_y
+const CLOCK: [u64; 4] = [0xc974c71817d5a706, 0xb65e1d6998635628, 0x5c6d4b9ba3b85e8b, 0x00000000215b5573];
