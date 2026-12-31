@@ -1,5 +1,6 @@
 import CrustSVM.LowerCorrect
 import CrustSVM.Admissible
+import CrustSVM.FastOptValidate
 
 /-!
 # From Core to a checked ELF image, and the end-to-end theorem
@@ -46,7 +47,7 @@ def Artifact.spillFree (a : Artifact) : Bool :=
 def Artifact.checks (p : Core.Program) (a : Artifact) : List (String × Bool) :=
   [ ("core-wellformed", p.wf),
     ("target-wellformed", (lowerProgram p).wf),
-    ("optimizer-certificate", validateOptProgram (toIR p) a.optProg a.optCert),
+    ("optimizer-certificate", FastOptValidate.fastValidateOptProgram (toIR p) a.optProg a.optCert),
     ("spill-free", a.spillFree),
     ("machine-refinement", validateMachineProgram a.optProg a.entryCert []),
     ("elf-image", checkElfImage a.elf a.insns a.optProg.rodata) ]
@@ -82,6 +83,7 @@ theorem check_sound (p : Core.Program) (a : Artifact) (h : a.check p = true) :
   simp only [SvmState.mem_ofMemMeta, SvmState.toMeta_ofMemMeta] at hir hfin
   have hraw : IRHalts (toIR p) x ⟨exitCode (p.run x.initMem x.ptr), m', x.hostState⟩ :=
     ⟨irFuel, hir⟩
+  rw [FastOptValidate.fastValidateOptProgram_eq] at hopt
   have hoptRun := (IRHalts.opt_of_raw hopt hraw).1
   simp only [Artifact.spillFree, Bool.and_eq_true, beq_iff_eq, List.all_eq_true] at hsf
   obtain ⟨⟨⟨hb, ht⟩, hro⟩, hord⟩ := hsf
