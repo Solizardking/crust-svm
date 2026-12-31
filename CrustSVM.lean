@@ -5,6 +5,7 @@ import CrustSVM.Exec
 import CrustSVM.ExprCorrect
 import CrustSVM.LowerCorrect
 import CrustSVM.Admissible
+import CrustSVM.FastOptValidate
 import CrustSVM.Pipeline
 import CrustSVM.Spec
 import CrustSVM.Wp
