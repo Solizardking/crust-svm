@@ -1,0 +1,9 @@
+command: lake env leanchecker --fresh CrustSVM.Spec
+cwd: /Users/boopy253/Dot/work/crust-svm (baseline 227bdf925efd327585ab422a1485e68c552bdb52)
+leanchecker: Lean 4.36.0 toolchain (mise install), LEAN_PATH from `lake env`
+exit_code: 0
+stdout: (empty; leanchecker prints nothing on success)
+stderr/timing:
+real 130.45
+user 113.58
+sys 10.57

@@ -1,0 +1,180 @@
+ok    unknown field
+ok    unknown name
+ok    type mismatch
+ok    assign to immutable
+ok    write to read-only account
+ok    unknown error
+ok    loop bound
+ok    literal too large
+ok    old outside a spec
+ok    missing brace
+ok    built-in field name
+ok    missing signer is linted
+ok    add a=1 x=2
+ok    add a=18446744073709551615 x=0
+ok    add a=18446744073709551615 x=1
+ok    sub a=3 x=3
+ok    sub a=3 x=4
+ok    mul a=3 x=4
+ok    mul a=0 x=18446744073709551615
+ok    mul a=4294967296 x=4294967296
+ok    mul a=18446744073709551615 x=1
+ok    div a=7 x=2
+ok    div a=7 x=0
+ok    mod a=7 x=2
+ok    mod a=7 x=0
+ok    loop a=0 x=5
+ok    if a=0 x=11
+ok    if a=0 x=10
+ok    require a=0 x=7
+ok    require a=0 x=8
+ok    min max a=1 x=50
+ok    min max a=500 x=1
+ok    artifact accepted
+ok    every one-bit ELF change rejected (1064 positions)
+ok    truncated ELF rejected
+ok    swapped artifact rejected: wrong operator
+ok    swapped artifact rejected: missing store
+ok    swapped artifact rejected: extra check
+ok    build is deterministic
+ok    true clause proved
+ok    false clause not proved
+ok    false clause has a counterexample
+ok    manual proof accepted
+ok    sorry rejected
+ok    axiom rejected
+ok    forged `verified` rejected
+ok    proof about another program rejected
+all tests passed
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.33s
+== counter
+examples/counter.crust: ok (2 instructions, 4 obligations)
+  ok  core-wellformed
+  ok  target-wellformed
+  ok  optimizer-certificate
+  ok  spill-free
+  ok  machine-refinement
+  ok  elf-image
+build/counter.so  1696 bytes, 161 instructions
+sha256 12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47
+  proved  initialize.starts_at_zero  (examples/counter.crust:12)
+  proved  initialize.authority_recorded  (examples/counter.crust:13)
+  proved  increment.only_authority  (examples/counter.crust:20)
+  proved  increment.exact  (examples/counter.crust:21)
+verified: 4/4 obligations, kernel-checked, no extra axioms
+  ok  build/counter.so is the image this compiler produces for examples/counter.crust
+sha256 12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47
+verification succeeded
+  initialize: 1656 succeeded, 344 rejected
+  increment: 1435 succeeded, 565 rejected
+build/counter.vectors.json  260 replay vectors
+counter  sha256 12e06fcb5567ac18137a16573ce0ce44b1cffba0f4252ec728e2ce3d83563a47
+  increment: 40 accepted, 100 rejected as expected, 0 excluded by the runtime, 0 mismatched; 87..87 CU, median 87
+  initialize: 40 accepted, 80 rejected as expected, 0 excluded by the runtime, 0 mismatched; 72..72 CU, median 72
+== ledger
+examples/ledger.crust: ok (4 instructions, 12 obligations)
+  ok  core-wellformed
+  ok  target-wellformed
+  ok  optimizer-certificate
+  ok  spill-free
+  ok  machine-refinement
+  ok  elf-image
+build/ledger.so  3952 bytes, 436 instructions
+sha256 71421645011707ee9caaebbb245d23a81eb9cbb1786adfbdcafac863a93d1a4f
+  proved  create_mint.ensures_1  (examples/ledger.crust:20)
+  proved  create_mint.mint_capped  (examples/ledger.crust:9)
+  proved  open_holding.ensures_1  (examples/ledger.crust:28)
+  proved  open_holding.ensures_2  (examples/ledger.crust:29)
+  proved  mint_to.by_authority  (examples/ledger.crust:37)
+  proved  mint_to.supply_matches  (examples/ledger.crust:38)
+  proved  mint_to.minted  (examples/ledger.crust:39)
+  proved  mint_to.mint_capped  (examples/ledger.crust:9)
+  proved  transfer.by_holder  (examples/ledger.crust:50)
+  proved  transfer.same_mint  (examples/ledger.crust:51)
+  proved  transfer.conserved  (examples/ledger.crust:52)
+  proved  transfer.sent  (examples/ledger.crust:53)
+verified: 12/12 obligations, kernel-checked, no extra axioms
+  ok  build/ledger.so is the image this compiler produces for examples/ledger.crust
+sha256 71421645011707ee9caaebbb245d23a81eb9cbb1786adfbdcafac863a93d1a4f
+verification succeeded
+  create_mint: 1671 succeeded, 329 rejected
+  open_holding: 1639 succeeded, 361 rejected
+  mint_to: 411 succeeded, 1589 rejected
+  transfer: 752 succeeded, 1248 rejected
+build/ledger.vectors.json  570 replay vectors
+ledger  sha256 71421645011707ee9caaebbb245d23a81eb9cbb1786adfbdcafac863a93d1a4f
+  create_mint: 40 accepted, 80 rejected as expected, 0 excluded by the runtime, 0 mismatched; 77..77 CU, median 77
+  mint_to: 40 accepted, 120 rejected as expected, 0 excluded by the runtime, 0 mismatched; 154..154 CU, median 154
+  open_holding: 40 accepted, 90 rejected as expected, 0 excluded by the runtime, 0 mismatched; 115..115 CU, median 115
+  transfer: 40 accepted, 120 rejected as expected, 0 excluded by the runtime, 0 mismatched; 153..153 CU, median 153
+== pool
+examples/pool.crust: ok (2 instructions, 7 obligations)
+  ok  core-wellformed
+  ok  target-wellformed
+  ok  optimizer-certificate
+  ok  spill-free
+  ok  machine-refinement
+  ok  elf-image
+build/pool.so  2480 bytes, 258 instructions
+sha256 fcf89da564c7bc0d745b592f099afae93548f81b3cc0eabe17b1dea856c9e6b2
+  proved  create.ensures_1  (examples/pool.crust:24)
+  proved  create.pool_bounded  (examples/pool.crust:13)
+  proved  swap_x_for_y.by_holder  (examples/pool.crust:35)
+  proved  swap_x_for_y.min_out  (examples/pool.crust:36)
+  proved  swap_x_for_y.conserved  (examples/pool.crust:37)
+  proved  swap_x_for_y.k_grows  (examples/pool.crust:40)
+  proved  swap_x_for_y.pool_bounded  (examples/pool.crust:13)
+using proofs from examples/pool.proof.lean
+verified: 7/7 obligations, kernel-checked, no extra axioms
+  ok  build/pool.so is the image this compiler produces for examples/pool.crust
+sha256 fcf89da564c7bc0d745b592f099afae93548f81b3cc0eabe17b1dea856c9e6b2
+verification succeeded
+  create: 602 succeeded, 1398 rejected
+  swap_x_for_y: 106 succeeded, 1894 rejected
+build/pool.vectors.json  310 replay vectors
+pool  sha256 fcf89da564c7bc0d745b592f099afae93548f81b3cc0eabe17b1dea856c9e6b2
+  create: 40 accepted, 100 rejected as expected, 0 excluded by the runtime, 0 mismatched; 89..89 CU, median 89
+  swap_x_for_y: 40 accepted, 130 rejected as expected, 0 excluded by the runtime, 0 mismatched; 153..157 CU, median 157
+== vault
+examples/vault.crust: ok (4 instructions, 13 obligations)
+  ok  core-wellformed
+  ok  target-wellformed
+  ok  optimizer-certificate
+  ok  spill-free
+  ok  machine-refinement
+  ok  elf-image
+build/vault.so  3352 bytes, 358 instructions
+sha256 b1fc7b76521ebb4ba0e1557612ac82b96c751d3d7a8f0752f4d620bbbbd3a5be
+  proved  open.ensures_1  (examples/vault.crust:23)
+  proved  open.empty  (examples/vault.crust:24)
+  proved  open.lock_bounded  (examples/vault.crust:25)
+  proved  record_deposit.credited  (examples/vault.crust:36)
+  proved  record_deposit.backed  (examples/vault.crust:37)
+  proved  record_deposit.authority_unchanged  (examples/vault.crust:38)
+  proved  withdraw.only_authority  (examples/vault.crust:47)
+  proved  withdraw.only_after_unlock  (examples/vault.crust:48)
+  proved  withdraw.debited  (examples/vault.crust:49)
+  proved  withdraw.paid  (examples/vault.crust:50)
+  proved  withdraw.nothing_lost  (examples/vault.crust:51)
+  proved  shut.only_when_empty  (examples/vault.crust:62)
+  proved  shut.drained  (examples/vault.crust:63)
+verified: 13/13 obligations, kernel-checked, no extra axioms
+  ok  build/vault.so is the image this compiler produces for examples/vault.crust
+sha256 b1fc7b76521ebb4ba0e1557612ac82b96c751d3d7a8f0752f4d620bbbbd3a5be
+verification succeeded
+  open: 1344 succeeded, 656 rejected
+  record_deposit: 1103 succeeded, 897 rejected
+  withdraw: 421 succeeded, 1579 rejected
+  shut: 148 succeeded, 1852 rejected
+build/vault.vectors.json  560 replay vectors
+vault  sha256 b1fc7b76521ebb4ba0e1557612ac82b96c751d3d7a8f0752f4d620bbbbd3a5be
+  open: 40 accepted, 90 rejected as expected, 0 excluded by the runtime, 0 mismatched; 106..106 CU, median 106
+  record_deposit: 40 accepted, 90 rejected as expected, 0 excluded by the runtime, 0 mismatched; 67..67 CU, median 67
+  shut: 40 accepted, 100 rejected as expected, 0 excluded by the runtime, 0 mismatched; 116..116 CU, median 116
+  withdraw: 40 accepted, 120 rejected as expected, 0 excluded by the runtime, 0 mismatched; 142..142 CU, median 142
+increment fixture: 12/12 cases agree
+all checks passed
+real 361.65
+user 683.00
+sys 90.65
+EXIT:0
