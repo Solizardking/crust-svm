@@ -90,6 +90,7 @@ struct Tally {
     excluded: usize,
     mismatched: usize,
     cu: Vec<u64>,
+    excluded_reasons: BTreeMap<String, usize>,
 }
 
 fn replay(elf: &[u8], doc: &Value) -> bool {
@@ -122,19 +123,27 @@ fn replay(elf: &[u8], doc: &Value) -> bool {
                 t.ok += 1;
                 t.cu.push(cu);
                 case["post"].as_array().expect("post").iter().zip(&post).enumerate()
-                    // An account left with no lamports is deleted by the runtime.
-                    .filter(|(_, (e, _))| num(e, "lamports") != 0)
-                    .find(|(_, (e, got))| num(e, "lamports") != got.0 || unhex(text(e, "data")) != got.1)
+                    .find(|(_, (e, got))| {
+                        let expected_lamports = num(e, "lamports");
+                        if expected_lamports == 0 {
+                            // An account left with no lamports is deleted by the runtime.
+                            got.0 != 0
+                        } else {
+                            expected_lamports != got.0 || unhex(text(e, "data")) != got.1
+                        }
+                    })
                     .map(|(i, _)| format!("account {i} differs after success"))
             }
             (Seen::Program(e), w) if w != 0 && e == InstructionError::from(w) => {
                 t.rejected += 1;
                 None
             }
-            (Seen::Runtime(_), 0) => {
+            (Seen::Runtime(e), 0) if e.contains("InsufficientFundsForRent") => {
                 t.excluded += 1;
+                *t.excluded_reasons.entry(e).or_default() += 1;
                 None
             }
+            (Seen::Runtime(e), 0) => Some(format!("unexpected runtime error {e}")),
             (Seen::Success { .. }, w) => Some(format!("expected error {w}, but it succeeded")),
             (Seen::Program(e), w) => Some(format!("expected {w}, got {e:?}")),
             (Seen::Runtime(e), w) => Some(format!("expected {w}, got transaction error {e}")),
@@ -154,6 +163,9 @@ fn replay(elf: &[u8], doc: &Value) -> bool {
         };
         println!("  {name}: {} accepted, {} rejected as expected, {} excluded by the runtime, {} mismatched; {cu}",
             t.ok, t.rejected, t.excluded, t.mismatched);
+        for (reason, count) in &t.excluded_reasons {
+            println!("    excluded ({count}): {reason}");
+        }
         good &= t.mismatched == 0;
     }
     good
