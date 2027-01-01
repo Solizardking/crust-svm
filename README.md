@@ -91,6 +91,7 @@ every build, and the build fails if validation does.
 | [vault](examples/vault.crust): time-locked SOL | 13 of 13 | 3,352 | 20 s | 560 | 67–142 |
 | [ledger](examples/ledger.crust): capped token ledger | 12 of 12 | 3,952 | 23 s | 570 | 77–154 |
 | [pool](examples/pool.crust): constant-product swap | 7 of 7, one by hand | 2,480 | 7 s | 310 | 89–157 |
+| [subscription](examples/subscription.crust): prepaid recurring plan | 28 of 28 | 4,144 | 11 s | 720 | 67–149 |
 
 Every replayed vector gave the exit code and account bytes the source semantics predicted. These are
 local LiteSVM 0.18.2 observations on synthetic inputs from one 4-core machine, not a benchmark

@@ -1,0 +1,122 @@
+// A prepaid subscription plan. The subscriber opens a plan with a fixed amount and billing period,
+// anyone can credit the plan with lamports (credited only above the rent-exempt reserve), and the
+// merchant can charge one period at a time once it is due. The subscriber can cancel and withdraw
+// whatever prepaid balance remains.
+program subscription {
+  error { BadTerms, AmountIsZero, NotMerchant, NotSubscriber, Inactive, StillActive, NotDue, InsufficientFunds }
+
+  // Rent-exempt minimum of the 112-byte Plan account (8-byte discriminator + 104 data bytes).
+  const RESERVE: u64 = (128 + 112) * 6960;
+
+  state Plan {
+    subscriber: pubkey,
+    merchant: pubkey,
+    amount: u64,
+    period: u64,
+    next_due: u64,
+    balance: u64,
+    active: bool,
+  }
+
+  instruction open(amount: u64, period: u64)
+    accounts { init plan: Plan, subscriber: Signer, merchant: Account, clock: Clock }
+    ensures subscriber_recorded: plan.subscriber == subscriber.key
+    ensures merchant_recorded: plan.merchant == merchant.key
+    ensures terms_recorded: plan.amount == amount && plan.period == period
+    ensures empty_balance: plan.balance == 0
+    ensures starts_active: plan.active
+    ensures first_charge_due: plan.next_due == clock.unix_timestamp + period
+    ensures reserve_kept: RESERVE <= plan.lamports
+  {
+    require amount > 0 else BadTerms;
+    require period > 0 else BadTerms;
+    require plan.lamports >= RESERVE else InsufficientFunds;
+    plan.subscriber = subscriber.key;
+    plan.merchant = merchant.key;
+    plan.amount = amount;
+    plan.period = period;
+    plan.next_due = clock.unix_timestamp + period;
+    plan.balance = 0;
+    plan.active = true;
+  }
+
+  // Credit a prepaid balance only when the plan account actually holds the lamports above reserve.
+  permissionless instruction fund(amount: u64)
+    accounts { mut plan: Plan }
+    ensures credited: plan.balance == old(plan.balance) + amount
+    ensures backed: plan.balance + RESERVE <= plan.lamports
+    ensures terms_unchanged: plan.subscriber == old(plan.subscriber)
+                             && plan.merchant == old(plan.merchant)
+                             && plan.amount == old(plan.amount)
+                             && plan.period == old(plan.period)
+                             && plan.next_due == old(plan.next_due)
+                             && plan.active == old(plan.active)
+  {
+    require amount > 0 else AmountIsZero;
+    plan.balance += amount;
+    require plan.balance + RESERVE <= plan.lamports else InsufficientFunds;
+  }
+
+  // One period per charge: only the merchant, only while active, only when due, and only if the
+  // prepaid balance covers the price. The billing date advances by exactly one period.
+  instruction charge
+    accounts { mut plan: Plan, merchant: Signer, mut dest: Account, clock: Clock }
+    ensures only_merchant: old(plan.merchant) == merchant.key
+    ensures was_active: old(plan.active)
+    ensures due: clock.unix_timestamp >= old(plan.next_due)
+    ensures debited: plan.balance == old(plan.balance) - old(plan.amount)
+    ensures paid: dest.lamports == old(dest.lamports) + old(plan.amount)
+    ensures conserved: plan.lamports + dest.lamports == old(plan.lamports) + old(dest.lamports)
+    ensures next_due_advanced: plan.next_due == old(plan.next_due) + old(plan.period)
+    ensures terms_unchanged: plan.subscriber == old(plan.subscriber)
+                             && plan.merchant == old(plan.merchant)
+                             && plan.amount == old(plan.amount)
+                             && plan.period == old(plan.period)
+                             && plan.active == old(plan.active)
+  {
+    require plan.merchant == merchant.key else NotMerchant;
+    require plan.active else Inactive;
+    require clock.unix_timestamp >= plan.next_due else NotDue;
+    require plan.balance >= plan.amount else InsufficientFunds;
+    plan.balance -= plan.amount;
+    plan.next_due += plan.period;
+    move_lamports(plan, dest, plan.amount);
+  }
+
+  // The subscriber stops future charges. The remaining prepaid balance is untouched.
+  instruction cancel
+    accounts { mut plan: Plan, subscriber: Signer }
+    ensures only_subscriber: old(plan.subscriber) == subscriber.key
+    ensures stopped: !plan.active
+    ensures balance_preserved: plan.balance == old(plan.balance)
+    ensures terms_unchanged: plan.merchant == old(plan.merchant)
+                             && plan.amount == old(plan.amount)
+                             && plan.period == old(plan.period)
+                             && plan.next_due == old(plan.next_due)
+                             && plan.subscriber == old(plan.subscriber)
+  {
+    require plan.subscriber == subscriber.key else NotSubscriber;
+    plan.active = false;
+  }
+
+  // After cancellation the subscriber withdraws the whole remaining prepaid balance.
+  instruction withdraw
+    accounts { mut plan: Plan, subscriber: Signer, mut dest: Account }
+    ensures only_subscriber: old(plan.subscriber) == subscriber.key
+    ensures was_cancelled: !old(plan.active)
+    ensures emptied: plan.balance == 0
+    ensures paid: dest.lamports == old(dest.lamports) + old(plan.balance)
+    ensures nothing_lost: plan.lamports + dest.lamports == old(plan.lamports) + old(dest.lamports)
+    ensures terms_unchanged: plan.merchant == old(plan.merchant)
+                             && plan.amount == old(plan.amount)
+                             && plan.period == old(plan.period)
+                             && plan.next_due == old(plan.next_due)
+                             && plan.subscriber == old(plan.subscriber)
+                             && !plan.active
+  {
+    require plan.subscriber == subscriber.key else NotSubscriber;
+    require !plan.active else StillActive;
+    move_lamports(plan, dest, plan.balance);
+    plan.balance = 0;
+  }
+}
